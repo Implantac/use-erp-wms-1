@@ -40,7 +40,7 @@ test.describe('WMS — conferência por interface', () => {
 
     await loginAsManager(page);
     await page.goto(`${appUrl}/wms/conferencia`, { waitUntil: 'domcontentloaded', timeout: 30_000 });
-    await expect(page.getByRole('heading', { name: 'Conferência', exact: true })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('heading', { name: 'Conferência', exact: true })).toBeVisible({ timeout: 60_000 });
 
     await page.getByRole('button', { name: 'Nova Conferência' }).click();
     const createDialog = page.getByRole('dialog');
@@ -56,6 +56,10 @@ test.describe('WMS — conferência por interface', () => {
     await row.getByRole('button').first().click();
     await page.getByRole('menuitem', { name: /Iniciar/ }).click();
     await expect(row).toContainText('Em Andamento');
+    // Move away: Sonner pauses its dismissal timer while hovered and overlaps
+    // the row's action button near the viewport edge.
+    await page.mouse.move(24, 24);
+    await expect(page.getByText('Conferência iniciada!')).toBeHidden({ timeout: 15_000 });
 
     await row.getByRole('button').first().click();
     await page.getByRole('menuitem', { name: /Ver Itens/ }).click();

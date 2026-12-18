@@ -4,7 +4,7 @@ import { defineConfig, devices } from '@playwright/test';
  * QA-01 — suíte E2E sobre o ambiente isolado (scripts/e2e-isolated-server.mjs).
  *
  * Nenhum segredo, nenhuma rede externa e nenhum `skip`: o Playwright sobe o
- * Postgres embarcado, reaplica as 504 migrations + seeds e o derruba ao fim.
+ * Postgres embarcado, reaplica as migrations + seeds e o derruba ao fim.
  * As constantes abaixo sao deliberadamente publicas: sao as coordenadas de
  * um servidor que so escuta em 127.0.0.1 e e destruido a cada execucao.
  */
