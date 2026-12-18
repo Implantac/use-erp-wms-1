@@ -18,6 +18,9 @@ const SOURCE_LABEL: Record<SourceType, string> = {
   PURCHASE: 'Compra',
 };
 
+const formatQuantity = (value: number) =>
+  new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 4 }).format(value);
+
 function SourceIcon({ type }: { type: SourceType }) {
   if (type === 'FACTORY') return <Factory className="h-3.5 w-3.5" />;
   if (type === 'CD') return <Truck className="h-3.5 w-3.5" />;
@@ -66,7 +69,7 @@ function RecommendationRow({
               <span className="text-muted-foreground">Onde há saldo:</span>
               {rec.sourceOptions.map((o) => (
                 <Badge key={o.branchId} variant="secondary" className="text-[9px] h-4 py-0 gap-1">
-                  <SourceIcon type={o.type} /> {SOURCE_LABEL[o.type]} · {o.branchName} ({o.availableQty} un)
+                  <SourceIcon type={o.type} /> {SOURCE_LABEL[o.type]} · {o.branchName} ({formatQuantity(o.availableQty)} {rec.unit})
                 </Badge>
               ))}
             </div>
@@ -80,28 +83,32 @@ function RecommendationRow({
         <div className="flex items-center gap-4 text-right">
           <div>
             <p className="text-[9px] uppercase text-muted-foreground">Disponível</p>
-            <p className="text-sm font-bold">{rec.coverageResult.available}</p>
+            <p className="text-sm font-bold">{formatQuantity(rec.coverageResult.available)} {rec.unit}</p>
           </div>
           <div>
             <p className="text-[9px] uppercase text-muted-foreground">A caminho</p>
-            <p className="text-sm font-bold text-violet-500">{rec.coverageResult.inTransitIn}</p>
+            <p className="text-sm font-bold text-violet-500">{formatQuantity(rec.coverageResult.inTransitIn)} {rec.unit}</p>
           </div>
           <div>
             <p className="text-[9px] uppercase text-muted-foreground">Ideal</p>
-            <p className="text-sm font-bold">{rec.targetStock}</p>
+            <p className="text-sm font-bold">{formatQuantity(rec.targetStock)} {rec.unit}</p>
           </div>
         </div>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
-        <Input
-          type="number"
-          min={1}
-          value={qty}
-          onChange={(e) => setQty(e.target.value)}
-          className="h-9 text-xs sm:w-28"
-          aria-label={`Quantidade a solicitar de ${rec.productName}`}
-        />
+        <div className="flex items-center gap-1.5">
+          <Input
+            type="number"
+            min="0.0001"
+            step="any"
+            value={qty}
+            onChange={(e) => setQty(e.target.value)}
+            className="h-9 text-xs sm:w-28"
+            aria-label={`Quantidade a solicitar de ${rec.productName} (${rec.unit})`}
+          />
+          <span className="text-xs text-muted-foreground">{rec.unit}</span>
+        </div>
         <Button
           size="sm"
           className="h-9 gap-2 text-xs"

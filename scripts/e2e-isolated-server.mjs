@@ -279,7 +279,7 @@ try {
          product_code, product_name, lot_id, quantity, reserved_qty, unit
        )
        SELECT $1, $2, 'VAREJO_PDV'::public.canal_operacional, p.id,
-              p.code, p.name, NULL, 40, 0, 'kg'
+              p.code, p.name, NULL, 50, 0, 'kg'
          FROM public.products p WHERE p.id = $3
           AND NOT EXISTS (
             SELECT 1 FROM public.stock_balances sb
@@ -327,6 +327,17 @@ try {
          max_stock = EXCLUDED.max_stock, safety_stock = EXCLUDED.safety_stock,
          is_active = true`, [companyId, requesterStoreBranchId, uiProductId]);
   }
+  if (companyId && secondStoreBranchId && uiProductId) {
+    await pool.query(
+      `INSERT INTO public.replenishment_policies (
+         company_id, branch_id, product_id, min_stock, max_stock, safety_stock,
+         lead_time_days, is_active
+       ) VALUES ($1, $2, $3, 5, 10, 2, 2, true)
+       ON CONFLICT (branch_id, product_id) DO UPDATE SET
+         company_id = EXCLUDED.company_id, min_stock = EXCLUDED.min_stock,
+         max_stock = EXCLUDED.max_stock, safety_stock = EXCLUDED.safety_stock,
+         is_active = true`, [companyId, secondStoreBranchId, uiProductId]);
+  }
 
   // QA-03/QA-04 — identidades REAIS (auth.users + auth.identities +
   // profiles + user_roles). Uma unica funcao cria cada usuario com o papel e
@@ -370,6 +381,12 @@ try {
              false, false, now(), now(), '', '', '', '', '', NULL, '', '', ''
            ) RETURNING id::text AS id`, [email, hash, name])).rows[0].id;
       }
+      // Always reset the password for deterministic browser/API sign-in, even
+      // when a seed already created this QA identity with the same email.
+      await conn.query(
+        `UPDATE auth.users SET encrypted_password = $2, email_confirmed_at = COALESCE(email_confirmed_at, now()),
+           updated_at = now(), raw_user_meta_data = jsonb_build_object('name', $3::text)
+         WHERE id = $1::uuid`, [uid, hash, name]);
       await conn.query(
         `DELETE FROM auth.identities WHERE user_id = $1::uuid AND provider = 'email'`, [uid]);
       await conn.query(

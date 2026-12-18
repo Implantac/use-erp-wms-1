@@ -57,6 +57,17 @@ const FACTORY_TIPOS = ['industria', 'FACTORY'];
 const CD_TIPOS = ['cd', 'DISTRIBUTION_CENTER'];
 const num = (value: unknown) => Number(value ?? 0) || 0;
 
+function roundQuantity(value: number, unit: string, direction: 'up' | 'down'): number {
+  const integralUnits = ['UN', 'UND', 'UNIDADE', 'UNIDADES', 'PC', 'PCS'].includes(unit.trim().toUpperCase());
+  const scale = integralUnits ? 1 : 10_000;
+  const scaled = value * scale;
+  // Avoid binary floating-point noise changing exact decimal thresholds.
+  const rounded = direction === 'up'
+    ? Math.ceil(scaled - 1e-9)
+    : Math.floor(scaled + 1e-9);
+  return rounded / scale;
+}
+
 function classifyBranch(tipo?: string | null): SourceType {
   if (!tipo) return 'STORE';
   if (FACTORY_TIPOS.includes(tipo)) return 'FACTORY';
@@ -200,6 +211,7 @@ export const replenishmentEngine = {
     const recommendations: ReplenishmentRecommendation[] = [];
     for (const [productId, row] of targetPositions) {
       const product = productById.get(productId) || {};
+      const unit = row.unit || product.unit || 'UN';
       const policy = targetPolicyByProduct.get(productId);
       const dailyDemand = demand[productId] || 0;
       const minStock = num(policy?.min_stock ?? product.min_stock);
@@ -220,7 +232,7 @@ export const replenishmentEngine = {
       });
       if (analysis.status !== 'critical' && analysis.status !== 'attention') continue;
 
-      const requiredQty = Math.ceil(Math.max(0, (targetStock || minStock) - analysis.projected));
+      const requiredQty = roundQuantity(Math.max(0, (targetStock || minStock) - analysis.projected), unit, 'up');
       if (requiredQty <= 0) continue;
 
       const sourceOptions: SourceOption[] = [...networkBySkuAndBranch.entries()]
@@ -242,7 +254,7 @@ export const replenishmentEngine = {
             branchId: sourceBranchId,
             branchName: sourceBranch.name || 'Unidade',
             type,
-            availableQty: Math.floor(cedible),
+            availableQty: roundQuantity(cedible, unit, 'down'),
           };
         })
         .filter((option): option is SourceOption => Boolean(option && option.availableQty > 0))
@@ -260,15 +272,15 @@ export const replenishmentEngine = {
 
       let reason: string;
       if (!best) reason = `${coverageText}. Sem disponibilidade na rede — necessário pedido de compra/produção.`;
-      else if (best.type === 'FACTORY') reason = `${coverageText}. Pedido à fábrica ${best.branchName} (${best.availableQty} un disponíveis).`;
+      else if (best.type === 'FACTORY') reason = `${coverageText}. Pedido à fábrica ${best.branchName} (${best.availableQty} ${unit} disponíveis).`;
       else if (best.type === 'CD') reason = `${coverageText}. Reposição pelo CD ${best.branchName}.`;
-      else reason = `${coverageText}. Remanejamento da ${best.branchName}, que está com sobra de ${best.availableQty} un.`;
+      else reason = `${coverageText}. Remanejamento da ${best.branchName}, que está com sobra de ${best.availableQty} ${unit}.`;
 
       recommendations.push({
         productId,
         productCode: product.code || row.product_code || '',
         productName: product.name || row.product_name || 'Produto',
-        unit: row.unit || product.unit || 'UN',
+        unit,
         branchId,
         branchName: branch.name,
         companyId,

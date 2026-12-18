@@ -6,8 +6,22 @@ const TEXTILE_STORE_EMAIL = 'loja-qa03@useerp.test';
 const TEXTILE_STORE_PASSWORD = 'Qa03Loja@2026';
 const MANAGER_EMAIL = 'etcsuporte889@gmail.com';
 const MANAGER_PASSWORD = 'SenhaTeste123';
+const blockedProductionRequests: string[] = [];
 
 async function loginInBrowser(page: Page, email: string, password: string) {
+  const env = generated();
+  // public/config.js normally points at the deployed project. Replace it with
+  // the disposable backend for this browser context and fail closed if any
+  // Supabase production URL is ever requested by the isolated E2E.
+  await page.route('**/config.js', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/javascript',
+    body: `window.__USE_ERP_CONFIG__ = { SUPABASE_URL: ${JSON.stringify(env.VITE_SUPABASE_URL)}, SUPABASE_PUBLISHABLE_KEY: ${JSON.stringify(env.VITE_SUPABASE_PUBLISHABLE_KEY)} };`,
+  }));
+  await page.route(/^https:\/\/[^/]+\.supabase\.co(?:\/|$)/, async (route) => {
+    blockedProductionRequests.push(route.request().url());
+    await route.abort();
+  });
   await page.goto(`${APP}/login`);
   await page.locator('input[type="email"]').first().fill(email);
   await page.locator('input[type="password"]').first().fill(password);
@@ -48,7 +62,7 @@ test.describe('QA-02 UI — reposição têxtil multi-loja', () => {
     await expect(page.getByText('Reposição da Loja')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText('Algodão em pluma').first()).toBeVisible();
     await expect(page.getByText('Ruptura').first()).toBeVisible();
-    await expect(page.getByText(/Loja QA-03 \(40 un\)/)).toBeVisible();
+    await expect(page.getByText(/Loja QA-03 \(40 kg\)/)).toBeVisible();
     await expect(page.getByText('Estoque equilibrado')).toHaveCount(0);
 
     await page.getByRole('tab', { name: 'Solicitar', exact: true }).click();
@@ -112,7 +126,8 @@ test.describe('QA-02 UI — reposição têxtil multi-loja', () => {
       current_status: 'APROVADA',
     });
 
-    expect(renderWarnings, 'React não deve atualizar o aviso global durante renderização de telas').toEqual([]);
+    expect(renderWarnings, 'React não deve emitir avisos de nesting ou atualizar estado durante renderização').toEqual([]);
+    expect(blockedProductionRequests, 'o E2E isolado não deve acessar Supabase fora do banco descartável').toEqual([]);
     await managerContext.close();
   });
 });

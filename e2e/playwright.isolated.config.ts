@@ -14,6 +14,8 @@ Object.assign(process.env, {
   E2E_ADMIN_EMAIL: 'etcsuporte889@gmail.com',
   E2E_ADMIN_PASSWORD: 'SenhaTeste123',
   E2E_ISOLATED_MARKER: 'QA-01-ISOLATED-E2E',
+  // Keep the MCP plugin's generated edge-function bundle out of tracked sources.
+  MCP_FUNCTIONS_DIR: 'node_modules/.cache/e2e-supabase-functions',
 });
 
 export default defineConfig({

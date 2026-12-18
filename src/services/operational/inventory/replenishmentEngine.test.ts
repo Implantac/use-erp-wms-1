@@ -110,6 +110,36 @@ describe('replenishmentEngine — SKU sem linha de saldo e rede multi-loja', () 
     });
   });
 
+  it('preserva quantidades fracionárias em kg sem arredondar para unidades inteiras', async () => {
+    setup({
+      policies: [
+        policy(TARGET, { min_stock: 10.25, max_stock: 20.25 }),
+        policy(SOURCE, { min_stock: 5, max_stock: 10.125 }),
+      ],
+      branches: [
+        { id: TARGET, name: 'Loja Centro', tipo: 'filial' },
+        { id: SOURCE, name: 'Loja Norte', tipo: 'filial' },
+      ],
+      targetBalances: [],
+      networkBalances: [
+        { product_id: SKU, branch_id: SOURCE, quantity: 32.875, reserved_qty: 0, in_transit_qty: 0 },
+      ],
+    });
+
+    const result = await replenishmentEngine.getNetworkAnalysis(TARGET);
+    expect(result.recommendations[0]).toMatchObject({
+      unit: 'kg',
+      requiredQty: 20.25,
+      suggestedQty: 20.25,
+    });
+    expect(result.recommendations[0].sourceOptions).toContainEqual({
+      branchId: SOURCE,
+      branchName: 'Loja Norte',
+      type: 'STORE',
+      availableQty: 22.75,
+    });
+  });
+
   it('soma lotes da própria loja antes de decidir ruptura e cria uma única sugestão por SKU', async () => {
     setup({
       policies: [policy(TARGET)],

@@ -34,8 +34,8 @@ test.describe('QA-02 — cadeia completa de abastecimento', () => {
     const created = await store.rpc('create_supply_request', {
       p_branch_id: requesterBranch,
       p_product_id: productId,
-      p_quantity: 5,
-      p_notes: 'QA-02 remanejamento entre lojas',
+      p_quantity: 41,
+      p_notes: 'QA-02 valida limite cedível da Loja de origem',
     });
     expect(created.error, created.error?.message).toBeNull();
     const requestId = required('id da solicitação',
@@ -46,10 +46,29 @@ test.describe('QA-02 — cadeia completa de abastecimento', () => {
     const storeCandidate = (candidates.data as Array<{ source_kind: string; branch_id: string; quantity: number }> | null)
       ?.find((candidate) => candidate.branch_id === sourceStore);
     expect(storeCandidate, 'a caixa deve listar a Loja QA-03 como origem').toMatchObject({ source_kind: 'LOJA' });
-    expect(Number(storeCandidate?.quantity)).toBeGreaterThanOrEqual(5);
+    expect(Number(storeCandidate?.quantity), 'a política da origem deve preservar o saldo-alvo').toBe(40);
 
-    const decided = await manager.rpc('decide_supply_request', {
+    const oversizedDecision = await manager.rpc('decide_supply_request', {
       p_supply_request_id: requestId,
+      p_source_kind: 'LOJA',
+      p_source_branch_id: sourceStore,
+    });
+    expect(oversizedDecision.error?.message).toContain('Saldo cedível insuficiente');
+    const stillPending = await manager.from('supply_requests').select('status').eq('id', requestId).single();
+    expect(stillPending.error, stillPending.error?.message).toBeNull();
+    expect(stillPending.data?.status).toBe('PENDENTE');
+
+    const validRequest = await store.rpc('create_supply_request', {
+      p_branch_id: requesterBranch,
+      p_product_id: productId,
+      p_quantity: 5,
+      p_notes: 'QA-02 remanejamento entre lojas dentro do saldo cedível',
+    });
+    expect(validRequest.error, validRequest.error?.message).toBeNull();
+    const validRequestId = required('id da solicitação válida',
+      (validRequest.data as { id?: string } | null)?.id);
+    const decided = await manager.rpc('decide_supply_request', {
+      p_supply_request_id: validRequestId,
       p_source_kind: 'LOJA',
       p_source_branch_id: sourceStore,
     });

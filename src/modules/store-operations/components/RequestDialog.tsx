@@ -9,6 +9,9 @@ import {
 } from "@/ui/base/select";
 import { useStoreReplenishment } from '@/hooks/operational/store/useStoreReplenishment';
 
+const formatQuantity = (value: number) =>
+  new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 4 }).format(value);
+
 /**
  * Solicitação de mercadoria da loja (fluxo real): as recomendações vêm do
  * motor de reposição (cobertura x política da unidade); ao confirmar, a RPC
@@ -65,14 +68,15 @@ export function RequestDialog({ isOpen, onClose }: { isOpen: boolean; onClose: (
                     <span className="text-[10px] font-black uppercase text-muted-foreground">Onde há saldo</span>
                     <p className="text-[11px] text-muted-foreground">
                       {rec.sourceOptions.length > 0
-                        ? rec.sourceOptions.map((o) => `${o.branchName} (${o.availableQty})`).join(' · ')
+                        ? rec.sourceOptions.map((o) => `${o.branchName} (${formatQuantity(o.availableQty)} ${rec.unit})`).join(' · ')
                         : 'Sem saldo na rede — análise decide (fábrica/produção)'}
                     </p>
                   </div>
                   <div className="space-y-1">
                     <span className="text-[10px] font-black uppercase text-muted-foreground">Qtd ({rec.unit})</span>
                     <Input
-                      type="number" min="0" step="any" className="w-[110px]"
+                      type="number" min="0.0001" step="any" className="w-[110px]"
+                      aria-label={`Quantidade de ${rec.productName} (${rec.unit})`}
                       value={qtyById[rec.productId] ?? String(rec.suggestedQty)}
                       onChange={(e) => setQtyById((s) => ({ ...s, [rec.productId]: e.target.value }))}
                     />
