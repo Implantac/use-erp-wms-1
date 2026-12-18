@@ -22187,8 +22187,6 @@ export type Database = {
           created_at: string
           divergences: number
           id: string
-          ledger_finalized_at: string | null
-          ledger_items_count: number | null
           notes: string | null
           operator: string | null
           reference_id: string | null
@@ -22211,8 +22209,6 @@ export type Database = {
           created_at?: string
           divergences?: number
           id?: string
-          ledger_finalized_at?: string | null
-          ledger_items_count?: number | null
           notes?: string | null
           operator?: string | null
           reference_id?: string | null
@@ -22234,8 +22230,6 @@ export type Database = {
           created_at?: string
           divergences?: number
           id?: string
-          ledger_finalized_at?: string | null
-          ledger_items_count?: number | null
           notes?: string | null
           operator?: string | null
           reference_id?: string | null
@@ -24818,29 +24812,6 @@ export type Database = {
           _payment_method?: string
           _source?: string
         }
-        Returns: Json
-      }
-      create_wms_conference: {
-        Args: {
-          _conference_number: string
-          _reference_type: string
-          _reference_number: string | null
-          _conference_type: string
-          _operator: string | null
-          _items: Json
-        }
-        Returns: string
-      }
-      scan_wms_conference_item: {
-        Args: { _conference_id: string; _barcode: string; _scan_key: string }
-        Returns: Json
-      }
-      set_wms_conference_item_quantity: {
-        Args: { _item_id: string; _checked_qty: number }
-        Returns: Json
-      }
-      complete_wms_conference: {
-        Args: { _conference_id: string }
         Returns: Json
       }
       finalize_receiving_conference: {
