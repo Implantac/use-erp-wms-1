@@ -22,6 +22,7 @@ export default defineConfig({
     'tests/e2e/isolated-environment.spec.ts',
     'tests/e2e/isolated-store-journey.spec.ts',
     'tests/e2e/isolated-store-chain.spec.ts',
+    'tests/e2e/isolated-store-replenishment-ui.spec.ts',
     'tests/e2e/isolated-role-separation.spec.ts',
     'tests/e2e/isolated-production-completion.spec.ts',
     'tests/e2e/isolated-tenant-isolation.spec.ts',

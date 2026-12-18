@@ -198,22 +198,48 @@ try {
   const productId = await one(
     `SELECT id::text AS id FROM public.products WHERE code = 'PLUMA-01' LIMIT 1`);
 
-  // QA-02 — fixtures deterministicas do AMBIENTE (nao da suite): os seeds
-  // criam apenas a Matriz, mas decide_supply_request exige origem != destino.
-  // Alem disso, apply_stock_movement_to_balance() casa o saldo por
-  // (empresa, filial, canal, produto, lote); a expedicao grava movimentos SEM
-  // lote, entao a origem precisa de um saldo sem lote para nao gerar um
-  // INSERT com quantidade negativa (gate estoque_negativo_proibido).
-  // Nada disso e dado de cliente: vive apenas no Postgres embarcado e e
-  // destruido no teardown.
+  // SKU dedicado ao E2E de UI. Mantém a ruptura inicial independente dos
+  // demais specs, que podem criar transferência/entrada para PLUMA-01.
+  let uiProductId = null;
+  if (companyId) {
+    uiProductId = await one(
+      `INSERT INTO public.products (id, company_id, code, name, type, unit, item_kind, status)
+       VALUES ('e3000000-0000-4000-8000-000000000099', $1, 'PLUMA-UI-QA',
+               'Algodão em pluma QA UI', 'raw_material', 'kg', 'materia_prima', 'active')
+       ON CONFLICT (company_id, code) DO UPDATE SET
+         name = EXCLUDED.name, type = EXCLUDED.type, unit = EXCLUDED.unit,
+         item_kind = EXCLUDED.item_kind, status = EXCLUDED.status
+       RETURNING id::text AS id`, [companyId]);
+  }
+
+  // QA-02 — fixtures deterministicas, exclusivas do Postgres embarcado:
+  // os seeds criam a Matriz, mas o fluxo de abastecimento exige origem !=
+  // destino. Duas filiais de loja e saldos separados permitem provar pedido
+  // entre lojas, além da origem CD. A origem da cadeia de expedição também
+  // recebe saldo sem lote, pois o movimento expedido é lançado sem lote.
+  // Tudo é destruído no teardown; nenhum dado de cliente/produção real.
   if (companyId) {
     await pool.query(
-      `INSERT INTO public.branches (company_id, name, code, is_headquarters, is_active)
-       SELECT $1, 'Loja QA-02', 'LOJA-QA02', false, true
+      `INSERT INTO public.branches (company_id, name, code, is_headquarters, is_active, tipo, canal_padrao)
+       SELECT $1, 'Loja QA-02', 'LOJA-QA02', false, true,
+              'filial'::public.branch_tipo, 'VAREJO_PDV'::public.canal_operacional
         WHERE NOT EXISTS (
           SELECT 1 FROM public.branches WHERE company_id = $1 AND code = 'LOJA-QA02'
         )`, [companyId]);
+    await pool.query(
+      `INSERT INTO public.branches (company_id, name, code, is_headquarters, is_active, tipo, canal_padrao)
+       SELECT $1, 'Loja QA-03', 'LOJA-QA03', false, true,
+              'filial'::public.branch_tipo, 'VAREJO_PDV'::public.canal_operacional
+        WHERE NOT EXISTS (
+          SELECT 1 FROM public.branches WHERE company_id = $1 AND code = 'LOJA-QA03'
+        )`, [companyId]);
   }
+  const requesterStoreBranchId = companyId ? await one(
+    `SELECT id::text AS id FROM public.branches
+      WHERE company_id = $1 AND code = 'LOJA-QA02' LIMIT 1`, [companyId]) : null;
+  const secondStoreBranchId = companyId ? await one(
+    `SELECT id::text AS id FROM public.branches
+      WHERE company_id = $1 AND code = 'LOJA-QA03' LIMIT 1`, [companyId]) : null;
   if (companyId && hqBranchId && productId) {
     await pool.query(
       `INSERT INTO public.stock_balances (
@@ -229,6 +255,77 @@ try {
                AND sb.product_id = $3 AND sb.lot_id IS NULL
                AND sb.canal_operacional = 'ATACADO_INDUSTRIA'::public.canal_operacional
           )`, [companyId, hqBranchId, productId]);
+  }
+  if (companyId && secondStoreBranchId && productId) {
+    await pool.query(
+      `INSERT INTO public.stock_balances (
+         company_id, branch_id, canal_operacional, product_id,
+         product_code, product_name, lot_id, quantity, reserved_qty, unit
+       )
+       SELECT $1, $2, 'VAREJO_PDV'::public.canal_operacional, $3,
+              p.code, p.name, NULL, 50, 0, 'UN'
+         FROM public.products p WHERE p.id = $3
+          AND NOT EXISTS (
+            SELECT 1 FROM public.stock_balances sb
+             WHERE sb.company_id = $1 AND sb.branch_id = $2
+               AND sb.product_id = $3 AND sb.lot_id IS NULL
+               AND sb.canal_operacional = 'VAREJO_PDV'::public.canal_operacional
+          )`, [companyId, secondStoreBranchId, productId]);
+  }
+  if (companyId && secondStoreBranchId && uiProductId) {
+    await pool.query(
+      `INSERT INTO public.stock_balances (
+         company_id, branch_id, canal_operacional, product_id,
+         product_code, product_name, lot_id, quantity, reserved_qty, unit
+       )
+       SELECT $1, $2, 'VAREJO_PDV'::public.canal_operacional, p.id,
+              p.code, p.name, NULL, 40, 0, 'kg'
+         FROM public.products p WHERE p.id = $3
+          AND NOT EXISTS (
+            SELECT 1 FROM public.stock_balances sb
+             WHERE sb.company_id = $1 AND sb.branch_id = $2
+               AND sb.product_id = $3 AND sb.lot_id IS NULL
+               AND sb.canal_operacional = 'VAREJO_PDV'::public.canal_operacional
+          )`, [companyId, secondStoreBranchId, uiProductId]);
+  }
+  if (companyId && requesterStoreBranchId && secondStoreBranchId && productId) {
+    // A seed can populate the shared PLUMA-01 at the requesting branch.
+    // Clear only this SKU in the disposable DB; UI E2E uses a dedicated SKU.
+    await pool.query(
+      `DELETE FROM public.stock_balances
+        WHERE company_id = $1 AND branch_id = $2 AND product_id = $3`,
+      [companyId, requesterStoreBranchId, productId]);
+    // Deliberately no balance row at the requesting store: its active policy
+    // must still surface a zero-stock replenishment recommendation.
+    await pool.query(
+      `INSERT INTO public.replenishment_policies (
+         company_id, branch_id, product_id, min_stock, max_stock, safety_stock,
+         lead_time_days, is_active
+       ) VALUES ($1, $2, $3, 10, 20, 2, 2, true)
+       ON CONFLICT (branch_id, product_id) DO UPDATE SET
+         company_id = EXCLUDED.company_id, min_stock = EXCLUDED.min_stock,
+         max_stock = EXCLUDED.max_stock, safety_stock = EXCLUDED.safety_stock,
+         is_active = true`, [companyId, requesterStoreBranchId, productId]);
+    await pool.query(
+      `INSERT INTO public.replenishment_policies (
+         company_id, branch_id, product_id, min_stock, max_stock, safety_stock,
+         lead_time_days, is_active
+       ) VALUES ($1, $2, $3, 5, 10, 2, 2, true)
+       ON CONFLICT (branch_id, product_id) DO UPDATE SET
+         company_id = EXCLUDED.company_id, min_stock = EXCLUDED.min_stock,
+         max_stock = EXCLUDED.max_stock, safety_stock = EXCLUDED.safety_stock,
+         is_active = true`, [companyId, secondStoreBranchId, productId]);
+  }
+  if (companyId && requesterStoreBranchId && uiProductId) {
+    await pool.query(
+      `INSERT INTO public.replenishment_policies (
+         company_id, branch_id, product_id, min_stock, max_stock, safety_stock,
+         lead_time_days, is_active
+       ) VALUES ($1, $2, $3, 10, 20, 2, 2, true)
+       ON CONFLICT (branch_id, product_id) DO UPDATE SET
+         company_id = EXCLUDED.company_id, min_stock = EXCLUDED.min_stock,
+         max_stock = EXCLUDED.max_stock, safety_stock = EXCLUDED.safety_stock,
+         is_active = true`, [companyId, requesterStoreBranchId, uiProductId]);
   }
 
   // QA-03/QA-04 — identidades REAIS (auth.users + auth.identities +
@@ -385,9 +482,11 @@ try {
     tenantBBranchId,
     tenantBProductId,
     relatedFixtures,
-    storeBranchId: branches.find((b) => !b.is_headquarters)?.id ?? branches[0]?.id ?? null,
+    storeBranchId: requesterStoreBranchId,
+    secondStoreBranchId,
     cdBranchId: branches.find((b) => b.is_headquarters)?.id ?? branches[0]?.id ?? null,
     productId,
+    uiProductId,
     weavingProductId: await one(`SELECT id::text AS id FROM public.products WHERE code = 'TECIDO-PLANO-01' LIMIT 1`),
     weavingComponentId: await one(`SELECT id::text AS id FROM public.products WHERE code = 'FIO-URD-30' LIMIT 1`),
     weavingLotId: await one(`SELECT id::text AS id FROM public.stock_lots WHERE lot_number = 'FIO-URD-LOTE-TESTE-001' LIMIT 1`),
@@ -431,7 +530,9 @@ fs.writeFileSync(ENV_FILE, [
   `E2E_RELATED_FIXTURES=${JSON.stringify(discovered.relatedFixtures)}`,
   `E2E_COMPANY_ID=${discovered.companyId}`,
   `E2E_PRODUCT_ID=${discovered.productId}`,
+  `E2E_UI_PRODUCT_ID=${discovered.uiProductId ?? ''}`,
   `E2E_STORE_BRANCH_ID=${discovered.storeBranchId ?? ''}`,
+  `E2E_SECOND_STORE_BRANCH_ID=${discovered.secondStoreBranchId ?? ''}`,
   `E2E_CD_BRANCH_ID=${discovered.cdBranchId ?? ''}`,
   `E2E_WEAVING_PRODUCT_ID=${discovered.weavingProductId ?? ''}`,
   `E2E_WEAVING_COMPONENT_ID=${discovered.weavingComponentId ?? ''}`,

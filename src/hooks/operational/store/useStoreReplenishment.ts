@@ -1,10 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { useEnterprise } from '@/core/auth/EnterpriseContext';
-import {
-  replenishmentEngine,
-  ReplenishmentRecommendation,
-} from '@/services/operational/inventory/replenishmentEngine';
+import { replenishmentEngine, ReplenishmentRecommendation } from '@/services/operational/inventory/replenishmentEngine';
 import { toastSuccess, toastError } from '@/lib/toastHelpers';
 
 export interface ReplenishmentRequestInput {
@@ -14,23 +10,22 @@ export interface ReplenishmentRequestInput {
 }
 
 export function useStoreReplenishment() {
-  const { currentBranch, currentCompany } = useEnterprise();
+  const { currentBranch } = useEnterprise();
   const branchId = currentBranch?.id;
   const queryClient = useQueryClient();
 
   const recommendationsQuery = useQuery({
     queryKey: ['store-replenishment', branchId],
-    queryFn: () => replenishmentEngine.getNetworkRecommendations(branchId!),
+    queryFn: () => replenishmentEngine.getNetworkAnalysis(branchId!),
     enabled: !!branchId,
     staleTime: 1000 * 60 * 2,
   });
 
   const createRequest = useMutation({
     mutationFn: async ({ recommendation, quantity }: ReplenishmentRequestInput) => {
-      if (!quantity || quantity <= 0) throw new Error('Informe uma quantidade válida.');
-      // Caminho único da Loja: solicitação de abastecimento SEM origem.
-      // Quem decide se sai de outra Loja, do CD ou da fábrica é a análise
-      // do almoxarifado (decide_supply_request), não a Loja.
+      if (!Number.isFinite(quantity) || quantity <= 0) throw new Error('Informe uma quantidade válida.');
+      // The store requests supply without selecting a source. The warehouse
+      // decides whether it comes from another store, the DC, or the factory.
       const { createSupplyRequest } = await import('@/services/operational/store/supplyService');
       return createSupplyRequest(recommendation.branchId, recommendation.productId, quantity);
     },
@@ -45,10 +40,14 @@ export function useStoreReplenishment() {
     onError: (error) => toastError(error, 'Não foi possível solicitar o abastecimento.'),
   });
 
+  const analysis = recommendationsQuery.data;
   return {
-    recommendations: recommendationsQuery.data || [],
+    recommendations: analysis?.recommendations || [],
+    hasMonitoringSetup: analysis?.hasMonitoringSetup ?? false,
+    monitoredProductCount: analysis?.monitoredProductCount ?? 0,
     isLoading: recommendationsQuery.isLoading,
     isError: recommendationsQuery.isError,
+    error: recommendationsQuery.error,
     refetch: recommendationsQuery.refetch,
     createRequest: createRequest.mutateAsync,
     isSubmitting: createRequest.isPending,

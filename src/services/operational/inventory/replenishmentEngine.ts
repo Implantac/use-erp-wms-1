@@ -31,8 +31,31 @@ export interface ReplenishmentRecommendation {
   urgency: 'critical' | 'attention' | 'normal';
 }
 
+export interface NetworkReplenishmentAnalysis {
+  recommendations: ReplenishmentRecommendation[];
+  /** False means we have no branch stock rows and no active policies. */
+  hasMonitoringSetup: boolean;
+  monitoredProductCount: number;
+}
+
+interface QueryResult<T> {
+  data: T | null;
+  error: { message?: string } | null;
+}
+
+interface StockPosition {
+  product_id: string;
+  quantity: number;
+  reserved_qty: number;
+  in_transit_qty: number;
+  unit?: string | null;
+  product_code?: string | null;
+  product_name?: string | null;
+}
+
 const FACTORY_TIPOS = ['industria', 'FACTORY'];
 const CD_TIPOS = ['cd', 'DISTRIBUTION_CENTER'];
+const num = (value: unknown) => Number(value ?? 0) || 0;
 
 function classifyBranch(tipo?: string | null): SourceType {
   if (!tipo) return 'STORE';
@@ -41,47 +64,72 @@ function classifyBranch(tipo?: string | null): SourceType {
   return 'STORE';
 }
 
+function unwrap<T>(result: QueryResult<T>, source: string): T {
+  if (result.error) throw new Error(result.error.message || `Falha ao consultar ${source}`);
+  if (result.data === null) throw new Error(`Resposta vazia ao consultar ${source}`);
+  return result.data;
+}
+
 async function loadDemand(branchId: string): Promise<Record<string, number>> {
-  const { data } = await (supabase as any).rpc('get_branch_daily_demand', {
+  const result = await (supabase as any).rpc('get_branch_daily_demand', {
     p_branch_id: branchId,
     p_days: 30,
   });
+  const rows = unwrap(result, 'demanda diária da unidade') as Array<{ product_id: string; daily_demand: unknown }>;
   const map: Record<string, number> = {};
-  (data || []).forEach((r: any) => {
-    map[r.product_id] = Number(r.daily_demand || 0);
-  });
+  rows.forEach((row) => { map[row.product_id] = num(row.daily_demand); });
   return map;
 }
 
+function aggregatePositions(rows: any[]): Map<string, StockPosition> {
+  const positions = new Map<string, StockPosition>();
+  for (const row of rows) {
+    if (!row.product_id) continue;
+    const position = positions.get(row.product_id) ?? {
+      product_id: row.product_id,
+      quantity: 0,
+      reserved_qty: 0,
+      in_transit_qty: 0,
+      unit: row.unit ?? null,
+      product_code: row.product_code ?? null,
+      product_name: row.product_name ?? null,
+    };
+    // stock_balances may have one row per lot/canal. Roll them up to one
+    // operational position per SKU before comparing with a branch policy.
+    position.quantity += num(row.quantity);
+    position.reserved_qty += num(row.reserved_qty);
+    position.in_transit_qty += num(row.in_transit_qty);
+    positions.set(row.product_id, position);
+  }
+  return positions;
+}
+
+const policyKey = (branchId: string, productId: string) => `${branchId}:${productId}`;
+
 export const replenishmentEngine = {
   /**
-   * Analisa toda a posição de estoque da unidade e devolve as necessidades de
-   * reposição já com a melhor origem prescrita.
-   *
-   * Prioridade de origem: Fábrica/Indústria -> CD -> Loja com excesso -> Compra.
+   * Analyzes a branch from its stock ledger plus its active assortment policies.
+   * Policy SKUs without a stock_balances row are treated as zero stock, rather
+   * than silently disappearing from the shortage scan.
    */
-  async getNetworkRecommendations(branchId: string): Promise<ReplenishmentRecommendation[]> {
-    if (!branchId) return [];
+  async getNetworkAnalysis(branchId: string): Promise<NetworkReplenishmentAnalysis> {
+    if (!branchId) return { recommendations: [], hasMonitoringSetup: false, monitoredProductCount: 0 };
 
-    const { data: branch } = await (supabase as any)
+    const branchResult = await (supabase as any)
       .from('branches')
       .select('id, name, tipo, company_id')
       .eq('id', branchId)
       .maybeSingle();
-
-    if (!branch) return [];
+    if (branchResult.error) throw new Error(branchResult.error.message || 'Falha ao consultar unidade');
+    const branch = branchResult.data as any;
+    if (!branch) return { recommendations: [], hasMonitoringSetup: false, monitoredProductCount: 0 };
     const companyId = branch.company_id;
 
-    const [balancesRes, policiesRes, networkRes, branchesRes, demand] = await Promise.all([
-      (supabase as any)
-        .from('stock_balances')
-        .select('*')
-        .eq('branch_id', branchId),
-      (supabase as any)
-        .from('replenishment_policies')
-        .select('*')
-        .eq('branch_id', branchId)
-        .eq('is_active', true),
+    const [balancesResult, policiesResult, networkResult, branchesResult, demand] = await Promise.all([
+      (supabase as any).from('stock_balances').select('*').eq('branch_id', branchId),
+      // Include source-branch policy too: inter-store recommendations must
+      // preserve the source store's own minimum/target rather than drain it.
+      (supabase as any).from('replenishment_policies').select('*').eq('company_id', companyId).eq('is_active', true),
       (supabase as any)
         .from('stock_balances')
         .select('product_id, branch_id, quantity, reserved_qty, in_transit_qty')
@@ -95,96 +143,126 @@ export const replenishmentEngine = {
       loadDemand(branchId),
     ]);
 
-    const balances = balancesRes.data || [];
-    const productIds = [...new Set(balances.map((b: any) => b.product_id).filter(Boolean))];
-    if (productIds.length > 0) {
-      const { data: prods } = await (supabase as any)
-        .from('products')
-        .select('id, name, code, unit, min_stock, max_stock, abc_classification, image_url')
-        .in('id', productIds);
-      const byId = new Map((prods || []).map((pr: any) => [pr.id, pr]));
-      for (const b of balances) b.products = byId.get(b.product_id) || {};
+    const balances = unwrap(balancesResult, 'saldos da loja') as any[];
+    const policies = unwrap(policiesResult, 'políticas de reposição') as any[];
+    const networkRows = unwrap(networkResult, 'saldos da rede') as any[];
+    const branches = unwrap(branchesResult, 'unidades da rede') as any[];
+
+    const targetPolicies = policies.filter((policy) => policy.branch_id === branchId);
+    const targetPolicyByProduct = new Map<string, any>(targetPolicies.map((policy) => [policy.product_id, policy]));
+    const policyByBranchProduct = new Map<string, any>(
+      policies.map((policy) => [policyKey(policy.branch_id, policy.product_id), policy]),
+    );
+
+    const targetPositions = aggregatePositions(balances);
+    // Replenishment policy defines the branch assortment. A product with a
+    // min/max policy but no ledger row is still monitored with a zero balance.
+    for (const policy of targetPolicies) {
+      if (!targetPositions.has(policy.product_id)) {
+        targetPositions.set(policy.product_id, {
+          product_id: policy.product_id,
+          quantity: 0,
+          reserved_qty: 0,
+          in_transit_qty: 0,
+        });
+      }
     }
-    const policies = policiesRes.data || [];
-    const network = networkRes.data || [];
-    const branchMap = new Map<string, any>((branchesRes.data || []).map((b: any) => [b.id, b]));
 
-    const policyByProduct = new Map<string, any>(policies.map((p: any) => [p.product_id, p]));
+    const productIds = [...targetPositions.keys()];
+    const hasMonitoringSetup = productIds.length > 0;
+    if (!hasMonitoringSetup) {
+      return { recommendations: [], hasMonitoringSetup: false, monitoredProductCount: 0 };
+    }
 
+    const productsResult = await (supabase as any)
+      .from('products')
+      .select('id, name, code, unit, min_stock, max_stock, abc_classification, image_url')
+      .in('id', productIds);
+    const products = unwrap(productsResult, 'catálogo de produtos') as any[];
+    const productById = new Map(products.map((product) => [product.id, product]));
+    const branchById = new Map<string, any>(branches.map((item) => [item.id, item]));
+    // Roll all lots for each SKU + source branch into one source candidate.
+    const networkBySkuAndBranch = new Map<string, StockPosition>();
+    for (const row of networkRows) {
+      if (!row.product_id || !row.branch_id) continue;
+      const key = policyKey(row.branch_id, row.product_id);
+      const position = networkBySkuAndBranch.get(key) ?? {
+        product_id: row.product_id,
+        quantity: 0,
+        reserved_qty: 0,
+        in_transit_qty: 0,
+      };
+      position.quantity += num(row.quantity);
+      position.reserved_qty += num(row.reserved_qty);
+      position.in_transit_qty += num(row.in_transit_qty);
+      networkBySkuAndBranch.set(key, position);
+    }
     const recommendations: ReplenishmentRecommendation[] = [];
-
-    for (const row of balances) {
-      const productId = row.product_id;
-      if (!productId) continue;
-
-      const product = row.products || {};
-      const policy = policyByProduct.get(productId);
+    for (const [productId, row] of targetPositions) {
+      const product = productById.get(productId) || {};
+      const policy = targetPolicyByProduct.get(productId);
       const dailyDemand = demand[productId] || 0;
+      const minStock = num(policy?.min_stock ?? product.min_stock);
+      const coverageTarget = num(policy?.target_coverage_days);
+      const coverageStock = coverageTarget > 0 && dailyDemand > 0 ? Math.ceil(coverageTarget * dailyDemand) : 0;
+      const policyMax = num(policy?.max_stock);
+      const productMax = num(product.max_stock);
+      const targetStock = policyMax || coverageStock || productMax || Math.max(minStock * 3, 0);
 
-      const minStock = Number(policy?.min_stock ?? product.min_stock ?? 0);
-      const coverageTarget = Number(policy?.target_coverage_days ?? 0);
-      const targetStock = Number(
-        policy?.max_stock ??
-          (coverageTarget > 0 && dailyDemand > 0 ? Math.ceil(coverageTarget * dailyDemand) : 0) ??
-          0,
-      ) || Number(product.max_stock ?? 0) || Math.max(minStock * 3, 0);
+      // An active policy can intentionally have no min/max yet. Do not invent
+      // an order quantity until a target is configured or demand is available.
+      if (targetStock <= 0 && minStock <= 0 && dailyDemand <= 0) continue;
 
       const analysis = stockEngine.calculateProjected(row, {
         dailyDemand,
         minStock,
         maxStock: targetStock || undefined,
       });
-
       if (analysis.status !== 'critical' && analysis.status !== 'attention') continue;
 
       const requiredQty = Math.ceil(Math.max(0, (targetStock || minStock) - analysis.projected));
       if (requiredQty <= 0) continue;
 
-      // Origens possíveis na malha
-      const sourceOptions: SourceOption[] = network
-        .filter((s: any) => s.product_id === productId)
-        .map((s: any) => {
-          const b = branchMap.get(s.branch_id);
-          const type = classifyBranch(b?.tipo);
-          const available = Number(s.quantity || 0) - Number(s.reserved_qty || 0);
-          const sourceMax = Number(s.products?.max_stock ?? 0);
-          // Loja só cede o que estiver acima do seu próprio nível saudável
-          const cedible = type === 'STORE' ? Math.max(0, available - (sourceMax || available * 0.5)) : available;
+      const sourceOptions: SourceOption[] = [...networkBySkuAndBranch.entries()]
+        .filter(([key, position]) => position.product_id === productId && !key.startsWith(`${branchId}:`))
+        .map(([key, position]) => {
+          const [sourceBranchId] = key.split(':');
+          const sourceBranch = branchById.get(sourceBranchId);
+          if (!sourceBranch) return null;
+          const type = classifyBranch(sourceBranch.tipo);
+          const available = Math.max(0, position.quantity - position.reserved_qty);
+          const sourcePolicy = policyByBranchProduct.get(policyKey(sourceBranchId, productId));
+          const sourceKeepStock = num(sourcePolicy?.max_stock) || num(sourcePolicy?.min_stock);
+          // Retain at least the source branch's own policy; absent a policy,
+          // conservatively keep half of its available units in that store.
+          const cedible = type === 'STORE'
+            ? Math.max(0, available - (sourceKeepStock > 0 ? sourceKeepStock : available * 0.5))
+            : available;
           return {
-            branchId: s.branch_id,
-            branchName: b?.name || 'Unidade',
+            branchId: sourceBranchId,
+            branchName: sourceBranch.name || 'Unidade',
             type,
             availableQty: Math.floor(cedible),
           };
         })
-        .filter((o: SourceOption) => o.availableQty > 0 && branchMap.has(o.branchId))
-        .sort((a: SourceOption, b: SourceOption) => {
-          const rank = { FACTORY: 0, CD: 1, STORE: 2, PURCHASE: 3 } as Record<SourceType, number>;
+        .filter((option): option is SourceOption => Boolean(option && option.availableQty > 0))
+        .sort((a, b) => {
+          const rank: Record<SourceType, number> = { FACTORY: 0, CD: 1, STORE: 2, PURCHASE: 3 };
           if (rank[a.type] !== rank[b.type]) return rank[a.type] - rank[b.type];
           return b.availableQty - a.availableQty;
         });
 
-      const best =
-        sourceOptions.find((o) => o.availableQty >= requiredQty) || sourceOptions[0] || null;
-
-      const urgency: 'critical' | 'attention' =
-        analysis.status === 'critical' ? 'critical' : 'attention';
-
-      const coverageTxt =
-        analysis.dailyDemand > 0
-          ? `Cobertura de ${analysis.coverageDays.toFixed(1)} dia(s)`
-          : 'Sem histórico de saída recente';
+      const best = sourceOptions.find((option) => option.availableQty >= requiredQty) || sourceOptions[0] || null;
+      const urgency: 'critical' | 'attention' = analysis.status === 'critical' ? 'critical' : 'attention';
+      const coverageText = analysis.dailyDemand > 0
+        ? `Cobertura de ${analysis.coverageDays.toFixed(1)} dia(s)`
+        : 'Sem histórico de saída recente';
 
       let reason: string;
-      if (!best) {
-        reason = `${coverageTxt}. Sem disponibilidade na rede — necessário pedido de compra/produção.`;
-      } else if (best.type === 'FACTORY') {
-        reason = `${coverageTxt}. Pedido à fábrica ${best.branchName} (${best.availableQty} un disponíveis).`;
-      } else if (best.type === 'CD') {
-        reason = `${coverageTxt}. Reposição pelo CD ${best.branchName}.`;
-      } else {
-        reason = `${coverageTxt}. Remanejamento da ${best.branchName}, que está com sobra de ${best.availableQty} un.`;
-      }
+      if (!best) reason = `${coverageText}. Sem disponibilidade na rede — necessário pedido de compra/produção.`;
+      else if (best.type === 'FACTORY') reason = `${coverageText}. Pedido à fábrica ${best.branchName} (${best.availableQty} un disponíveis).`;
+      else if (best.type === 'CD') reason = `${coverageText}. Reposição pelo CD ${best.branchName}.`;
+      else reason = `${coverageText}. Remanejamento da ${best.branchName}, que está com sobra de ${best.availableQty} un.`;
 
       recommendations.push({
         productId,
@@ -208,18 +286,22 @@ export const replenishmentEngine = {
       });
     }
 
-    return recommendations.sort((a, b) => {
-      if (a.urgency !== b.urgency) return a.urgency === 'critical' ? -1 : 1;
-      return a.coverageResult.coverageDays - b.coverageResult.coverageDays;
-    });
+    return {
+      recommendations: recommendations.sort((a, b) => {
+        if (a.urgency !== b.urgency) return a.urgency === 'critical' ? -1 : 1;
+        return a.coverageResult.coverageDays - b.coverageResult.coverageDays;
+      }),
+      hasMonitoringSetup,
+      monitoredProductCount: productIds.length,
+    };
   },
 
-  /** Recomendação pontual para um SKU (usada pelo StoreOrchestrator). */
-  async getPrescriptiveRecommendation(
-    productId: string,
-    branchId: string,
-  ): Promise<ReplenishmentRecommendation | null> {
+  async getNetworkRecommendations(branchId: string): Promise<ReplenishmentRecommendation[]> {
+    return (await this.getNetworkAnalysis(branchId)).recommendations;
+  },
+
+  async getPrescriptiveRecommendation(productId: string, branchId: string): Promise<ReplenishmentRecommendation | null> {
     const all = await this.getNetworkRecommendations(branchId);
-    return all.find((r) => r.productId === productId) || null;
+    return all.find((recommendation) => recommendation.productId === productId) || null;
   },
 };

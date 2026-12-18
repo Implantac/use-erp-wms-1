@@ -62,14 +62,14 @@ function RecommendationRow({
           </div>
           <p className="text-[11px] text-muted-foreground mt-1">{rec.reason}</p>
           {rec.sourceOptions.length > 0 ? (
-            <p className="text-[11px] mt-1 flex flex-wrap items-center gap-1">
+            <div className="text-[11px] mt-1 flex flex-wrap items-center gap-1">
               <span className="text-muted-foreground">Onde há saldo:</span>
               {rec.sourceOptions.map((o) => (
                 <Badge key={o.branchId} variant="secondary" className="text-[9px] h-4 py-0 gap-1">
                   <SourceIcon type={o.type} /> {SOURCE_LABEL[o.type]} · {o.branchName} ({o.availableQty} un)
                 </Badge>
               ))}
-            </p>
+            </div>
           ) : (
             <p className="text-[11px] mt-1 text-amber-600">
               Sem saldo na rede — o almoxarifado pode pedir produção à fábrica.
@@ -120,7 +120,7 @@ function RecommendationRow({
 }
 
 export function ReplenishmentPanel() {
-  const { recommendations, isLoading, refetch, createRequest, isSubmitting } = useStoreReplenishment();
+  const { recommendations, hasMonitoringSetup, isLoading, isError, refetch, createRequest, isSubmitting } = useStoreReplenishment();
   const [filter, setFilter] = useState<'all' | 'FACTORY' | 'STORE'>('all');
 
   const list = useMemo(() => {
@@ -175,16 +175,31 @@ export function ReplenishmentPanel() {
             <Skeleton className="h-16 w-full" />
             <Skeleton className="h-16 w-full" />
           </div>
+        ) : isError ? (
+          <div className="p-6 space-y-3" role="alert">
+            <EmptyState
+              icon={AlertTriangle}
+              title="Não foi possível calcular as reposições"
+              description="A consulta de saldos ou políticas falhou. Atualize antes de concluir que o estoque está equilibrado."
+            />
+            <div className="flex justify-center">
+              <Button variant="outline" size="sm" onClick={() => void refetch()}>Tentar novamente</Button>
+            </div>
+          </div>
+        ) : !hasMonitoringSetup ? (
+          <div className="p-6">
+            <EmptyState
+              icon={AlertTriangle}
+              title="Monitoramento de reposição não configurado"
+              description="Esta loja ainda não tem saldos registrados nem políticas por produto. Cadastre o sortimento e os níveis mínimo/máximo; até lá, use a aba Solicitar para pedir mercadoria manualmente."
+            />
+          </div>
         ) : list.length === 0 ? (
           <div className="p-6">
             <EmptyState
-              icon={recommendations.length === 0 ? CheckCircle2 : AlertTriangle}
-              title={recommendations.length === 0 ? 'Estoque equilibrado' : 'Nenhum item neste filtro'}
-              description={
-                recommendations.length === 0
-                  ? 'Nenhum produto desta loja está abaixo do nível ideal de estoque.'
-                  : 'Troque o filtro para ver as demais sugestões de reposição.'
-              }
+              icon={CheckCircle2}
+              title="Nenhuma necessidade de reposição identificada"
+              description="Os produtos monitorados não ficaram abaixo dos limites configurados. Confira mínimos, máximos e demanda se esperava ver uma sugestão."
             />
           </div>
         ) : (

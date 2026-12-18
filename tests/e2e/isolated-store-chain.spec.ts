@@ -22,6 +22,52 @@ async function balance(client: SupabaseClient, branchId: string, productId: stri
 }
 
 test.describe('QA-02 — cadeia completa de abastecimento', () => {
+  test('gestor pode remanejar pedido da loja a partir de outra loja do mesmo CNPJ', async () => {
+    const env = generated();
+    const productId = required('E2E_PRODUCT_ID', env.E2E_PRODUCT_ID);
+    const requesterBranch = required('E2E_STORE_BRANCH_ID', env.E2E_STORE_BRANCH_ID);
+    const sourceStore = required('E2E_SECOND_STORE_BRANCH_ID', env.E2E_SECOND_STORE_BRANCH_ID);
+    expect(requesterBranch).not.toBe(sourceStore);
+
+    const store = await loginAs('store');
+    const manager = await loginAs('manager');
+    const created = await store.rpc('create_supply_request', {
+      p_branch_id: requesterBranch,
+      p_product_id: productId,
+      p_quantity: 5,
+      p_notes: 'QA-02 remanejamento entre lojas',
+    });
+    expect(created.error, created.error?.message).toBeNull();
+    const requestId = required('id da solicitação',
+      (created.data as { id?: string } | null)?.id);
+
+    const candidates = await manager.rpc('supply_candidates', { p_supply_request_id: requestId });
+    expect(candidates.error, candidates.error?.message).toBeNull();
+    const storeCandidate = (candidates.data as Array<{ source_kind: string; branch_id: string; quantity: number }> | null)
+      ?.find((candidate) => candidate.branch_id === sourceStore);
+    expect(storeCandidate, 'a caixa deve listar a Loja QA-03 como origem').toMatchObject({ source_kind: 'LOJA' });
+    expect(Number(storeCandidate?.quantity)).toBeGreaterThanOrEqual(5);
+
+    const decided = await manager.rpc('decide_supply_request', {
+      p_supply_request_id: requestId,
+      p_source_kind: 'LOJA',
+      p_source_branch_id: sourceStore,
+    });
+    expect(decided.error, decided.error?.message).toBeNull();
+    const decision = decided.data as { status?: string; transfer_order_id?: string } | null;
+    expect(decision?.status).toBe('ATENDIDA');
+    const transferId = required('transferência criada', decision?.transfer_order_id);
+    const transfer = await manager.from('stock_transfer_orders')
+      .select('origin_unit_id, destination_unit_id, current_status')
+      .eq('id', transferId).single();
+    expect(transfer.error, transfer.error?.message).toBeNull();
+    expect(transfer.data).toMatchObject({
+      origin_unit_id: sourceStore,
+      destination_unit_id: requesterBranch,
+      current_status: 'APROVADA',
+    });
+  });
+
   test('loja pede, CD expede, loja recebe com divergencia e saldo sobe 4', async () => {
     const env = generated();
     const productId = required('E2E_PRODUCT_ID', env.E2E_PRODUCT_ID);

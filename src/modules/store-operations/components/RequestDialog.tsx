@@ -15,7 +15,7 @@ import { useStoreReplenishment } from '@/hooks/operational/store/useStoreRepleni
  * atômica cria a solicitação SUGERIDA para o gestor da rede decidir.
  */
 export function RequestDialog({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
-  const { recommendations, isLoading, createRequest, isSubmitting } = useStoreReplenishment();
+  const { recommendations, hasMonitoringSetup, isLoading, isError, createRequest, isSubmitting } = useStoreReplenishment();
   const [qtyById, setQtyById] = useState<Record<string, string>>({});
 
   const submit = async (rec: (typeof recommendations)[number]) => {
@@ -35,10 +35,17 @@ export function RequestDialog({ isOpen, onClose }: { isOpen: boolean; onClose: (
 
         {isLoading ? (
           <p className="text-sm text-muted-foreground">Calculando necessidades da loja…</p>
+        ) : isError ? (
+          <p role="alert" className="text-sm text-destructive-text">
+            Não foi possível calcular as necessidades. Atualize a tela e tente novamente; não interprete esta falha como estoque equilibrado.
+          </p>
+        ) : recommendations.length === 0 && !hasMonitoringSetup ? (
+          <p className="text-sm text-muted-foreground">
+            Ainda não há saldos ou políticas de reposição associados a esta loja. Configure os produtos monitorados ou solicite manualmente pela Central da Loja.
+          </p>
         ) : recommendations.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            Nenhuma necessidade de reposição agora: a cobertura da loja está dentro da
-            política (estoque mínimo/cobertura-alvo) para todos os produtos acompanhados.
+            Nenhuma necessidade identificada nos produtos monitorados. Confira os mínimos, máximos e a demanda cadastrados se esperava uma sugestão.
           </p>
         ) : (
           <div className="max-h-[55vh] space-y-3 overflow-y-auto pr-1">
