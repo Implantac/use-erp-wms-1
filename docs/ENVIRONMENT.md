@@ -38,7 +38,7 @@ O ambiente de build do Lovable não recebeu `VITE_SUPABASE_URL` nem `VITE_SUPABA
 - `public/config.js` volta a conter **somente** o URL do projeto e a chave `anon`/publishable — valores públicos, cuja proteção vem do RLS.
 - `index.html` já carrega o arquivo antes do app e `config.ts` o prioriza sobre `VITE_*`, então o site funciona em qualquer domínio sem depender do ambiente de build.
 - A instalação local (Docker) mantém a precedência: cada campo só é preenchido se ainda estiver vazio.
-- O gate SEC-02 passa a ter `public/config.js` como única exceção nomeada, e apenas para o identificador do projeto. JWTs, tokens de acesso, chaves `service_role` e strings de conexão continuam vetados nesse arquivo e em todos os demais.
+- O gate SEC-02 passa a ter exceções nomeadas, e apenas para o identificador do projeto: `public/config.js` e os artefatos gerados no build do MCP (`supabase/functions/mcp/index.ts`, `.lovable/mcp/manifest.json`), que são reescritos a partir de `.env` a cada start do servidor. JWTs, tokens de acesso, chaves `service_role` e strings de conexão continuam vetados nesses arquivos e em todos os demais.
 
 **Risco registrado:** o identificador do projeto e a chave publicável ficam versionados e no JS servido. São valores públicos por natureza, mas a segurança depende exclusivamente do RLS revisado. A rotação das chaves legadas e a revogação do token GitHub compartilhado em texto continuam pendentes e urgentes.
 

@@ -16,7 +16,13 @@ const PATTERNS = [
 // e a chave publicavel do projeto — valores publicos, cuja protecao vem do RLS.
 // JWTs, tokens e segredos continuam vetados nele. Ver docs/ENVIRONMENT.md 0.3.
 const RUNTIME_CONFIG_FILE = 'public/config.js';
-const REF_ALLOWED_FILES = new Set([RUNTIME_CONFIG_FILE]);
+// Artefatos gerados no build a partir de .env: carregam o identificador publico
+// do projeto, nunca segredos. JWTs e tokens continuam vetados neles.
+const GENERATED_MCP_FILES = [
+  'supabase/functions/mcp/index.ts',
+  '.lovable/mcp/manifest.json',
+];
+const REF_ALLOWED_FILES = new Set([RUNTIME_CONFIG_FILE, ...GENERATED_MCP_FILES]);
 // Segredos que jamais podem aparecer, nem mesmo no arquivo de runtime.
 const RUNTIME_FORBIDDEN = [
   ['chave service_role', /service_role/i],
