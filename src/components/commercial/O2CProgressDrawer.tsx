@@ -17,11 +17,11 @@ const STEP_LABEL: Record<O2CStepKey, string> = {
 function stepIcon(status: O2CStepStatus | 'pending') {
   switch (status) {
     case 'running':
-      return <Loader2 className="h-4 w-4 animate-spin text-primary" />;
+      return <Loader2 className="h-4 w-4 animate-spin text-primary-text" />;
     case 'ok':
       return <CheckCircle2 className="h-4 w-4 text-emerald-500" />;
     case 'failed':
-      return <XCircle className="h-4 w-4 text-destructive" />;
+      return <XCircle className="h-4 w-4 text-destructive-text" />;
     case 'skipped':
       return <MinusCircle className="h-4 w-4 text-muted-foreground" />;
     default:
@@ -93,7 +93,7 @@ export function O2CProgressDrawer({ open, onOpenChange, orderId, events, stepOrd
           </ol>
 
           {error && (
-            <div className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
+            <div className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive-text">
               {error}
             </div>
           )}

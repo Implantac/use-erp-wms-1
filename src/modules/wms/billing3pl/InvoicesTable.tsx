@@ -40,7 +40,7 @@ export function InvoicesTable({ invoices, contracts }: { invoices: Invoice[]; co
                     <TableCell>{brl(i.picking_amount)}</TableCell>
                     <TableCell>{brl(i.packing_amount)}</TableCell>
                     <TableCell>{brl(i.minimum_adjustment)}</TableCell>
-                    <TableCell className="text-right font-bold text-primary">{brl(i.total_amount)}</TableCell>
+                    <TableCell className="text-right font-bold text-primary-text">{brl(i.total_amount)}</TableCell>
                   </TableRow>
                 );
               })}

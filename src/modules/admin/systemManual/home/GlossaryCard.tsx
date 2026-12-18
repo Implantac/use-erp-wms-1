@@ -47,7 +47,7 @@ export function GlossaryCard() {
     <Card className="mt-6">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <BookMarked className="h-5 w-5 text-primary" /> Glossário do ERP — a linguagem que você vai ouvir
+          <BookMarked className="h-5 w-5 text-primary-text" /> Glossário do ERP — a linguagem que você vai ouvir
         </CardTitle>
         <CardDescription>
           {GLOBAL_GLOSSARY.length} termos técnicos, fiscais e operacionais traduzidos para linguagem de negócio.
@@ -133,7 +133,7 @@ export function GlossaryCard() {
               <button
                 type="button"
                 onClick={() => { setQ(''); setCat('all'); }}
-                className="text-primary hover:underline"
+                className="text-primary-text hover:underline"
               >
                 Limpar filtros
               </button>
@@ -151,7 +151,7 @@ export function GlossaryCard() {
             {filtered.map((g: GlossaryTerm, i) => (
               <div key={`${g.term}-${i}`} className="rounded-lg border p-3 bg-muted/10 hover:border-primary/40 transition-colors">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <p className="text-sm font-semibold text-primary flex items-center gap-2 flex-wrap">
+                  <p className="text-sm font-semibold text-primary-text flex items-center gap-2 flex-wrap">
                     <HighlightText text={g.term} search={q} />
                     {g.acronym && (
                       <Badge variant="outline" className="text-[10px] font-mono">

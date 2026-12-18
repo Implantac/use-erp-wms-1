@@ -79,7 +79,7 @@ export default function APSMulti() {
       ) : data.length === 0 ? (
         <Card>
           <CardContent className="p-10 text-center text-muted-foreground">
-            <CheckCircle2 className="h-8 w-8 mx-auto mb-2 text-primary" />
+            <CheckCircle2 className="h-8 w-8 mx-auto mb-2 text-primary-text" />
             Nenhuma ordem pendente para sequenciar.
           </CardContent>
         </Card>
@@ -115,7 +115,7 @@ export default function APSMulti() {
                             <div>{r.machine_name}</div>
                             {r.machine_sector && <div className="text-muted-foreground">{r.machine_sector}</div>}
                           </>
-                        ) : <span className="text-destructive">—</span>}
+                        ) : <span className="text-destructive-text">—</span>}
                       </TableCell>
                       <TableCell className="text-xs">
                         {r.operator ? (
@@ -138,7 +138,7 @@ export default function APSMulti() {
                             <Badge variant="outline" className="bg-green-500/10 text-green-600 border-green-500/20 text-[10px]">OK</Badge>
                           ) : (
                             r.conflicts.map((c) => (
-                              <Badge key={c} variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 text-[10px]">
+                              <Badge key={c} variant="outline" className="bg-destructive/10 text-destructive-text border-destructive/20 text-[10px]">
                                 {CONFLICT_LABEL[c] ?? c}
                               </Badge>
                             ))
@@ -157,7 +157,7 @@ export default function APSMulti() {
               <Card key={machine}>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm flex items-center gap-2">
-                    <Cpu className="h-4 w-4 text-primary" /> {machine}
+                    <Cpu className="h-4 w-4 text-primary-text" /> {machine}
                     <Badge variant="outline" className="ml-auto text-[10px]">{rows.length} OP</Badge>
                   </CardTitle>
                 </CardHeader>

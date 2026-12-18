@@ -33,7 +33,7 @@ export function PDVCustomerPicker({ open, query, filteredClients, onQueryChange,
         aria-label="Selecionar cliente"
       >
         <div className="flex items-center gap-3 mb-4">
-          <div className="p-2.5 bg-primary/10 text-primary rounded-lg"><User className="h-5 w-5" /></div>
+          <div className="p-2.5 bg-primary/10 text-primary-text rounded-lg"><User className="h-5 w-5" /></div>
           <div>
             <h3 className="font-black text-lg">Identificar cliente</h3>
             <p className="text-xs text-muted-foreground">Busque por nome, CPF/CNPJ ou email.</p>
@@ -60,7 +60,7 @@ export function PDVCustomerPicker({ open, query, filteredClients, onQueryChange,
                 onClick={() => onSelect(c)}
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                  <div className="h-9 w-9 rounded-full bg-primary/10 text-primary-text flex items-center justify-center font-bold text-xs shrink-0">
                     {c.name.slice(0, 2).toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">

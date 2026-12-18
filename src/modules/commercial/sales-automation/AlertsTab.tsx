@@ -25,7 +25,7 @@ export function AlertsTab() {
           <div className="text-xs text-muted-foreground">🔥 Leads Quentes</div>
         </CardContent></Card>
         <Card className="border-destructive/30"><CardContent className="p-4 text-center">
-          <div className="text-2xl font-bold text-destructive">{riskClients.length}</div>
+          <div className="text-2xl font-bold text-destructive-text">{riskClients.length}</div>
           <div className="text-xs text-muted-foreground">⚠️ Risco de Perda</div>
         </CardContent></Card>
         <Card><CardContent className="p-4 text-center">

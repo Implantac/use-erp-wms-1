@@ -17,7 +17,7 @@ export const UsersStats = ({ users }: UsersStatsProps) => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
       <Card><CardContent className="p-4 flex items-center gap-3">
-        <div className="p-2 rounded-lg bg-primary/10"><UsersIcon className="h-5 w-5 text-primary" /></div>
+        <div className="p-2 rounded-lg bg-primary/10"><UsersIcon className="h-5 w-5 text-primary-text" /></div>
         <div><p className="text-sm text-muted-foreground">Total</p><p className="text-2xl font-bold">{stats.total}</p></div>
       </CardContent></Card>
       <Card><CardContent className="p-4 flex items-center gap-3">

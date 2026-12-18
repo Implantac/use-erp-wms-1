@@ -103,7 +103,7 @@ export default function AccountingDashboard() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base font-medium flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-primary" />
+              <TrendingUp className="h-4 w-4 text-primary-text" />
               Receita vs Despesa (6 meses)
             </CardTitle>
           </CardHeader>
@@ -139,7 +139,7 @@ export default function AccountingDashboard() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base font-medium flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-primary" />
+              <TrendingUp className="h-4 w-4 text-primary-text" />
               Evolução do Patrimônio Líquido
             </CardTitle>
           </CardHeader>

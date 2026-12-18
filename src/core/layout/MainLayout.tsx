@@ -61,7 +61,7 @@ export const MainLayout = () => {
       <div className="flex min-h-dvh items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-3">
           <div className="relative">
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            <Loader2 className="h-8 w-8 animate-spin text-primary-text" />
             <div className="absolute inset-0 h-8 w-8 animate-ping rounded-full bg-primary/20" />
           </div>
           <p className="text-sm text-muted-foreground animate-pulse">Carregando...</p>
@@ -105,7 +105,7 @@ export const MainLayout = () => {
           <Suspense
             fallback={
               <div className="flex min-h-[40vh] items-center justify-center">
-                <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                <Loader2 className="h-6 w-6 animate-spin text-primary-text" />
               </div>
             }
           >

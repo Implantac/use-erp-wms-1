@@ -61,9 +61,9 @@ export function levelColor(level: LogLine["level"]) {
     case "warn":
       return "text-amber-500";
     case "error":
-      return "text-destructive";
+      return "text-destructive-text";
     default:
-      return "text-primary";
+      return "text-primary-text";
   }
 }
 

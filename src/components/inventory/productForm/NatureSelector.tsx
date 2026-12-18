@@ -31,7 +31,7 @@ export function NatureSelector({ value, onChange }: Props) {
                 : 'border-border hover:border-primary/40 hover:bg-muted/40'
             )}
           >
-            <Icon className={cn('h-5 w-5 mb-2', active ? 'text-primary' : 'text-muted-foreground')} />
+            <Icon className={cn('h-5 w-5 mb-2', active ? 'text-primary-text' : 'text-muted-foreground')} />
             <div className="font-semibold text-sm">{n.label}</div>
             <div className="text-xs text-muted-foreground mt-1">{n.hint}</div>
           </button>

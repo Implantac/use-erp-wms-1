@@ -184,7 +184,7 @@ export function BillingCard({
                 </span>
                 <span>
                   Inadimplência:{" "}
-                  <strong className={delinquencyRate > 0 ? "text-destructive" : "text-foreground"}>
+                  <strong className={delinquencyRate > 0 ? "text-destructive-text" : "text-foreground"}>
                     {delinquencyRate.toFixed(1)}%
                   </strong>
                 </span>

@@ -117,7 +117,7 @@ export function PostmortemActions({ postmortemId }: { postmortemId: string }) {
                 <TableRow key={a.id}>
                   <TableCell className="max-w-[260px] truncate" title={a.title}>{a.title}</TableCell>
                   <TableCell><Badge variant={PRIORITY_VARIANT[a.priority] ?? 'secondary'}>{a.priority}</Badge></TableCell>
-                  <TableCell className={`text-xs ${overdue ? 'text-destructive font-semibold' : ''}`}>
+                  <TableCell className={`text-xs ${overdue ? 'text-destructive-text font-semibold' : ''}`}>
                     {a.due_at ? new Date(a.due_at).toLocaleString('pt-BR') : '—'}
                   </TableCell>
                   <TableCell><Badge variant={STATUS_VARIANT[a.status] ?? 'outline'}>{a.status}</Badge></TableCell>

@@ -20,12 +20,12 @@ export function RealtimeStatusIndicator() {
     CHANNEL_ERROR: {
       label: "Erro de Conexão",
       icon: AlertCircle,
-      className: "bg-destructive/10 text-destructive border-destructive/20",
+      className: "bg-destructive/10 text-destructive-text border-destructive/20",
     },
     TIMED_OUT: {
       label: "Tempo Esgotado",
       icon: AlertCircle,
-      className: "bg-destructive/10 text-destructive border-destructive/20",
+      className: "bg-destructive/10 text-destructive-text border-destructive/20",
     },
     CLOSED: {
       label: "Desconectado",

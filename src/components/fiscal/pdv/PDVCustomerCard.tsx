@@ -44,7 +44,7 @@ export function PDVCustomerCard({
       {customer ? (
         <div className="space-y-2">
           <div className="flex items-start gap-3">
-            <div className="h-10 w-10 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+            <div className="h-10 w-10 rounded-full bg-primary/10 text-primary-text flex items-center justify-center">
               <UserCheck className="h-5 w-5" />
             </div>
             <div className="flex-1 min-w-0">

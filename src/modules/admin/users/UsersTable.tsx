@@ -77,7 +77,7 @@ export const UsersTable = ({ users, onEdit }: UsersTableProps) => {
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                      <span className="text-sm font-medium text-primary">
+                      <span className="text-sm font-medium text-primary-text">
                         {user.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                       </span>
                     </div>
@@ -119,7 +119,7 @@ export const UsersTable = ({ users, onEdit }: UsersTableProps) => {
                           <><UserX className="h-4 w-4 mr-2 text-red-600" /><span className="text-red-600">Bloquear</span></>
                         )}
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => handleDeleteUser(user)} className="text-destructive"><Trash2 className="h-4 w-4 mr-2" />Excluir</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => handleDeleteUser(user)} className="text-destructive-text"><Trash2 className="h-4 w-4 mr-2" />Excluir</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>

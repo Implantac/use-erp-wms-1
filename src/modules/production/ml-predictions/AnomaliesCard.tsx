@@ -40,7 +40,7 @@ export function AnomaliesCard({ anomalies }: { anomalies: Anomalies }) {
                 <p className="text-sm font-medium">Anomalias Identificadas:</p>
                 {anomalies.filter(a => a.isAnomaly).map((a, i) => (
                   <div key={i} className={cn('p-3 rounded-lg text-sm flex items-center gap-3', a.anomalyType === 'low' ? 'bg-destructive/10' : 'bg-chart-2/10')}>
-                    {a.anomalyType === 'low' ? <ArrowDownRight className="h-4 w-4 text-destructive" /> : <ArrowUpRight className="h-4 w-4 text-chart-2" />}
+                    {a.anomalyType === 'low' ? <ArrowDownRight className="h-4 w-4 text-destructive-text" /> : <ArrowUpRight className="h-4 w-4 text-chart-2" />}
                     <span><strong>{a.date}</strong>: {a.rate} peças/h (Z={a.zScore}) — {a.anomalyType === 'low' ? 'Produtividade anormalmente baixa' : 'Pico atípico de produtividade'}</span>
                   </div>
                 ))}

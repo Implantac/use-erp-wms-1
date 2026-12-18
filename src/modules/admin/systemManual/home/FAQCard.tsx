@@ -8,7 +8,7 @@ export function FAQCard() {
     <Card className="mt-6">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <HelpCircle className="h-5 w-5 text-primary" /> Perguntas frequentes do implantador
+          <HelpCircle className="h-5 w-5 text-primary-text" /> Perguntas frequentes do implantador
         </CardTitle>
         <CardDescription>
           Dúvidas reais que aparecem em toda implantação. Se a sua não estiver aqui, veja o FAQ do módulo específico.

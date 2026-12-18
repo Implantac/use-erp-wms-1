@@ -67,7 +67,7 @@ export default function ProductionMachinesPage() {
       <Button onClick={newMachine} disabled={!currentCompany}><Plus className="h-4 w-4 mr-1" /> Cadastrar equipamento</Button>
     </PageHeader>
     {!currentCompany ? <p role="alert" className="text-sm text-muted-foreground">Selecione uma empresa para consultar equipamentos.</p>
-      : loadError ? <p role="alert" className="text-sm text-destructive">Falha ao consultar equipamentos. Nenhum cadastro pode ser confirmado.</p>
+      : loadError ? <p role="alert" className="text-sm text-destructive-text">Falha ao consultar equipamentos. Nenhum cadastro pode ser confirmado.</p>
       : <Card><CardContent className="pt-6">
         <p className="text-xs text-muted-foreground mb-4">Cadastro físico distinto da capacidade por turno. Estado operacional, operador e OP são somente leitura aqui; apontamentos exigem validação própria.</p>
         {machines.length === 0 ? <p className="text-sm text-muted-foreground">Nenhum equipamento cadastrado para a empresa selecionada.</p>

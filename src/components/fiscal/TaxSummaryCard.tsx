@@ -20,7 +20,7 @@ export function TaxSummaryCard({ icms, icmsST = 0, difal = 0, pis, cofins, ipi, 
     <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent p-4">
       <div className="flex items-center gap-2 mb-3">
         <div className="rounded-md bg-primary/10 p-1.5">
-          <Sparkles className="h-4 w-4 text-primary" />
+          <Sparkles className="h-4 w-4 text-primary-text" />
         </div>
         <div>
           <div className="text-sm font-semibold">Impostos calculados automaticamente</div>

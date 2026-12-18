@@ -50,7 +50,7 @@ export default function BrainLearningPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-base flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-primary" aria-hidden="true" /> Calibração de confiança
+              <TrendingUp className="h-4 w-4 text-primary-text" aria-hidden="true" /> Calibração de confiança
             </CardTitle>
             <p className="text-xs text-muted-foreground" id="calibration-desc">
               Confiança declarada × taxa real de aprovação. Linhas próximas = IA bem calibrada.
@@ -76,7 +76,7 @@ export default function BrainLearningPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-base flex items-center gap-2">
-              <Brain className="h-4 w-4 text-primary" aria-hidden="true" /> Aprovação por módulo
+              <Brain className="h-4 w-4 text-primary-text" aria-hidden="true" /> Aprovação por módulo
             </CardTitle>
             <p className="text-xs text-muted-foreground" id="bymodule-desc">Onde o Cérebro entrega mais valor</p>
           </CardHeader>

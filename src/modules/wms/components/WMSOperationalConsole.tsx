@@ -30,7 +30,7 @@ export default function WMSOperationalConsole() {
     );
   }
 
-  if (error) return <div role="alert" className="text-destructive flex items-center gap-3">Não foi possível carregar as operações WMS. <Button variant="outline" onClick={() => void refetch()}>Tentar novamente</Button></div>;
+  if (error) return <div role="alert" className="text-destructive-text flex items-center gap-3">Não foi possível carregar as operações WMS. <Button variant="outline" onClick={() => void refetch()}>Tentar novamente</Button></div>;
 
   const sections = [
     {
@@ -140,7 +140,7 @@ export default function WMSOperationalConsole() {
              <span className="text-xs text-muted-foreground">Local: {item.location || 'Não informado'}</span>
           </div>
           <div className="text-right">
-             <div className="text-sm font-bold text-destructive">{item.available_qty}</div>
+             <div className="text-sm font-bold text-destructive-text">{item.available_qty}</div>
             <div className="text-[10px] text-muted-foreground">un</div>
           </div>
         </div>
@@ -156,7 +156,7 @@ export default function WMSOperationalConsole() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="p-2 rounded-lg bg-primary/10">
-                  <section.icon className="h-4 w-4 text-primary" />
+                  <section.icon className="h-4 w-4 text-primary-text" />
                 </div>
                 <div>
                   <CardTitle className="text-base">{section.title}</CardTitle>
@@ -175,7 +175,7 @@ export default function WMSOperationalConsole() {
                 <span className="text-xs italic">Sem pendências</span>
               </div>
             )}
-            <Button variant="ghost" size="sm" className="w-full mt-2 text-xs h-8 text-primary" asChild>
+            <Button variant="ghost" size="sm" className="w-full mt-2 text-xs h-8 text-primary-text" asChild>
               <Link to={section.link}>Ver todos os registros</Link>
             </Button>
           </CardContent>

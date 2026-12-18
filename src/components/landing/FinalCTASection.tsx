@@ -13,12 +13,12 @@ export default function FinalCTASection({ onLogin, onWhatsApp }: Props) {
       <div className="relative container mx-auto px-4 lg:px-8 py-20 md:py-28 text-center">
         <div className="max-w-2xl mx-auto">
           <div className="h-14 w-14 rounded-2xl bg-primary/15 flex items-center justify-center mx-auto mb-6 ring-4 ring-primary/5">
-            <Zap className="text-primary h-6 w-6" />
+            <Zap className="text-primary-text h-6 w-6" />
           </div>
 
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight leading-tight text-background">
             Sua empresa merece crescer{' '}
-            <span className="text-primary">com controle.</span>
+            <span className="text-primary-text">com controle.</span>
           </h2>
           <p className="text-base md:text-lg text-background/60 mb-8 max-w-lg mx-auto">
             Pare de perder dinheiro com desorganização. Comece agora e veja resultado em dias, não meses.

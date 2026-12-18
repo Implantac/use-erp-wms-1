@@ -18,7 +18,7 @@ export function ModuleSidebar({ manual }: { manual: ModuleManual }) {
               className="flex items-center justify-between text-sm rounded-md px-3 py-2 hover:bg-muted transition-colors group"
             >
               <span className="truncate">{r.label}</span>
-              <ExternalLink className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary" />
+              <ExternalLink className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary-text" />
             </Link>
           ))}
         </CardContent>

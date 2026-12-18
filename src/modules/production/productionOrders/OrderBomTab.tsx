@@ -28,11 +28,11 @@ export function OrderBomTab({ productId }: Props) {
   return (
     <div className="space-y-4">
       <div role="note" className="flex items-start gap-2 rounded-lg border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
-        <Layers className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        <Layers className="mt-0.5 h-4 w-4 shrink-0 text-primary-text" aria-hidden="true" />
         <p>Estrutura <strong>atual do produto</strong>, não revisão congelada desta OP. Consulta sem edição, reserva ou baixa. Quantidades por unidade de saída e conversões ainda precisam ser aprovadas; conclusão da OP permanece bloqueada.</p>
       </div>
 
-      {error ? <p className="text-sm text-destructive">Não foi possível carregar a estrutura atual do produto.</p>
+      {error ? <p className="text-sm text-destructive-text">Não foi possível carregar a estrutura atual do produto.</p>
         : isLoading ? <div className="h-20 animate-pulse rounded-lg bg-muted" />
         : items.length === 0 ? <p className="py-4 text-center text-sm text-muted-foreground">Nenhum componente na estrutura atual. Não libere a produção sem ficha e roteiro aprovados.</p>
         : <ul className="divide-y divide-border rounded-lg border">

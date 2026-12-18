@@ -179,7 +179,7 @@ export default function ConstructionProjectDetail() {
         <Button variant="ghost" size="icon" onClick={() => navigate('/construcao/obras')}>
           <ArrowLeft className="h-4 w-4" />
         </Button>
-        <HardHat className="h-7 w-7 text-primary" />
+        <HardHat className="h-7 w-7 text-primary-text" />
         <div className="flex-1">
           <h1 className="text-2xl font-bold">{project?.name ?? 'Obra'}</h1>
           <p className="text-sm text-muted-foreground">
@@ -321,7 +321,7 @@ export default function ConstructionProjectDetail() {
                         </div>
                       </div>
                       {d.activities && <p className="mt-2 text-sm">{d.activities}</p>}
-                      {d.incidents && <p className="mt-1 text-sm text-destructive">⚠ {d.incidents}</p>}
+                      {d.incidents && <p className="mt-1 text-sm text-destructive-text">⚠ {d.incidents}</p>}
                     </div>
                   ))}
                 </div>

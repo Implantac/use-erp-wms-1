@@ -123,7 +123,7 @@ export default function StockTransfersPage() {
       <div className="grid gap-6">
         {isError ? (
           <div role="alert" className="flex flex-col items-start gap-3 rounded-md border border-destructive/30 bg-destructive/5 p-4">
-            <p className="text-sm text-destructive">Não foi possível consultar as transferências. Tente novamente.</p>
+            <p className="text-sm text-destructive-text">Não foi possível consultar as transferências. Tente novamente.</p>
             <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>Tentar novamente</Button>
           </div>
         ) : transfers && transfers.length > 0 ? (
@@ -245,13 +245,13 @@ export default function StockTransfersPage() {
                           {(log.quantity > 0 || log.divergence > 0) && (
                             <div className="mt-1 flex gap-4 text-[10px] font-bold uppercase text-muted-foreground">
                               <span>Qtd: {log.quantity}</span>
-                              {log.divergence > 0 && <span className="text-destructive">Divergência: {log.divergence}</span>}
+                              {log.divergence > 0 && <span className="text-destructive-text">Divergência: {log.divergence}</span>}
                             </div>
                           )}
                         </div>
                       ))}
                       {historyLoading && <p role="status" className="text-sm text-muted-foreground">Consultando histórico...</p>}
-                      {historyError && <div role="alert" className="space-y-2"><p className="text-sm text-destructive">Não foi possível consultar o histórico.</p><Button size="sm" variant="outline" onClick={retryHistory}>Tentar novamente</Button></div>}
+                      {historyError && <div role="alert" className="space-y-2"><p className="text-sm text-destructive-text">Não foi possível consultar o histórico.</p><Button size="sm" variant="outline" onClick={retryHistory}>Tentar novamente</Button></div>}
                       {!historyLoading && !historyError && history.length === 0 && <p className="text-sm text-muted-foreground">Sem movimentações registradas.</p>}
                     </div>
                   </ScrollArea>

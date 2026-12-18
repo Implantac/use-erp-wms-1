@@ -23,16 +23,16 @@ export function ProductsCustomersGrid({
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between gap-2">
             <Link to="/success/produtos/sem-giro" className="group inline-flex items-center gap-1.5 hover:underline underline-offset-4">
-              <CardTitle className="flex items-center gap-2 text-base group-hover:text-primary transition-colors">
+              <CardTitle className="flex items-center gap-2 text-base group-hover:text-primary-text transition-colors">
                 <Snowflake className="h-4 w-4 text-amber-500" /> Produtos sem giro
               </CardTitle>
-              <ChevronRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+              <ChevronRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary-text transition-colors" />
             </Link>
             <Badge variant="outline" className="text-[10px]">
               {totals.stagnantSkuCount} SKUs · {brl(totals.stagnantCapital)}
             </Badge>
           </div>
-          <p className="text-[11px] text-muted-foreground">0 vendas nos últimos 90 dias · ordenado por capital imobilizado · <Link to="/success/produtos/sem-giro" className="text-primary hover:underline">ver todos</Link></p>
+          <p className="text-[11px] text-muted-foreground">0 vendas nos últimos 90 dias · ordenado por capital imobilizado · <Link to="/success/produtos/sem-giro" className="text-primary-text hover:underline">ver todos</Link></p>
         </CardHeader>
         <CardContent className="space-y-2">
           {slowMoving.length === 0 && <p className="text-sm text-muted-foreground">Todos os SKUs venderam nos últimos 90 dias. 🎉</p>}
@@ -84,12 +84,12 @@ export function ProductsCustomersGrid({
       <Card>
         <CardHeader className="pb-3">
           <Link to="/success/produtos/mais-vendidos" className="group inline-flex items-center gap-1.5 hover:underline underline-offset-4">
-            <CardTitle className="flex items-center gap-2 text-base group-hover:text-primary transition-colors">
+            <CardTitle className="flex items-center gap-2 text-base group-hover:text-primary-text transition-colors">
               <Flame className="h-4 w-4 text-red-500" /> Mais vendidos (90d)
             </CardTitle>
-            <ChevronRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+            <ChevronRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary-text transition-colors" />
           </Link>
-          <p className="text-[11px] text-muted-foreground">Produtos que puxam o faturamento · <Link to="/success/produtos/mais-vendidos" className="text-primary hover:underline">ver todos</Link></p>
+          <p className="text-[11px] text-muted-foreground">Produtos que puxam o faturamento · <Link to="/success/produtos/mais-vendidos" className="text-primary-text hover:underline">ver todos</Link></p>
         </CardHeader>
         <CardContent className="space-y-2">
           {bestSellers.length === 0 && <p className="text-sm text-muted-foreground">Sem vendas.</p>}
@@ -109,7 +109,7 @@ export function ProductsCustomersGrid({
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Layers className="h-4 w-4 text-primary" /> Estoque por família
+            <Layers className="h-4 w-4 text-primary-text" /> Estoque por família
           </CardTitle>
           <p className="text-[11px] text-muted-foreground">Giro e estagnação por categoria de confecção</p>
         </CardHeader>
@@ -143,7 +143,7 @@ export function ProductsCustomersGrid({
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Users className="h-4 w-4 text-primary" /> Melhores clientes
+            <Users className="h-4 w-4 text-primary-text" /> Melhores clientes
           </CardTitle>
           <p className="text-[11px] text-muted-foreground">Volume de compra nos últimos 12 meses</p>
         </CardHeader>
@@ -174,7 +174,7 @@ export function ProductsCustomersGrid({
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Truck className="h-4 w-4 text-primary" /> Top fornecedores (90d)
+            <Truck className="h-4 w-4 text-primary-text" /> Top fornecedores (90d)
           </CardTitle>
           <p className="text-[11px] text-muted-foreground">Concentração de compras · economia potencial renegociando 5%</p>
         </CardHeader>

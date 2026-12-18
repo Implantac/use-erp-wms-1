@@ -405,7 +405,7 @@ export default function ManagerTower() {
               <Card>
                 <CardHeader className="pb-1">
                   <CardDescription>SKUs em ruptura</CardDescription>
-                  <CardTitle className={`text-xl ${kpis.ruptures > 0 ? 'text-destructive' : ''}`}>{kpis.ruptures}</CardTitle>
+                  <CardTitle className={`text-xl ${kpis.ruptures > 0 ? 'text-destructive-text' : ''}`}>{kpis.ruptures}</CardTitle>
                 </CardHeader>
               </Card>
               <Card>
@@ -716,7 +716,7 @@ export default function ManagerTower() {
                           <TableCell className="text-right">{money(Number(r.consigned_value))}</TableCell>
                           <TableCell className="text-right">
                             {Number(r.sold_value) - Number(r.settled_value) > 0 ? (
-                              <span className="font-medium text-warning">{money(Number(r.sold_value) - Number(r.settled_value))}</span>
+                              <span className="font-medium text-warning-text">{money(Number(r.sold_value) - Number(r.settled_value))}</span>
                             ) : (
                               <span className="text-muted-foreground">—</span>
                             )}

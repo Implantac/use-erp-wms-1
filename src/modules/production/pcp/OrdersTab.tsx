@@ -69,7 +69,7 @@ export function OrdersTab({ filtered, search, setSearch, statusFilter, setStatus
                   <TableCell><div className="flex items-center gap-2">{pct === null ? <span className="text-xs">—</span> : <><Progress value={pct} className="h-2 w-16" /><span className="text-xs">{pct.toFixed(0)}%</span></>}</div></TableCell>
                   <TableCell><StatusBadge status={o.status} type="production" /></TableCell>
                   <TableCell><StatusBadge status={o.priority} type="priority" /></TableCell>
-                  <TableCell><div className="flex items-center gap-1">{hasValidDue ? format(due!, 'dd/MM/yyyy') : '—'}{isDelayed && <AlertTriangle className="h-3 w-3 text-destructive" />}</div></TableCell>
+                  <TableCell><div className="flex items-center gap-1">{hasValidDue ? format(due!, 'dd/MM/yyyy') : '—'}{isDelayed && <AlertTriangle className="h-3 w-3 text-destructive-text" />}</div></TableCell>
                   <TableCell className="text-right">
                     <div className="flex gap-1 justify-end">
                       {o.status === 'planned' && <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => onStatusChange(o, 'in_progress')}><Play className="h-3 w-3 mr-1" /> Iniciar</Button>}

@@ -31,7 +31,7 @@ export default function TargetAudienceSection() {
               className="flex items-center gap-4 p-5 rounded-xl bg-card border border-border/50 hover:border-primary/25 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 group cursor-default"
             >
               <div className="h-11 w-11 rounded-xl bg-primary/8 flex items-center justify-center shrink-0 group-hover:bg-primary/15 group-hover:scale-105 transition-all duration-300">
-                <s.icon className="h-5 w-5 text-primary" />
+                <s.icon className="h-5 w-5 text-primary-text" />
               </div>
               <div className="min-w-0">
                 <span className="text-sm font-bold leading-tight block">{s.label}</span>

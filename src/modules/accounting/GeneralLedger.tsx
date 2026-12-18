@@ -180,7 +180,7 @@ export default function GeneralLedgerPage() {
                     <TableCell>{entry.description}</TableCell>
                     <TableCell className="text-right">{entry.debit > 0 ? formatBRL(entry.debit) : '-'}</TableCell>
                     <TableCell className="text-right">{entry.credit > 0 ? formatBRL(entry.credit) : '-'}</TableCell>
-                    <TableCell className={cn('text-right font-medium', entry.balance < 0 && 'text-destructive')}>
+                    <TableCell className={cn('text-right font-medium', entry.balance < 0 && 'text-destructive-text')}>
                       {formatBRL(entry.balance)}
                     </TableCell>
                   </TableRow>

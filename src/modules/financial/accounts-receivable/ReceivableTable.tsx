@@ -62,7 +62,7 @@ export function ReceivableTable({ accounts, now, onReceive, onView, onDelete }: 
                 </TableCell>
                 <TableCell className="text-right text-sm">{formatBRL(Number(account.original_amount ?? account.amount))}</TableCell>
                 <TableCell className="text-right text-sm font-medium">{formatBRL(Number(account.open_amount ?? account.amount))}</TableCell>
-                <TableCell className="text-right text-sm text-success">{formatBRL(Number(account.paid_amount ?? 0))}</TableCell>
+                <TableCell className="text-right text-sm text-success-text">{formatBRL(Number(account.paid_amount ?? 0))}</TableCell>
                 <TableCell className="text-sm text-muted-foreground">
                   {account.total_installments && account.total_installments > 1
                     ? `${account.installment_number}/${account.total_installments}`
@@ -73,7 +73,7 @@ export function ReceivableTable({ accounts, now, onReceive, onView, onDelete }: 
                   <div className="flex justify-end gap-1">
                     {account.status !== 'paid' && account.status !== 'cancelled' && (
                       <>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-success hover:text-success" onClick={() => onReceive(account)} title="Registrar recebimento">
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-success-text hover:text-success-text" onClick={() => onReceive(account)} title="Registrar recebimento">
                           <DollarSign className="h-4 w-4" />
                         </Button>
                         {(account.status === 'overdue' || (account.status === 'pending' && new Date(account.due_date) < now)) && (
@@ -87,7 +87,7 @@ export function ReceivableTable({ accounts, now, onReceive, onView, onDelete }: 
                     <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => onView(account)}>
                       <Eye className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" onClick={() => onDelete(account.id)}>
+                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive-text hover:text-destructive-text" onClick={() => onDelete(account.id)}>
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>

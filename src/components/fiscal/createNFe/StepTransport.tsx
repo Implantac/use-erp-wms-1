@@ -20,7 +20,7 @@ export function StepTransport({ carrierName, setCarrierName, freightType, setFre
     <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-primary">
+          <div className="flex items-center gap-2 text-primary-text">
             <Truck className="h-5 w-5" />
             <h3 className="font-bold uppercase tracking-wider text-xs">Dados do Transportador</h3>
           </div>
@@ -42,7 +42,7 @@ export function StepTransport({ carrierName, setCarrierName, freightType, setFre
           </div>
         </div>
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-primary">
+          <div className="flex items-center gap-2 text-primary-text">
             <Scale className="h-5 w-5" />
             <h3 className="font-bold uppercase tracking-wider text-xs">Volumes e Peso</h3>
           </div>

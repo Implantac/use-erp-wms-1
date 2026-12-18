@@ -56,7 +56,7 @@ export default function HeroSection({ onLogin, onWhatsApp }: Props) {
             <div className="flex flex-col gap-3 mb-8 items-center lg:items-start">
               {quickWins.map((item) => (
                 <div key={item} className="flex items-start gap-2.5 text-sm font-medium text-foreground/85">
-                  <CheckCircle2 className="h-4 w-4 text-success shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-success-text shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -116,7 +116,7 @@ export default function HeroSection({ onLogin, onWhatsApp }: Props) {
                 {['C', 'A', 'R', 'M'].map((letter) => (
                   <div
                     key={letter}
-                    className="h-7 w-7 rounded-full border-2 border-background bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center text-[10px] font-bold text-primary"
+                    className="h-7 w-7 rounded-full border-2 border-background bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center text-[10px] font-bold text-primary-text"
                   >
                     {letter}
                   </div>
@@ -137,7 +137,7 @@ export default function HeroSection({ onLogin, onWhatsApp }: Props) {
               className="text-center bg-card/95 backdrop-blur-sm border border-border/40 rounded-xl p-4 md:p-5 shadow-md hover:-translate-y-0.5 hover:shadow-lg hover:border-primary/20 transition-all duration-300"
             >
               <s.icon className="h-4 w-4 text-primary/50 mx-auto mb-2" />
-              <p className="text-xl sm:text-2xl md:text-3xl font-extrabold text-primary">{s.value}</p>
+              <p className="text-xl sm:text-2xl md:text-3xl font-extrabold text-primary-text">{s.value}</p>
               <p className="text-[10px] sm:text-xs text-muted-foreground mt-1 leading-tight">{s.label}</p>
             </div>
           ))}

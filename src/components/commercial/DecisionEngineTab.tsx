@@ -92,7 +92,7 @@ export default function DecisionEngineTab() {
     });
   };
 
-  const urgencyColor = urgencyScore >= 70 ? 'text-destructive' : urgencyScore >= 40 ? 'text-amber-500' : 'text-emerald-500';
+  const urgencyColor = urgencyScore >= 70 ? 'text-destructive-text' : urgencyScore >= 40 ? 'text-amber-500' : 'text-emerald-500';
   const urgencyLabel = urgencyScore >= 70 ? 'URGENTE' : urgencyScore >= 40 ? 'ATENÇÃO' : 'TRANQUILO';
 
   return (
@@ -103,7 +103,7 @@ export default function DecisionEngineTab() {
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div className="flex items-center gap-4">
               <div className="relative">
-                <Brain className="h-10 w-10 text-primary" />
+                <Brain className="h-10 w-10 text-primary-text" />
                 <span className="absolute -top-1 -right-1 flex h-4 w-4">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-4 w-4 bg-primary"></span>
@@ -128,10 +128,10 @@ export default function DecisionEngineTab() {
       {/* Quick Stats */}
       <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
         {[
-          { icon: AlertTriangle, label: 'Atrasados', value: overdue.length, color: 'text-destructive', bg: 'border-destructive/30' },
-          { icon: Clock, label: 'Hoje', value: todayTasks.length, color: 'text-primary', bg: 'border-primary/30' },
+          { icon: AlertTriangle, label: 'Atrasados', value: overdue.length, color: 'text-destructive-text', bg: 'border-destructive/30' },
+          { icon: Clock, label: 'Hoje', value: todayTasks.length, color: 'text-primary-text', bg: 'border-primary/30' },
           { icon: Flame, label: 'Quentes', value: hotLeads.length, color: 'text-orange-500', bg: 'border-orange-500/30' },
-          { icon: UserX, label: 'Risco', value: riskClients.length, color: 'text-destructive', bg: 'border-destructive/30' },
+          { icon: UserX, label: 'Risco', value: riskClients.length, color: 'text-destructive-text', bg: 'border-destructive/30' },
           { icon: Target, label: 'Inativos', value: dormant.length, color: 'text-amber-500', bg: 'border-amber-500/30' },
           { icon: TrendingUp, label: 'Pipeline', value: `R$ ${(pipelineValue / 1000).toFixed(0)}k`, color: 'text-emerald-500', bg: 'border-emerald-500/30' },
         ].map((s) => (
@@ -151,7 +151,7 @@ export default function DecisionEngineTab() {
           <div className="flex items-center justify-between">
             <div>
               <CardTitle className="text-sm flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-primary" />Plano de Ação Diário (IA)
+                <Sparkles className="h-4 w-4 text-primary-text" />Plano de Ação Diário (IA)
               </CardTitle>
               <CardDescription>A IA analisa toda a carteira e gera ações priorizadas</CardDescription>
             </div>
@@ -172,7 +172,7 @@ export default function DecisionEngineTab() {
 
           {loadingPlan && (
             <div className="text-center py-8">
-              <Loader2 className="h-8 w-8 animate-spin mx-auto text-primary mb-3" />
+              <Loader2 className="h-8 w-8 animate-spin mx-auto text-primary-text mb-3" />
               <p className="text-sm text-muted-foreground">Analisando carteira e gerando plano...</p>
             </div>
           )}
@@ -256,7 +256,7 @@ export default function DecisionEngineTab() {
                   <ul className="space-y-1">
                     {aiPlan.tips!.map((tip: string, i: number) => (
                       <li key={i} className="text-xs text-muted-foreground flex items-start gap-2">
-                        <span className="text-primary">•</span> {tip}
+                        <span className="text-primary-text">•</span> {tip}
                       </li>
                     ))}
                   </ul>
@@ -271,7 +271,7 @@ export default function DecisionEngineTab() {
       {overdue.length > 0 && (
         <Card className="border-destructive/40">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-destructive flex items-center gap-2">
+            <CardTitle className="text-sm text-destructive-text flex items-center gap-2">
               <AlertTriangle className="h-4 w-4" />
               {overdue.length} Follow-ups Atrasados — Ação Imediata
             </CardTitle>

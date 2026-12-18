@@ -28,7 +28,7 @@ export function AlertsTab({ machinesList }: { machinesList: Machine[] }) {
           ))}
           {alerts.length === 0 && (
             <div className="text-center py-8 text-muted-foreground">
-              <CheckCircle className="h-8 w-8 mx-auto mb-2 text-success" />
+              <CheckCircle className="h-8 w-8 mx-auto mb-2 text-success-text" />
               <p>Nenhum alerta preditivo. Todas as máquinas operam normalmente.</p>
             </div>
           )}

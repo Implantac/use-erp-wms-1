@@ -45,7 +45,7 @@ export function ForecastSnapshotHistory({ periodKey }: Props) {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
-          <History className="h-4 w-4 text-primary" />
+          <History className="h-4 w-4 text-primary-text" />
           Histórico de Snapshots — {periodKey}
         </CardTitle>
         <Button
@@ -73,7 +73,7 @@ export function ForecastSnapshotHistory({ periodKey }: Props) {
                 <Badge variant="outline" className="gap-1">
                   {deltaForecast >= 0
                     ? <TrendingUp className="h-3 w-3 text-emerald-500" />
-                    : <TrendingDown className="h-3 w-3 text-destructive" />}
+                    : <TrendingDown className="h-3 w-3 text-destructive-text" />}
                   Variação forecast: {deltaForecast >= 0 ? '+' : ''}{formatBRL(deltaForecast)}
                 </Badge>
                 <span className="text-muted-foreground">

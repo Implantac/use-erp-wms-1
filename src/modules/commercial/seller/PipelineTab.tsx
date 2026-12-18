@@ -43,7 +43,7 @@ export function PipelineTab({ funnel, openFunnel, funnelValue, openAlerts }: Pip
                         <Badge variant="outline" className="text-[10px]">{getFunnelStageLabel(item.stage)}</Badge>
                         {days > 14 && <Badge variant="destructive" className="text-[10px]">⏰ {days}d parado</Badge>}
                       </div>
-                      <p className="text-xs text-primary font-semibold mt-0.5">{formatBRL(item.value)}</p>
+                      <p className="text-xs text-primary-text font-semibold mt-0.5">{formatBRL(item.value)}</p>
                     </div>
                     <Badge variant="secondary" className="text-[10px]">{item.probability}%</Badge>
                   </div>

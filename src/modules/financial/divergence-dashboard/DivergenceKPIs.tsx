@@ -30,7 +30,7 @@ export function DivergenceKPIs({ openCount, overdueCount, stockCount, bankCount 
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-3xl font-bold text-destructive">{overdueCount}</p>
+          <p className="text-3xl font-bold text-destructive-text">{overdueCount}</p>
           <p className="text-xs text-muted-foreground mt-1">Prazo estourado</p>
         </CardContent>
       </Card>

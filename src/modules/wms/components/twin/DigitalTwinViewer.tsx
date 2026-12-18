@@ -26,7 +26,7 @@ export default function DigitalTwinViewer() {
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="text-center space-y-6 z-10 bg-background/40 backdrop-blur-md p-8 rounded-2xl border border-white/10 shadow-2xl transition-transform group-hover:scale-105">
           <div className="relative">
-            <Layers className="h-20 w-20 text-primary mx-auto opacity-80 animate-bounce" />
+            <Layers className="h-20 w-20 text-primary-text mx-auto opacity-80 animate-bounce" />
             <div className="absolute -top-2 -right-2">
               <span className="flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>

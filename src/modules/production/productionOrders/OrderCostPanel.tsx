@@ -61,7 +61,7 @@ export function OrderCostPanel({ order, bomLines }: { order: ProductionOrderRow;
       </CardHeader>
       <CardContent className="space-y-4">
         {loadError ? (
-          <p role="alert" className="text-sm text-destructive">Falha ao carregar consumos/custos; o confronto não pôde ser montado.</p>
+          <p role="alert" className="text-sm text-destructive-text">Falha ao carregar consumos/custos; o confronto não pôde ser montado.</p>
         ) : comparison.lines.length === 0 ? (
           <p className="text-sm text-muted-foreground">Sem ficha de materiais para esta OP; não há previsto para confrontar.</p>
         ) : (

@@ -39,7 +39,7 @@ export function ManualLinkDialog({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <LinkIcon className="h-5 w-5 text-primary" />
+            <LinkIcon className="h-5 w-5 text-primary-text" />
             Vincular Produto do Sistema
           </DialogTitle>
         </DialogHeader>
@@ -68,7 +68,7 @@ export function ManualLinkDialog({
                   className="flex items-center justify-between p-3 rounded-lg border hover:border-primary transition-all hover:bg-primary/5 group"
                 >
                   <div>
-                    <p className="text-sm font-bold group-hover:text-primary transition-colors">{p.name}</p>
+                    <p className="text-sm font-bold group-hover:text-primary-text transition-colors">{p.name}</p>
                     <p className="text-[10px] text-muted-foreground">Cód: {p.code}</p>
                   </div>
                   <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Vincular ${p.name}`} onClick={() => onConfirm(p.id)}>

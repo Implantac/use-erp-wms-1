@@ -98,7 +98,7 @@ export function ProductionDailyQueue() {
         {sections.map((s) => (
           <div key={s.title} className="space-y-2">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
-              <s.icon className="h-4 w-4 text-primary" /> {s.title}
+              <s.icon className="h-4 w-4 text-primary-text" /> {s.title}
             </p>
             {s.rows.length === 0 ? (
               <p className="text-sm text-muted-foreground">{s.empty}</p>

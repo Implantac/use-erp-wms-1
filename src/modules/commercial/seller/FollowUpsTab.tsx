@@ -19,7 +19,7 @@ export function FollowUpsTab({ followUps, clients, onComplete }: FollowUpsTabPro
     <Card>
       <CardHeader>
         <CardTitle className="text-sm font-medium flex items-center gap-2">
-          <Calendar className="h-4 w-4 text-primary" />
+          <Calendar className="h-4 w-4 text-primary-text" />
           Follow-ups Pendentes
           <Badge variant="secondary">{pending.length}</Badge>
         </CardTitle>
@@ -41,7 +41,7 @@ export function FollowUpsTab({ followUps, clients, onComplete }: FollowUpsTabPro
                     <p className="text-xs text-muted-foreground">{client?.name || 'Cliente'}</p>
                     <p className="text-[10px] text-muted-foreground mt-0.5">
                       {format(new Date(fu.scheduled_date), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}
-                      {isOverdue && <span className="text-destructive ml-1 font-medium">• Atrasado</span>}
+                      {isOverdue && <span className="text-destructive-text ml-1 font-medium">• Atrasado</span>}
                     </p>
                   </div>
                   <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => onComplete(fu.id)}>

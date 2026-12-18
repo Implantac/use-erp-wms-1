@@ -12,7 +12,7 @@ export default function FoodFeedDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Produção (Toneladas)</CardTitle>
-            <Utensils className="h-4 w-4 text-primary" />
+            <Utensils className="h-4 w-4 text-primary-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">340t</div>
@@ -23,7 +23,7 @@ export default function FoodFeedDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Segurança Alimentar</CardTitle>
-            <ShieldCheck className="h-4 w-4 text-success" />
+            <ShieldCheck className="h-4 w-4 text-success-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">100% OK</div>
@@ -34,7 +34,7 @@ export default function FoodFeedDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Cadeia de Frio</CardTitle>
-            <ThermometerSnowflake className="h-4 w-4 text-primary" />
+            <ThermometerSnowflake className="h-4 w-4 text-primary-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">-18.2°C</div>

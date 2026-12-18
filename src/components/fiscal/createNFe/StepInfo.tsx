@@ -17,7 +17,7 @@ export function StepInfo({ operationType, setOperationType, naturezaOp, setNatur
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-primary">
+          <div className="flex items-center gap-2 text-primary-text">
             <Info className="h-5 w-5" />
             <h3 className="font-bold uppercase tracking-wider text-xs">Informações da Operação</h3>
           </div>
@@ -37,7 +37,7 @@ export function StepInfo({ operationType, setOperationType, naturezaOp, setNatur
           </div>
         </div>
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-primary">
+          <div className="flex items-center gap-2 text-primary-text">
             <Sparkles className="h-5 w-5" />
             <h3 className="font-bold uppercase tracking-wider text-xs">Configuração Inteligente</h3>
           </div>

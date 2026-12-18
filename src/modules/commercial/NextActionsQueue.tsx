@@ -64,7 +64,7 @@ export function NextActionsQueue({ clients, sellerId }: Props) {
           <div className="space-y-2">
             {items.slice(0, 15).map((f) => (
               <div key={f.id} className={`flex items-center gap-3 rounded-lg border p-3 ${f.overdue ? 'border-destructive/40 bg-destructive/5' : ''}`}>
-                <div className={`flex h-9 w-9 items-center justify-center rounded-full ${f.overdue ? 'bg-destructive/20 text-destructive' : 'bg-muted text-muted-foreground'}`}>
+                <div className={`flex h-9 w-9 items-center justify-center rounded-full ${f.overdue ? 'bg-destructive/20 text-destructive-text' : 'bg-muted text-muted-foreground'}`}>
                   <CalendarClock className="h-4 w-4" />
                 </div>
                 <div className="min-w-0 flex-1">

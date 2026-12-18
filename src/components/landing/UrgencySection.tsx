@@ -21,12 +21,12 @@ export default function UrgencySection({ onWhatsApp }: Props) {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 mb-6">
-              <Sparkles className="h-4 w-4 text-primary animate-pulse" />
-              <Badge variant="secondary" className="text-primary font-semibold text-xs border border-primary/20 px-4 py-1">Implantação limitada</Badge>
+              <Sparkles className="h-4 w-4 text-primary-text animate-pulse" />
+              <Badge variant="secondary" className="text-primary-text font-semibold text-xs border border-primary/20 px-4 py-1">Implantação limitada</Badge>
             </div>
 
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">
-              Apenas <span className="text-primary">5 novas empresas</span> por mês
+              Apenas <span className="text-primary-text">5 novas empresas</span> por mês
             </h2>
             <p className="text-muted-foreground text-base md:text-lg mb-8 max-w-lg mx-auto">
               Limitamos as implantações para garantir qualidade, acompanhamento real e resultado para cada cliente.
@@ -41,7 +41,7 @@ export default function UrgencySection({ onWhatsApp }: Props) {
               {guarantees.map((g) => (
                 <div key={g.text} className="flex items-center gap-3 p-4 rounded-xl bg-muted/30 border border-border/30 hover:border-primary/20 transition-colors duration-200">
                   <div className="h-10 w-10 rounded-lg bg-primary/8 flex items-center justify-center shrink-0">
-                    <g.icon className="h-4 w-4 text-primary" />
+                    <g.icon className="h-4 w-4 text-primary-text" />
                   </div>
                   <div>
                     <span className="text-sm font-bold block leading-tight text-foreground">{g.text}</span>

@@ -40,7 +40,7 @@ const Companies = () => {
     return (
       <PageContainer>
         <div className="flex items-center justify-center min-h-[400px]">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary-text" />
         </div>
       </PageContainer>
     );
@@ -60,7 +60,7 @@ const Companies = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <Card className="bg-primary/5 border-primary/20">
           <CardContent className="p-4 flex items-center gap-4">
-            <div className="p-3 bg-primary/10 rounded-xl"><Building2 className="text-primary h-6 w-6" /></div>
+            <div className="p-3 bg-primary/10 rounded-xl"><Building2 className="text-primary-text h-6 w-6" /></div>
             <div>
               <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Empresa matriz</p>
               <p className="font-bold">{stats.headquarters?.tradeName || 'Não identificada'}</p>
@@ -78,7 +78,7 @@ const Companies = () => {
         </Card>
         <Card>
           <CardContent className="p-4 flex items-center gap-4">
-            <div className="p-3 bg-primary/10 rounded-lg"><Building2 className="text-primary h-6 w-6" /></div>
+            <div className="p-3 bg-primary/10 rounded-lg"><Building2 className="text-primary-text h-6 w-6" /></div>
             <div>
               <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Total de empresas</p>
               <p className="text-2xl font-black">{stats.total}</p>

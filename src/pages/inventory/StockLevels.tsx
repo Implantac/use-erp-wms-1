@@ -65,7 +65,7 @@ export default function StockLevelsPage() {
       <Tabs defaultValue="all" className="space-y-4">
         <TabsList className="flex-wrap h-auto gap-1">
           <TabsTrigger value="all">Todos ({stockLevels.length})</TabsTrigger>
-          <TabsTrigger value="critical" className="text-destructive">Críticos ({criticalItems.length})</TabsTrigger>
+          <TabsTrigger value="critical" className="text-destructive-text">Críticos ({criticalItems.length})</TabsTrigger>
           <TabsTrigger value="low" className="text-amber-600">Baixos ({lowItems.length})</TabsTrigger>
           <TabsTrigger value="excess" className="text-blue-600">Excesso ({excessItems.length})</TabsTrigger>
           <TabsTrigger value="abc" className="gap-1"><BarChart3 className="h-4 w-4" />Curva ABC</TabsTrigger>

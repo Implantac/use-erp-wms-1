@@ -20,14 +20,14 @@ export function EnergyTab({ machinesList, totalEnergy, runningCount, avgEfficien
         </Card>
         <Card>
           <CardContent className="pt-6 text-center space-y-2">
-            <Battery className="h-8 w-8 mx-auto text-success" />
+            <Battery className="h-8 w-8 mx-auto text-success-text" />
             <p className="text-sm text-muted-foreground">Eficiência Energética Média</p>
-            <p className="text-4xl font-black text-success">{avgEfficiency.toFixed(0)}%</p>
+            <p className="text-4xl font-black text-success-text">{avgEfficiency.toFixed(0)}%</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6 text-center space-y-2">
-            <TrendingUp className="h-8 w-8 mx-auto text-primary" />
+            <TrendingUp className="h-8 w-8 mx-auto text-primary-text" />
             <p className="text-sm text-muted-foreground">kW por Máquina Ativa</p>
             <p className="text-4xl font-black">{runningCount > 0 ? (totalEnergy / runningCount).toFixed(1) : '0'}</p>
           </CardContent>
@@ -50,7 +50,7 @@ export function EnergyTab({ machinesList, totalEnergy, runningCount, avgEfficien
                   <TableCell className="font-medium">{m.name}</TableCell>
                   <TableCell><Badge variant="outline" className="text-xs">{m.status}</Badge></TableCell>
                   <TableCell className="text-right font-mono">{m.telemetry!.power} kW</TableCell>
-                  <TableCell className="text-right"><span className={cn(m.telemetry!.energyEfficiency >= 80 ? 'text-success' : 'text-warning-text')}>{m.telemetry!.energyEfficiency}%</span></TableCell>
+                  <TableCell className="text-right"><span className={cn(m.telemetry!.energyEfficiency >= 80 ? 'text-success-text' : 'text-warning-text')}>{m.telemetry!.energyEfficiency}%</span></TableCell>
                   <TableCell className="text-right font-mono">{m.telemetry!.rpm}</TableCell>
                 </TableRow>
               ))}

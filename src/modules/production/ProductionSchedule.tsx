@@ -127,7 +127,7 @@ export default function ProductionSchedulePage() {
     const isLate = !['completed', 'cancelled'].includes(s.status || '') && isAfter(now, new Date(s.planned_end));
     if (s.status === 'cancelled') return <Badge variant="secondary">Cancelado</Badge>;
     if (isLate) return <Badge variant="destructive">Atrasado</Badge>;
-    if (s.status === 'completed') return <Badge className="bg-success/15 text-success border-success/30">Janela encerrada</Badge>;
+    if (s.status === 'completed') return <Badge className="bg-success/15 text-success-text border-success/30">Janela encerrada</Badge>;
     if (s.actual_start) return <Badge className="bg-warning/15 text-warning-text border-warning/30">Janela iniciada</Badge>;
     return <Badge variant="outline">Agendado</Badge>;
   };
@@ -139,7 +139,7 @@ export default function ProductionSchedulePage() {
       </PageHeader>
 
       {!hasCompany && <p role="alert" className="text-sm text-muted-foreground">Selecione uma empresa para consultar a programação.</p>}
-      {loadError && <p role="alert" className="text-sm text-destructive">Falha na leitura da programação; não interprete a lista vazia como ausência de agendamentos.</p>}
+      {loadError && <p role="alert" className="text-sm text-destructive-text">Falha na leitura da programação; não interprete a lista vazia como ausência de agendamentos.</p>}
       {hasCompany && !loadError && <>
       <div className="grid gap-4 md:grid-cols-4">
         <KPICard title="Total Agendados" value={enriched.length} icon={<Calendar className="h-5 w-5" />} accentColor="primary" index={0} />

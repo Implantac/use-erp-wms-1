@@ -58,7 +58,7 @@ export function MRPNeedsTab({ materialNeeds }: { materialNeeds: NetMaterialNeed[
                     <TableCell className="text-right font-mono">{formatNumber(need.blockedOrUnverified)}</TableCell>
                     <TableCell className="text-right font-mono">{formatNumber(need.available)}</TableCell>
                     <TableCell className="text-right font-mono">{formatNumber(need.onOrder)}{need.draftPurchase > 0 ? <span className="block text-[10px] text-muted-foreground">+ {formatNumber(need.draftPurchase)} em rascunho (não conta)</span> : null}</TableCell>
-                    <TableCell className={cn('text-right font-mono font-bold', need.netRequirement > 0 ? 'text-destructive' : 'text-green-600')}>{formatNumber(need.netRequirement)}</TableCell>
+                    <TableCell className={cn('text-right font-mono font-bold', need.netRequirement > 0 ? 'text-destructive-text' : 'text-green-600')}>{formatNumber(need.netRequirement)}</TableCell>
                     <TableCell><div className="flex items-center gap-2"><Progress value={coverage} className="h-2 w-16" /><span className="text-xs">{Math.round(coverage)}%</span></div></TableCell>
                     <TableCell>{need.leadTimeDays !== null ? `${need.leadTimeDays} d${need.lateRisk ? ' · risco' : ''}` : '—'}</TableCell>
                     <TableCell><MRPStatusBadge status={need.status} /></TableCell>

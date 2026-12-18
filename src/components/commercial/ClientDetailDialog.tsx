@@ -69,7 +69,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: Props) {
         <div className="grid grid-cols-4 gap-2">
           <div className="rounded-lg border p-2.5 text-center">
             <p className="text-[10px] text-muted-foreground uppercase">Total Compras</p>
-            <p className="text-sm font-bold text-primary">{formatBRL(client.total_purchases || 0)}</p>
+            <p className="text-sm font-bold text-primary-text">{formatBRL(client.total_purchases || 0)}</p>
           </div>
           <div className="rounded-lg border p-2.5 text-center">
             <p className="text-[10px] text-muted-foreground uppercase">Ticket Médio</p>
@@ -81,7 +81,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: Props) {
           </div>
           <div className="rounded-lg border p-2.5 text-center">
             <p className="text-[10px] text-muted-foreground uppercase">Última Compra</p>
-            <p className={`text-sm font-bold ${daysSinceLastPurchase && daysSinceLastPurchase > 90 ? 'text-destructive' : ''}`}>
+            <p className={`text-sm font-bold ${daysSinceLastPurchase && daysSinceLastPurchase > 90 ? 'text-destructive-text' : ''}`}>
               {daysSinceLastPurchase !== null ? `${daysSinceLastPurchase}d` : '—'}
             </p>
           </div>
@@ -91,7 +91,7 @@ export function ClientDetailDialog({ client, open, onOpenChange }: Props) {
           <div className="space-y-1">
             <div className="flex justify-between text-xs">
               <span className="text-muted-foreground">Crédito: {formatBRL(client.current_balance)} / {formatBRL(client.credit_limit)}</span>
-              <span className={`font-medium ${creditUsage > 80 ? 'text-destructive' : ''}`}>{creditUsage.toFixed(0)}%</span>
+              <span className={`font-medium ${creditUsage > 80 ? 'text-destructive-text' : ''}`}>{creditUsage.toFixed(0)}%</span>
             </div>
             <Progress value={Math.min(creditUsage, 100)} className="h-1.5" />
           </div>

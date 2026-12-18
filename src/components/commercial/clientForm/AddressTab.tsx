@@ -34,7 +34,7 @@ export function AddressTab({ formData, update, errors, handleCepLookup, cepLoadi
               {cepLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <MapPin className="h-4 w-4" />}
             </Button>
           </div>
-          {errors.address_zip_code && <p className="text-xs text-destructive">{errors.address_zip_code}</p>}
+          {errors.address_zip_code && <p className="text-xs text-destructive-text">{errors.address_zip_code}</p>}
         </div>
         <div className="col-span-2 space-y-2">
           <Label>Logradouro</Label>

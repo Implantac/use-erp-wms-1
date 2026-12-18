@@ -141,7 +141,7 @@ export default function Subscribe() {
         </Link>
         <div className="flex items-center justify-between">
           <h1 className="flex items-center gap-2 text-3xl font-bold">
-            <Sparkles className="h-7 w-7 text-primary" /> Confirmar assinatura
+            <Sparkles className="h-7 w-7 text-primary-text" /> Confirmar assinatura
           </h1>
           <RealtimeStatusIndicator />
         </div>
@@ -267,19 +267,19 @@ export default function Subscribe() {
               {selectedPlan && (
                 <ul className="space-y-1.5 text-sm">
                   <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary" /> {selectedPlan.max_users} usuários
+                    <Check className="h-4 w-4 text-primary-text" /> {selectedPlan.max_users} usuários
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary" />{' '}
+                    <Check className="h-4 w-4 text-primary-text" />{' '}
                     {selectedPlan.max_orders_month.toLocaleString('pt-BR')} pedidos/mês
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary" />{' '}
+                    <Check className="h-4 w-4 text-primary-text" />{' '}
                     {selectedPlan.allowed_modules?.length ?? 0} módulos inclusos
                   </li>
                   {selectedPlan.trial_days > 0 && (
                     <li className="flex items-center gap-2">
-                      <Check className="h-4 w-4 text-primary" /> {selectedPlan.trial_days} dias de
+                      <Check className="h-4 w-4 text-primary-text" /> {selectedPlan.trial_days} dias de
                       teste grátis
                     </li>
                   )}

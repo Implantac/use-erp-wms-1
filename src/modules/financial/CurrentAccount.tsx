@@ -67,7 +67,7 @@ function CurrentAccountTable({ rows, search }: { rows: Row[]; search: string }) 
           <CardContent className="p-0">
             <div className="px-4 py-3 border-b flex items-center justify-between bg-muted/40">
               <div className="font-semibold">{g.party}</div>
-              <div className={`font-mono font-semibold ${g.total > 0 ? 'text-warning-text' : 'text-success'}`}>
+              <div className={`font-mono font-semibold ${g.total > 0 ? 'text-warning-text' : 'text-success-text'}`}>
                 Saldo: {formatBRL(g.total)}
               </div>
             </div>
@@ -92,10 +92,10 @@ function CurrentAccountTable({ rows, search }: { rows: Row[]; search: string }) 
                       <TableCell className="text-sm font-mono">{r.invoice_number || '—'}</TableCell>
                       <TableCell className="text-sm">{r.description}</TableCell>
                       <TableCell className="text-right font-mono">{formatBRL(r.debit)}</TableCell>
-                      <TableCell className="text-right font-mono text-success">{formatBRL(r.credit)}</TableCell>
+                      <TableCell className="text-right font-mono text-success-text">{formatBRL(r.credit)}</TableCell>
                       <TableCell className="text-right font-mono font-semibold">{formatBRL(r.balance)}</TableCell>
                       <TableCell>
-                        {r.status === 'paid' && <Badge className="bg-success/15 text-success">Pago</Badge>}
+                        {r.status === 'paid' && <Badge className="bg-success/15 text-success-text">Pago</Badge>}
                         {r.status === 'pending' && <Badge variant="outline">Pendente</Badge>}
                         {r.status === 'overdue' && <Badge variant="destructive">Vencido</Badge>}
                         {r.status === 'partial' && <Badge className="bg-warning/15 text-warning-text">Parcial</Badge>}

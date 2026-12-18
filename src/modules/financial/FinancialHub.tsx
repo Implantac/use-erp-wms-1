@@ -179,7 +179,7 @@ export default function FinancialHub() {
                   <p className="font-medium text-sm">{a.name}</p>
                   <p className="text-xs text-muted-foreground">{a.bank_name}</p>
                 </div>
-                <span className={cn('font-bold text-sm', Number(a.balance) < 0 && 'text-destructive')}>{formatBRL(Number(a.balance))}</span>
+                <span className={cn('font-bold text-sm', Number(a.balance) < 0 && 'text-destructive-text')}>{formatBRL(Number(a.balance))}</span>
               </button>
             ))}
             {accounts.length === 0 && (

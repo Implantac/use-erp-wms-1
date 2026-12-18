@@ -31,7 +31,7 @@ export function KpiRow({ totals, cashflow }: { totals: SuccessData["totals"]; ca
         <CardContent className="pt-4">
           <div className="flex items-center justify-between mb-1">
             <p className="text-xs text-muted-foreground">Clientes ativos</p>
-            <Users className="h-3.5 w-3.5 text-primary" />
+            <Users className="h-3.5 w-3.5 text-primary-text" />
           </div>
           <p className="text-xl font-bold tabular-nums">{totals.activeCustomers}</p>
         </CardContent>
@@ -40,7 +40,7 @@ export function KpiRow({ totals, cashflow }: { totals: SuccessData["totals"]; ca
         <CardContent className="pt-4">
           <div className="flex items-center justify-between mb-1">
             <p className="text-xs text-muted-foreground">Pedidos abertos</p>
-            <ShoppingCart className="h-3.5 w-3.5 text-primary" />
+            <ShoppingCart className="h-3.5 w-3.5 text-primary-text" />
           </div>
           <p className="text-xl font-bold tabular-nums">{totals.ordersOpen}</p>
         </CardContent>

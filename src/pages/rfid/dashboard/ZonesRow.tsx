@@ -82,7 +82,7 @@ export function ZonesRow({ loading, eventsByZone, readers, tags, offlineReaders,
             <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
               {offlineReaders.map(r => (
                 <div key={r.id} className="flex items-start gap-2 p-2 rounded-md bg-destructive/5 border border-destructive/20">
-                  <WifiOff className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+                  <WifiOff className="h-4 w-4 text-destructive-text mt-0.5 shrink-0" />
                   <div className="min-w-0">
                     <p className="text-xs font-medium truncate">Leitor offline: {r.name}</p>
                     <p className="text-[10px] text-muted-foreground">{r.code} • {r.location || 'Sem local'}</p>

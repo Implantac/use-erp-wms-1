@@ -102,7 +102,7 @@ export default function AgroFarms() {
                       <div className="flex justify-end gap-1">
                         <Button asChild variant="ghost" size="icon"><Link to={`/agro/fazendas/${f.id}`}><ChevronRight className="h-4 w-4" /></Link></Button>
                         <Button variant="ghost" size="icon" onClick={async () => { if (await confirm({ title: 'Excluir fazenda?', description: `A fazenda ${f.name} será excluída.`, confirmLabel: 'Excluir', variant: 'destructive' })) deleteFarm.mutate(f.id); }}>
-                          <Trash2 className="h-4 w-4 text-destructive" />
+                          <Trash2 className="h-4 w-4 text-destructive-text" />
                         </Button>
                       </div>
                     </TableCell>

@@ -18,7 +18,7 @@ export function StepTaxes({ items, totalIcms, totalIpi, totalPis, totalCofins, t
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
       <div className="flex items-center gap-4 border-b pb-4">
-        <Calculator className="h-6 w-6 text-primary" />
+        <Calculator className="h-6 w-6 text-primary-text" />
         <div>
           <h3 className="text-xl font-bold">Apuração de Tributos</h3>
           <p className="text-sm text-muted-foreground">Valores calculados automaticamente com base nas regras fiscais vigentes</p>

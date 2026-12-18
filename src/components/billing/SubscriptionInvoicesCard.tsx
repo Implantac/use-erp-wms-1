@@ -24,7 +24,7 @@ export function SubscriptionInvoicesCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Receipt className="h-4 w-4 text-primary" /> Faturas da assinatura
+          <Receipt className="h-4 w-4 text-primary-text" /> Faturas da assinatura
         </CardTitle>
       </CardHeader>
       <CardContent>

@@ -6,16 +6,16 @@ import { format } from 'date-fns';
 import type { ProductionEvent } from '@/hooks/production/useProductionEvents';
 
 const eventTypeLabels: Record<string, { label: string; color: string }> = {
-  op_created: { label: 'OP Criada', color: 'bg-primary/15 text-primary' },
-  op_started: { label: 'OP Iniciada', color: 'bg-success/15 text-success' },
-  op_completed: { label: 'OP Concluída', color: 'bg-success/20 text-success' },
-  op_cancelled: { label: 'OP Cancelada', color: 'bg-destructive/15 text-destructive' },
+  op_created: { label: 'OP Criada', color: 'bg-primary/15 text-primary-text' },
+  op_started: { label: 'OP Iniciada', color: 'bg-success/15 text-success-text' },
+  op_completed: { label: 'OP Concluída', color: 'bg-success/20 text-success-text' },
+  op_cancelled: { label: 'OP Cancelada', color: 'bg-destructive/15 text-destructive-text' },
   op_status_changed: { label: 'Status OP', color: 'bg-muted text-muted-foreground' },
-  step_started: { label: 'Etapa Iniciada', color: 'bg-primary/10 text-primary' },
+  step_started: { label: 'Etapa Iniciada', color: 'bg-primary/10 text-primary-text' },
   step_paused: { label: 'Etapa Pausada', color: 'bg-warning/15 text-warning-text' },
-  step_completed: { label: 'Etapa Concluída', color: 'bg-success/10 text-success' },
+  step_completed: { label: 'Etapa Concluída', color: 'bg-success/10 text-success-text' },
   step_updated: { label: 'Etapa Atualizada', color: 'bg-muted text-muted-foreground' },
-  iot_threshold_exceeded: { label: 'IoT Alerta', color: 'bg-destructive/15 text-destructive' },
+  iot_threshold_exceeded: { label: 'IoT Alerta', color: 'bg-destructive/15 text-destructive-text' },
   iot_anomaly: { label: 'IoT Anomalia', color: 'bg-warning/15 text-warning-text' },
 };
 
@@ -30,7 +30,7 @@ export default function ShopFloorEventFeed({ events }: Props) {
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-base flex items-center gap-2">
-          <Radio className="h-4 w-4 animate-pulse text-primary" /> Feed de Eventos — Tempo Real
+          <Radio className="h-4 w-4 animate-pulse text-primary-text" /> Feed de Eventos — Tempo Real
           <Badge variant="outline" className="text-xs ml-auto">{events.length} hoje</Badge>
         </CardTitle>
       </CardHeader>

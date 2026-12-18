@@ -137,7 +137,7 @@ export const CompanyDialog = ({ open, onOpenChange, editingCompany }: CompanyDia
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Building2 className="h-5 w-5 text-primary" />
+            <Building2 className="h-5 w-5 text-primary-text" />
              {editingCompany ? 'Editar empresa' : 'Cadastrar empresa'}
           </DialogTitle>
         </DialogHeader>
@@ -202,7 +202,7 @@ export const CompanyDialog = ({ open, onOpenChange, editingCompany }: CompanyDia
             
             <TabsContent value="config" className="space-y-4 pt-4">
               <div className="rounded-lg bg-primary/5 p-4 mb-4 border border-primary/10">
-                <p className="text-sm text-primary font-medium flex items-center gap-2">
+                <p className="text-sm text-primary-text font-medium flex items-center gap-2">
                   <Sparkles className="h-4 w-4" />
                   Pilar 3 — ERP Adaptativo
                 </p>

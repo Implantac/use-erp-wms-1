@@ -62,7 +62,7 @@ export function CreateOrderDialog({
       <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Package className="h-5 w-5 text-primary" />
+            <Package className="h-5 w-5 text-primary-text" />
             Novo Pedido de Venda
           </DialogTitle>
           <DialogDescription>Preencha as informações abaixo para registrar um novo pedido.</DialogDescription>
@@ -146,7 +146,7 @@ export function CreateOrderDialog({
               <div className="space-y-2">
                 {orderValidations.map((v, i) => (
                   <div key={i} className={`flex items-start gap-2 rounded-lg border p-3 text-sm ${
-                    v.type === 'block' ? 'border-destructive/50 bg-destructive/5 text-destructive' :
+                    v.type === 'block' ? 'border-destructive/50 bg-destructive/5 text-destructive-text' :
                     v.type === 'approval' ? 'border-yellow-500/50 bg-yellow-500/5 text-yellow-700 dark:text-yellow-400' :
                     'border-muted bg-muted/30 text-muted-foreground'
                   }`}>
@@ -189,7 +189,7 @@ export function CreateOrderDialog({
                     <Separator />
                     <div className="flex justify-between text-base font-bold">
                       <span>Total</span>
-                      <span className="text-primary">
+                      <span className="text-primary-text">
                         {formatBRL(formItems.reduce((s, i) => s + (i.quantity * i.unit_price - i.discount), 0) + (Number(formShipping) || 0))}
                       </span>
                     </div>

@@ -228,7 +228,7 @@ export default function CycleCount() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <CardTitle className="text-sm font-medium">Acuracidade</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-primary" />
+            <AlertTriangle className="h-4 w-4 text-primary-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{kpis.accuracy.toFixed(2)}%</div>

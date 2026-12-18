@@ -67,7 +67,7 @@ export function NFeDetailsDialog({
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Desconto</p>
-                <p className="font-medium text-destructive">-{formatCurrency(nfe.discount)}</p>
+                <p className="font-medium text-destructive-text">-{formatCurrency(nfe.discount)}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Frete</p>
@@ -75,7 +75,7 @@ export function NFeDetailsDialog({
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Total</p>
-                <p className="text-xl font-bold text-primary">{formatCurrency(nfe.total)}</p>
+                <p className="text-xl font-bold text-primary-text">{formatCurrency(nfe.total)}</p>
               </div>
             </div>
 
@@ -97,7 +97,7 @@ export function NFeDetailsDialog({
               <>
                 <Separator />
                 <div className="rounded-lg bg-destructive/10 p-4">
-                  <p className="font-medium text-destructive">Nota Cancelada</p>
+                  <p className="font-medium text-destructive-text">Nota Cancelada</p>
                   <p className="text-sm text-muted-foreground mt-1">Data: {formatDate(nfe.cancellationDate)}</p>
                   {nfe.cancellationReason && (
                     <p className="text-sm mt-2">Motivo: {nfe.cancellationReason}</p>

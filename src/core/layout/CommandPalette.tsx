@@ -219,7 +219,7 @@ export function CommandPalette() {
                 onSelect={() => handleSelect(action.href)}
                 className="gap-2"
               >
-                <Icon className="h-4 w-4 text-primary" />
+                <Icon className="h-4 w-4 text-primary-text" />
                 <span>{action.title}</span>
               </CommandItem>
             );
@@ -236,7 +236,7 @@ export function CommandPalette() {
                   onSelect={() => handleSelect(r.href)}
                   className="gap-2"
                 >
-                  <PackageSearch className="h-4 w-4 text-primary" />
+                  <PackageSearch className="h-4 w-4 text-primary-text" />
                   <span>{r.title}</span>
                   <span className="text-xs text-muted-foreground">{r.sub}</span>
                 </CommandItem>

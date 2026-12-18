@@ -49,7 +49,7 @@ export default function RFIDIntegrationPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-            <ArrowRightLeft className="h-6 w-6 text-primary" />
+            <ArrowRightLeft className="h-6 w-6 text-primary-text" />
             Integração RFID ↔ WMS
           </h1>
           <p className="text-muted-foreground">Regras de automação: eventos RFID acionando operações WMS em tempo real</p>
@@ -62,7 +62,7 @@ export default function RFIDIntegrationPage() {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card><CardContent className="pt-5 flex items-center gap-3">
-          <div className="p-2 rounded-md bg-primary/10"><Zap className="h-5 w-5 text-primary" /></div>
+          <div className="p-2 rounded-md bg-primary/10"><Zap className="h-5 w-5 text-primary-text" /></div>
           <div><p className="text-2xl font-bold">{activeRules}</p><p className="text-xs text-muted-foreground">Regras Ativas</p></div>
         </CardContent></Card>
         <Card><CardContent className="pt-5 flex items-center gap-3">

@@ -63,7 +63,7 @@ export default function ModuleManualDetail() {
   return (
     <PageContainer>
       <div className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
-        <Link to="/admin/manual" className="hover:text-primary flex items-center gap-1">
+        <Link to="/admin/manual" className="hover:text-primary-text flex items-center gap-1">
           <ArrowLeft className="h-3 w-3" /> Manual do Sistema
         </Link>
         <span>/</span>
@@ -78,7 +78,7 @@ export default function ModuleManualDetail() {
           <>
             <Badge variant="outline" className={catStyle.color}>{manual.category}</Badge>
             <Badge variant="outline" className={DIFFICULTY_STYLE[difficulty]}>{difficulty}</Badge>
-            <Badge variant="outline" className="border-primary/30 text-primary">⏱ {beginner.timeToLearn}</Badge>
+            <Badge variant="outline" className="border-primary/30 text-primary-text">⏱ {beginner.timeToLearn}</Badge>
             <Button variant="outline" size="sm" onClick={() => window.print()}>
               <Printer className="h-4 w-4 mr-2" /> Imprimir
             </Button>

@@ -28,7 +28,7 @@ export function AlertsPanel({
     <Card className="mb-4 border-destructive/40 bg-destructive/5">
       <CardHeader className="flex flex-row items-center justify-between gap-3 flex-wrap">
         <CardTitle className="text-base flex items-center gap-2">
-          <Bell className="h-4 w-4 text-destructive" />
+          <Bell className="h-4 w-4 text-destructive-text" />
           Alertas de Margem Crítica
           <Badge variant="destructive" className="ml-1">{filteredAlerts.length}</Badge>
         </CardTitle>
@@ -57,7 +57,7 @@ export function AlertsPanel({
         ) : (
           filteredAlerts.map((a) => (
             <div key={a.id} className="flex items-start gap-3 text-sm border-b border-border/40 last:border-0 pb-2 last:pb-0">
-              <AlertTriangle className={`h-4 w-4 mt-0.5 shrink-0 ${a.severity === 'critical' ? 'text-destructive' : 'text-yellow-500'}`} />
+              <AlertTriangle className={`h-4 w-4 mt-0.5 shrink-0 ${a.severity === 'critical' ? 'text-destructive-text' : 'text-yellow-500'}`} />
               <div className="flex-1 min-w-0">
                 <div className="font-medium truncate">{a.title}</div>
                 <div className="text-xs text-muted-foreground line-clamp-2">{a.description}</div>

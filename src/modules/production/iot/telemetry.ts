@@ -23,8 +23,8 @@ export interface HistoricalPoint {
 }
 
 export function getHealthColor(score: number) {
-  if (score >= 80) return 'text-success';
-  if (score >= 50) return 'text-warning';
-  return 'text-destructive';
+  if (score >= 80) return 'text-success-text';
+  if (score >= 50) return 'text-warning-text';
+  return 'text-destructive-text';
 }
 

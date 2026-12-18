@@ -45,7 +45,7 @@ export const DailyTaskBoard = () => {
       <CardHeader className="bg-primary/5 pb-4">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
-            <ClipboardList className="h-5 w-5 text-primary" />
+            <ClipboardList className="h-5 w-5 text-primary-text" />
             <CardTitle className="text-lg font-bold">Minha Operação</CardTitle>
           </div>
           <Badge variant="outline" className="bg-background text-xs">
@@ -87,14 +87,14 @@ export const DailyTaskBoard = () => {
                   </Badge>
                 </div>
                 <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
-                  <span className="flex items-center gap-1 font-bold text-primary/70 uppercase">
+                  <span className="flex items-center gap-1 font-bold text-primary-text uppercase">
                     <ArrowRight className="h-3 w-3" /> {task.module}
                   </span>
                   <span className="flex items-center gap-1">
                     <Clock className="h-3 w-3" /> {task.timeEstimate}
                   </span>
                   {task.status === 'in_progress' && (
-                    <span className="flex items-center gap-1 text-primary animate-pulse font-bold">
+                    <span className="flex items-center gap-1 text-primary-text animate-pulse font-bold">
                       <PlayCircle className="h-3 w-3" /> Em execução
                     </span>
                   )}
@@ -104,7 +104,7 @@ export const DailyTaskBoard = () => {
           ))}
         </div>
         <div className="p-4 bg-muted/20">
-          <button className="text-xs font-bold text-primary hover:underline flex items-center gap-1 w-full justify-center">
+          <button className="text-xs font-bold text-primary-text hover:underline flex items-center gap-1 w-full justify-center">
              Ver Cronograma Completo <ArrowRight className="h-3 w-3" />
           </button>
         </div>

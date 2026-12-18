@@ -80,7 +80,7 @@ export default function WMSDashboardPage() {
         <div className="flex gap-2">
           <Link to="/wms/ia">
             <Button variant="outline" className="gap-2 border-primary/20 bg-primary/5 hover:bg-primary/10">
-              <Zap className="h-4 w-4 text-primary animate-pulse" /> IA & Insights
+              <Zap className="h-4 w-4 text-primary-text animate-pulse" /> IA & Insights
             </Button>
           </Link>
           <Button
@@ -148,12 +148,12 @@ export default function WMSDashboardPage() {
               </CardHeader>
               <CardContent className="space-y-3">
                 {stats.occupancy > 85 && (
-                  <div className="flex items-start gap-3 p-3 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive">
+                  <div className="flex items-start gap-3 p-3 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive-text">
                     <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
                     <div className="space-y-1">
                       <p className="text-sm font-bold uppercase tracking-tight">Ocupação Crítica</p>
                       <p className="text-xs opacity-90">Armazém atingiu {stats.occupancy}% da capacidade total.</p>
-                      <Button variant="link" size="sm" className="h-auto p-0 text-destructive underline font-bold text-[10px]">
+                      <Button variant="link" size="sm" className="h-auto p-0 text-destructive-text underline font-bold text-[10px]">
                         LIBERAR ESPAÇO <ArrowRight className="h-3 w-3 ml-1" />
                       </Button>
                     </div>
@@ -207,11 +207,11 @@ export default function WMSDashboardPage() {
                   <div className="grid grid-cols-2 gap-4 pt-2">
                     <div className="p-2 rounded-lg bg-background/50 border text-center">
                       <p className="text-[10px] text-muted-foreground uppercase font-bold">Inbound</p>
-                      <p className="text-lg font-bold text-primary">12 <span className="text-[10px] font-normal text-muted-foreground">docs</span></p>
+                      <p className="text-lg font-bold text-primary-text">12 <span className="text-[10px] font-normal text-muted-foreground">docs</span></p>
                     </div>
                     <div className="p-2 rounded-lg bg-background/50 border text-center">
                       <p className="text-[10px] text-muted-foreground uppercase font-bold">Outbound</p>
-                      <p className="text-lg font-bold text-primary">45 <span className="text-[10px] font-normal text-muted-foreground">docs</span></p>
+                      <p className="text-lg font-bold text-primary-text">45 <span className="text-[10px] font-normal text-muted-foreground">docs</span></p>
                     </div>
                   </div>
                 </div>

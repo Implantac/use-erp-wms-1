@@ -28,7 +28,7 @@ export function StorefrontNotificationsPanel({ orderId }: { orderId?: string }) 
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="flex items-center gap-2">
-          <Mail className="h-5 w-5 text-primary" />
+          <Mail className="h-5 w-5 text-primary-text" />
           Notificações {orderId ? "do pedido" : "do commerce"}
         </CardTitle>
         <Button size="sm" variant="outline" onClick={() => dispatch.mutate()} disabled={dispatch.isPending}>

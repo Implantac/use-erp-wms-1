@@ -25,7 +25,7 @@ export function ProblemDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <AlertOctagon className="h-5 w-5 text-destructive" /> Reportar Problema
+            <AlertOctagon className="h-5 w-5 text-destructive-text" /> Reportar Problema
           </DialogTitle>
         </DialogHeader>
         <div className="space-y-4">

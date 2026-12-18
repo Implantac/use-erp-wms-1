@@ -57,7 +57,7 @@ export function NetworkMap() {
     <Card className="bg-accent/20 border-dashed overflow-hidden">
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-bold flex items-center gap-2">
-          <MapPin className="h-4 w-4 text-primary" /> Mapa de Estoque da Rede
+          <MapPin className="h-4 w-4 text-primary-text" /> Mapa de Estoque da Rede
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -75,7 +75,7 @@ export function NetworkMap() {
             <div className="space-y-2">
               {suppliers.map((u) => (
                 <div key={u.id} className="bg-background border-2 border-primary/60 rounded-lg p-3 text-center">
-                  <p className="text-[10px] font-black uppercase text-primary flex items-center justify-center gap-1">
+                  <p className="text-[10px] font-black uppercase text-primary-text flex items-center justify-center gap-1">
                     <Factory className="h-3 w-3" /> {u.name}
                   </p>
                   <p className="text-lg font-bold">{Math.round(u.available)} un</p>
@@ -105,7 +105,7 @@ export function NetworkMap() {
                     <p
                       className={cn(
                         'text-sm font-bold',
-                        status === 'critical' ? 'text-destructive' : status === 'attention' ? 'text-warning-text' : 'text-success',
+                        status === 'critical' ? 'text-destructive-text' : status === 'attention' ? 'text-warning-text' : 'text-success-text',
                       )}
                     >
                       {Math.round(u.available)} un

@@ -89,7 +89,7 @@ export function ExecutiveChartsTab({ data }: Props) {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
-              <Users className="h-4 w-4 text-primary" />Top Clientes
+              <Users className="h-4 w-4 text-primary-text" />Top Clientes
               {kpis?.concentrationPct && kpis.concentrationPct > 50 && (
                 <Badge variant="destructive" className="text-[10px]">⚠️ Concentração {kpis.concentrationPct}%</Badge>
               )}
@@ -134,7 +134,7 @@ export function ExecutiveChartsTab({ data }: Props) {
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" />Receita por Região</CardTitle>
+            <CardTitle className="text-sm flex items-center gap-2"><MapPin className="h-4 w-4 text-primary-text" />Receita por Região</CardTitle>
           </CardHeader>
           <CardContent>
             {regionData.length > 0 ? (
@@ -160,7 +160,7 @@ export function ExecutiveChartsTab({ data }: Props) {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2"><Zap className="h-4 w-4 text-primary" />Performance Vendedores</CardTitle>
+            <CardTitle className="text-sm flex items-center gap-2"><Zap className="h-4 w-4 text-primary-text" />Performance Vendedores</CardTitle>
           </CardHeader>
           <CardContent>
             {salesRepStats.length === 0 ? (
@@ -185,7 +185,7 @@ export function ExecutiveChartsTab({ data }: Props) {
         {funnelData.length > 0 && (
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm flex items-center gap-2"><Target className="h-4 w-4 text-primary" />Funil de Vendas</CardTitle>
+              <CardTitle className="text-sm flex items-center gap-2"><Target className="h-4 w-4 text-primary-text" />Funil de Vendas</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid gap-3 grid-cols-2 lg:grid-cols-3">

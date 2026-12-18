@@ -60,10 +60,10 @@ export function UnifiedGovernanceDashboard() {
       <TabsList className="flex h-auto flex-wrap"><TabsTrigger value="ledger">Estoque</TabsTrigger><TabsTrigger value="security">Auditoria</TabsTrigger><TabsTrigger value="ai">IA</TabsTrigger></TabsList>
       {metrics.map(({ title, value, type }) => <TabsContent key={type} value={type} className="py-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
-          <div className="flex items-center gap-3"><Activity className="h-5 w-5 text-primary" /><span className="font-medium">{title}</span><Badge variant="outline">{value?.error ? 'Consulta indisponível' : query.isLoading ? 'Carregando' : `${value?.count ?? 0} no período`}</Badge></div>
+          <div className="flex items-center gap-3"><Activity className="h-5 w-5 text-primary-text" /><span className="font-medium">{title}</span><Badge variant="outline">{value?.error ? 'Consulta indisponível' : query.isLoading ? 'Carregando' : `${value?.count ?? 0} no período`}</Badge></div>
           <Button variant="outline" onClick={() => setDetail(type)} disabled={!companyId}>Ver registros</Button>
         </div>
-        {value?.error && <p role="alert" className="mt-3 text-sm text-destructive">Não foi possível consultar estes registros. Tente atualizar.</p>}
+        {value?.error && <p role="alert" className="mt-3 text-sm text-destructive-text">Não foi possível consultar estes registros. Tente atualizar.</p>}
       </TabsContent>)}
     </Tabs>
   </div>;

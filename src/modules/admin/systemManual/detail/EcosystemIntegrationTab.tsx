@@ -24,7 +24,7 @@ export function EcosystemIntegrationTab({ manual }: { manual: ModuleManual }) {
       <Card className="border-primary/20 bg-primary/5">
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Network className="h-5 w-5 text-primary" />
+            <Network className="h-5 w-5 text-primary-text" />
             <div>
               <CardTitle className="text-base">Módulo no Ecossistema Read & Grow</CardTitle>
               <CardDescription>
@@ -38,11 +38,11 @@ export function EcosystemIntegrationTab({ manual }: { manual: ModuleManual }) {
             {foundation.integrations.map((it, i) => (
               <div key={i} className="relative flex items-center gap-6 group">
                 <div className="absolute left-0 flex h-10 w-10 items-center justify-center rounded-full bg-background border-2 border-primary shadow-sm z-10 transition-transform group-hover:scale-110">
-                  <Activity className="h-4 w-4 text-primary" />
+                  <Activity className="h-4 w-4 text-primary-text" />
                 </div>
                 <div className="ml-12 w-full p-4 rounded-xl border bg-background hover:border-primary/40 transition-all hover:shadow-md">
                   <div className="flex items-center gap-2 mb-2">
-                    <Badge variant="outline" className="text-[10px] uppercase font-bold tracking-wider border-primary/30 text-primary">
+                    <Badge variant="outline" className="text-[10px] uppercase font-bold tracking-wider border-primary/30 text-primary-text">
                       {it.with}
                     </Badge>
                     <ArrowRight className="h-3 w-3 text-muted-foreground" />
@@ -62,7 +62,7 @@ export function EcosystemIntegrationTab({ manual }: { manual: ModuleManual }) {
         <Card>
           <CardHeader>
             <CardTitle className="text-sm flex items-center gap-2">
-              <Database className="h-4 w-4 text-primary" /> Auditoria Transversal
+              <Database className="h-4 w-4 text-primary-text" /> Auditoria Transversal
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground leading-relaxed">
@@ -73,7 +73,7 @@ export function EcosystemIntegrationTab({ manual }: { manual: ModuleManual }) {
         <Card>
           <CardHeader>
             <CardTitle className="text-sm flex items-center gap-2">
-              <Shield className="h-4 w-4 text-primary" /> Governança UEEF
+              <Shield className="h-4 w-4 text-primary-text" /> Governança UEEF
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground leading-relaxed">

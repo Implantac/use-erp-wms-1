@@ -34,7 +34,7 @@ export function PDVNumericPad({ value, onChange, onCommit, onClear }: Props) {
           {key}
         </Button>
       ))}
-      <Button variant="outline" className="h-12 text-destructive" onClick={onClear}>
+      <Button variant="outline" className="h-12 text-destructive-text" onClick={onClear}>
         <X className="h-5 w-5" />
       </Button>
       <Button variant="outline" className="h-12" onClick={removeLast}>

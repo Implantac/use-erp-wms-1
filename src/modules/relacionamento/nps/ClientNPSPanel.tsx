@@ -35,7 +35,7 @@ export function ClientNPSPanel({ clientId }: { clientId: string | null | undefin
                 <span className="text-xs text-muted-foreground">{new Date(a.responded_at).toLocaleString('pt-BR')}</span>
               </div>
               {a.comment && <p className="text-xs text-muted-foreground flex gap-1"><MessageSquare className="h-3 w-3 mt-0.5 shrink-0" /> "{a.comment}"</p>}
-              {a.ai_summary && <p className="text-xs italic text-primary flex gap-1"><Star className="h-3 w-3 mt-0.5 shrink-0" /> {a.ai_summary}</p>}
+              {a.ai_summary && <p className="text-xs italic text-primary-text flex gap-1"><Star className="h-3 w-3 mt-0.5 shrink-0" /> {a.ai_summary}</p>}
             </CardContent>
           </Card>
         ))}

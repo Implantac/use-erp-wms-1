@@ -98,7 +98,7 @@ export const WorkflowSwitcher = React.forwardRef<HTMLDivElement, any>((_, ref) =
         className="fixed bottom-6 right-6 shadow-2xl border-primary/20 bg-background/80 backdrop-blur-sm z-50 h-12 px-6 rounded-full gap-2 group transition-all hover:scale-105 active:scale-95"
         onClick={() => setOpen(true)}
       >
-        <Search className="h-4 w-4 text-primary group-hover:scale-110 transition-transform" />
+        <Search className="h-4 w-4 text-primary-text group-hover:scale-110 transition-transform" />
         <span className="text-xs font-bold uppercase tracking-widest hidden md:inline-block">Workflow Switcher</span>
         <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
           <span className="text-xs">⌘</span>K

@@ -17,7 +17,7 @@ export function AtRiskTab({ insights, onScheduleFollowUp }: AtRiskTabProps) {
     <Card>
       <CardHeader>
         <CardTitle className="text-sm font-medium flex items-center gap-2">
-          <ShieldAlert className="h-4 w-4 text-destructive" />
+          <ShieldAlert className="h-4 w-4 text-destructive-text" />
           Clientes em Risco de Perda
         </CardTitle>
       </CardHeader>
@@ -33,7 +33,7 @@ export function AtRiskTab({ insights, onScheduleFollowUp }: AtRiskTabProps) {
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="flex items-center gap-2">
-                        <risk.icon className="h-4 w-4 text-destructive" />
+                        <risk.icon className="h-4 w-4 text-destructive-text" />
                         <span className="font-medium">{insight.clientName}</span>
                         <Badge variant={risk.badge} className="text-[10px]">{risk.label}</Badge>
                       </div>

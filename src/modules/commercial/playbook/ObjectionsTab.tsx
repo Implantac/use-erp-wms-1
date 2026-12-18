@@ -37,7 +37,7 @@ export function ObjectionsTab({ objections, loading, onCopy, onMarkUsed }: Props
                   <Card key={obj.id} className="border-l-4 border-l-destructive/50">
                     <CardContent className="pt-4 space-y-3">
                       <div>
-                        <p className="font-medium text-destructive">🗣️ "{obj.objection}"</p>
+                        <p className="font-medium text-destructive-text">🗣️ "{obj.objection}"</p>
                       </div>
                       <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-3">
                         <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400 mb-1">✅ Resposta:</p>

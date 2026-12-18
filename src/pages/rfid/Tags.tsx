@@ -94,7 +94,7 @@ export default function RFIDTagsPage() {
       {/* Summary */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card><CardContent className="pt-6 flex items-center gap-3">
-          <Tag className="h-8 w-8 text-primary" />
+          <Tag className="h-8 w-8 text-primary-text" />
           <div><p className="text-2xl font-bold">{tags.length}</p><p className="text-xs text-muted-foreground">Total Tags</p></div>
         </CardContent></Card>
         <Card><CardContent className="pt-6">
@@ -160,7 +160,7 @@ export default function RFIDTagsPage() {
                           const approved = await confirm({ title: 'Excluir tag RFID?', description: `A tag ${tag.epc} será removida.`, confirmLabel: 'Excluir', variant: 'destructive' });
                           if (approved) await remove(tag.id);
                         }}>
-                          <Trash2 className="h-4 w-4 text-destructive" />
+                          <Trash2 className="h-4 w-4 text-destructive-text" />
                         </Button>
                       </TableCell>
                     </TableRow>

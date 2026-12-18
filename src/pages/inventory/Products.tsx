@@ -223,7 +223,7 @@ export default function ProductsPage() {
                           <Edit className="h-4 w-4" />
                         </Button>
                         <Button variant="ghost" size="icon" onClick={() => { setSelectedProduct(product); setIsDeleteOpen(true); }}>
-                          <Trash2 className="h-4 w-4 text-destructive" />
+                          <Trash2 className="h-4 w-4 text-destructive-text" />
                         </Button>
                       </div>
                     </TableCell>

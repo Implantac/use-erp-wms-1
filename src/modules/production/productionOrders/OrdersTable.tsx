@@ -59,11 +59,11 @@ export function OrdersTable({ orders, onView, onStart, onPause, onResume }: Prop
                   <TableCell><StepProgressPipeline orderId={order.id} compact /></TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      {late && <AlertTriangle className="h-3.5 w-3.5 text-destructive" />}
-                      <span className={cn('text-sm', late && 'text-destructive font-medium')}>
+                      {late && <AlertTriangle className="h-3.5 w-3.5 text-destructive-text" />}
+                      <span className={cn('text-sm', late && 'text-destructive-text font-medium')}>
                         {dueDate ? format(dueDate, 'dd/MM', { locale: ptBR }) : '—'}
                       </span>
-                      {late && <span className="text-[10px] text-destructive">({daysLate}d)</span>}
+                      {late && <span className="text-[10px] text-destructive-text">({daysLate}d)</span>}
                     </div>
                   </TableCell>
                   <TableCell><span className={cn('font-medium text-sm', pCfg.color)}>{pCfg.label}</span></TableCell>

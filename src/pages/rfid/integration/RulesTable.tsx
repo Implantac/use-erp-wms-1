@@ -66,7 +66,7 @@ export function RulesTable({ rules, loading, onEdit, onRemove, onToggle }: Props
                     <TableCell className="text-right">
                       <div className="flex gap-1 justify-end">
                         <Button variant="ghost" size="icon" onClick={() => onEdit(rule)}><Pencil className="h-4 w-4" /></Button>
-                        <Button variant="ghost" size="icon" onClick={() => onRemove(rule.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                        <Button variant="ghost" size="icon" onClick={() => onRemove(rule.id)}><Trash2 className="h-4 w-4 text-destructive-text" /></Button>
                       </div>
                     </TableCell>
                   </TableRow>

@@ -10,7 +10,7 @@ export function HealthCard({ health }: { health: SuccessHealthBreakdown }) {
     <Card className="lg:col-span-2 border-primary/20 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Heart className="h-4 w-4 text-primary" /> Saúde da empresa
+          <Heart className="h-4 w-4 text-primary-text" /> Saúde da empresa
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -65,7 +65,7 @@ export function HealthCard({ health }: { health: SuccessHealthBreakdown }) {
                       <span className="text-[10px] text-muted-foreground">nota</span>
                       <span className="font-mono font-bold tabular-nums">{p.score}</span>
                       <span className="text-[10px] text-muted-foreground">→</span>
-                      <span className="font-mono font-bold tabular-nums text-primary">
+                      <span className="font-mono font-bold tabular-nums text-primary-text">
                         +{p.contribution.toFixed(1)}
                       </span>
                     </div>

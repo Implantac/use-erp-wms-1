@@ -69,11 +69,11 @@ export const stockEngine = {
   getABCColor(abc: string): string {
     switch (abc) {
       case 'A':
-        return 'text-destructive';
+        return 'text-destructive-text';
       case 'B':
-        return 'text-warning';
+        return 'text-warning-text';
       case 'C':
-        return 'text-info';
+        return 'text-info-text';
       default:
         return 'text-muted-foreground';
     }

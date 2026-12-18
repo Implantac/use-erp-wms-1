@@ -50,7 +50,7 @@ export function SidebarFooter({
               <TooltipTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label="Sair do sistema"
                   onClick={onSignOut}
-                  className="h-9 w-9 text-sidebar-foreground/75 hover:text-destructive hover:bg-destructive/10"
+                  className="h-9 w-9 text-sidebar-foreground/75 hover:text-destructive-text hover:bg-destructive/10"
                 >
                   <LogOut className="h-4 w-4" />
                 </Button>
@@ -74,7 +74,7 @@ export function SidebarFooter({
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" aria-label="Sair do sistema"
                 onClick={onSignOut}
-                className="h-9 w-9 text-sidebar-foreground/75 hover:text-destructive hover:bg-destructive/10"
+                className="h-9 w-9 text-sidebar-foreground/75 hover:text-destructive-text hover:bg-destructive/10"
               >
                 <LogOut className="h-4 w-4" />
               </Button>

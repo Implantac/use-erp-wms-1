@@ -22,7 +22,7 @@ const iconFor: Record<O2CExceptionType, JSX.Element> = {
 };
 
 const severityFor = (days: number): { label: string; className: string } => {
-  if (days >= 7) return { label: 'Crítico', className: 'bg-destructive/10 text-destructive border-destructive/30' };
+  if (days >= 7) return { label: 'Crítico', className: 'bg-destructive/10 text-destructive-text border-destructive/30' };
   if (days >= 3) return { label: 'Alto', className: 'bg-orange-500/10 text-orange-500 border-orange-500/30' };
   return { label: 'Médio', className: 'bg-yellow-500/10 text-yellow-600 border-yellow-500/30' };
 };

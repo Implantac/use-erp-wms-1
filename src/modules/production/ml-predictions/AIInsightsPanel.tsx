@@ -48,7 +48,7 @@ export function AIInsightsPanel() {
               </div>
               <p className="text-xs text-muted-foreground">{insight.description}</p>
               {insight.recommended_action && (
-                <p className="text-xs text-primary mt-2">➡️ {insight.recommended_action}</p>
+                <p className="text-xs text-primary-text mt-2">➡️ {insight.recommended_action}</p>
               )}
             </CardContent>
           </Card>

@@ -11,7 +11,7 @@ export function MonthGoalCard({ monthGoal, monthDelta }: { monthGoal: SuccessDat
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Target className="h-4 w-4 text-primary" /> Meta do mês
+          <Target className="h-4 w-4 text-primary-text" /> Meta do mês
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">

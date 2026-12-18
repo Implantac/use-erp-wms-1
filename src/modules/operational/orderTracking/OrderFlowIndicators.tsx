@@ -14,8 +14,8 @@ export function OrderProgressBar({ status }: { status: string }) {
   if (status === 'cancelled') {
     return (
       <div className="flex items-center gap-1">
-        <XCircle className="h-4 w-4 text-destructive" />
-        <span className="text-xs text-destructive font-medium">Cancelado</span>
+        <XCircle className="h-4 w-4 text-destructive-text" />
+        <span className="text-xs text-destructive-text font-medium">Cancelado</span>
       </div>
     );
   }

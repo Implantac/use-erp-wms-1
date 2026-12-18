@@ -20,7 +20,7 @@ export function StepImport({ nfeOptions, selectedNFeId, onImport, onSkip }: {
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="text-center space-y-4 py-8 border-2 border-dashed rounded-3xl bg-muted/10">
         <div className="bg-primary/10 h-16 w-16 rounded-full flex items-center justify-center mx-auto">
-          <FileText className="h-8 w-8 text-primary" />
+          <FileText className="h-8 w-8 text-primary-text" />
         </div>
         <div className="space-y-2">
           <h3 className="text-xl font-bold">Importar Dados da NF-e</h3>
@@ -29,7 +29,7 @@ export function StepImport({ nfeOptions, selectedNFeId, onImport, onSkip }: {
         <div className="max-w-md mx-auto px-4">
           <SmartSelect options={nfeOptions} value={selectedNFeId} onChange={onImport} placeholder="Pesquisar NF-e por número ou cliente..." />
         </div>
-        <Button variant="ghost" onClick={onSkip} className="text-primary hover:bg-primary/5">
+        <Button variant="ghost" onClick={onSkip} className="text-primary-text hover:bg-primary/5">
           Pular importação e preencher manualmente <ChevronRight className="ml-1 h-4 w-4" />
         </Button>
       </div>
@@ -42,7 +42,7 @@ export function StepParts({ form, setForm }: CommonProps) {
     <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
       <div className="grid grid-cols-1 gap-6">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-primary">
+          <div className="flex items-center gap-2 text-primary-text">
             <Search className="h-4 w-4" />
             <h4 className="text-xs font-bold uppercase tracking-widest">Remetente (Quem envia)</h4>
           </div>
@@ -53,7 +53,7 @@ export function StepParts({ form, setForm }: CommonProps) {
         </div>
         <Separator />
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-primary">
+          <div className="flex items-center gap-2 text-primary-text">
             <Receipt className="h-4 w-4" />
             <h4 className="text-xs font-bold uppercase tracking-widest">Destinatário (Quem recebe)</h4>
           </div>
@@ -98,14 +98,14 @@ export function StepFreight({ form, setForm }: CommonProps) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-6">
           <div className="space-y-2">
-            <Label className="text-primary font-bold">Valor da Carga Total</Label>
+            <Label className="text-primary-text font-bold">Valor da Carga Total</Label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-muted-foreground">R$</span>
               <Input type="number" value={form.cargo_value} onChange={(e) => setForm({ ...form, cargo_value: toSafeNumber(e.target.value) })} className="pl-10 h-12 text-lg font-black" />
             </div>
           </div>
           <div className="space-y-2">
-            <Label className="text-primary font-bold">Valor do Serviço (Frete)</Label>
+            <Label className="text-primary-text font-bold">Valor do Serviço (Frete)</Label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-muted-foreground">R$</span>
               <Input type="number" value={form.freight_value} onChange={(e) => setForm({ ...form, freight_value: toSafeNumber(e.target.value) })} className="pl-10 h-12 text-lg font-black" />
@@ -115,7 +115,7 @@ export function StepFreight({ form, setForm }: CommonProps) {
         <div className="space-y-4">
           <Card className="bg-primary/5 border-primary/20">
             <CardHeader className="py-3 px-4 border-b">
-              <CardTitle className="text-xs uppercase font-black text-primary flex items-center gap-2">
+              <CardTitle className="text-xs uppercase font-black text-primary-text flex items-center gap-2">
                 <Calculator className="h-4 w-4" /> Impostos Calculados
               </CardTitle>
             </CardHeader>
@@ -130,7 +130,7 @@ export function StepFreight({ form, setForm }: CommonProps) {
               <Separator />
               <div className="flex justify-between items-center">
                 <span className="text-xs font-bold uppercase">VALOR DO ICMS</span>
-                <span className="text-2xl font-black text-primary tabular-nums">{formatBRL((form.freight_value * form.icms_rate) / 100)}</span>
+                <span className="text-2xl font-black text-primary-text tabular-nums">{formatBRL((form.freight_value * form.icms_rate) / 100)}</span>
               </div>
             </CardContent>
           </Card>
@@ -144,7 +144,7 @@ export function StepReview({ form }: { form: CTeForm }) {
   return (
     <div className="space-y-8 animate-in zoom-in-95 duration-500">
       <div className="flex flex-col items-center gap-4 mb-8">
-        <div className="bg-success/10 p-4 rounded-full text-success">
+        <div className="bg-success/10 p-4 rounded-full text-success-text">
           <ClipboardCheck className="h-10 w-10" />
         </div>
         <h3 className="text-2xl font-bold">Revisão Final</h3>
@@ -163,11 +163,11 @@ export function StepReview({ form }: { form: CTeForm }) {
         </Card>
         <Card className="border-primary bg-primary/5 shadow-lg">
           <CardContent className="p-5 space-y-4">
-            <h4 className="text-[10px] font-black uppercase text-primary tracking-widest border-b border-primary/20 pb-2">Resumo Financeiro</h4>
+            <h4 className="text-[10px] font-black uppercase text-primary-text tracking-widest border-b border-primary/20 pb-2">Resumo Financeiro</h4>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between"><span>Valor da Carga:</span><span className="font-black tabular-nums">{formatBRL(form.cargo_value)}</span></div>
               <div className="flex justify-between"><span>Valor do Frete:</span><span className="font-black tabular-nums">{formatBRL(form.freight_value)}</span></div>
-              <div className="flex justify-between text-primary"><span>ICMS ({form.icms_rate}%):</span><span className="font-black tabular-nums">{formatBRL((form.freight_value * form.icms_rate) / 100)}</span></div>
+              <div className="flex justify-between text-primary-text"><span>ICMS ({form.icms_rate}%):</span><span className="font-black tabular-nums">{formatBRL((form.freight_value * form.icms_rate) / 100)}</span></div>
             </div>
           </CardContent>
         </Card>

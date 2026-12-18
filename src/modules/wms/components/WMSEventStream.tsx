@@ -25,7 +25,7 @@ const iconFor = (type: string) => {
 };
 
 const colorFor = (type: string) => {
-  if (type.includes("error") || type.includes("alert")) return "text-destructive";
+  if (type.includes("error") || type.includes("alert")) return "text-destructive-text";
   if (type.startsWith("receiving") || type.startsWith("putaway")) return "text-blue-500";
   if (type.startsWith("picking") || type.startsWith("shipment")) return "text-emerald-500";
   if (type.startsWith("recommendation") || type.startsWith("slotting")) return "text-purple-500";
@@ -67,7 +67,7 @@ export default function WMSEventStream({ limit = 30 }: { limit?: number }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Activity className="h-5 w-5 text-primary" aria-hidden="true" />
+          <Activity className="h-5 w-5 text-primary-text" aria-hidden="true" />
           Stream de Eventos
           <Badge variant="outline" className="ml-2 text-xs">ao vivo</Badge>
         </CardTitle>

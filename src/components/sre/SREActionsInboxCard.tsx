@@ -57,7 +57,7 @@ export function SREActionsInboxCard() {
                   </TableCell>
                   <TableCell className="max-w-[260px] truncate" title={r.title}>{r.title}</TableCell>
                   <TableCell><Badge variant={r.priority === 'critical' ? 'destructive' : 'secondary'}>{r.priority}</Badge></TableCell>
-                  <TableCell className={`text-xs ${r.overdue ? 'text-destructive font-semibold' : ''}`}>
+                  <TableCell className={`text-xs ${r.overdue ? 'text-destructive-text font-semibold' : ''}`}>
                     {r.due_at ? new Date(r.due_at).toLocaleString('pt-BR') : '—'}
                   </TableCell>
                   <TableCell className="flex gap-1 justify-end">

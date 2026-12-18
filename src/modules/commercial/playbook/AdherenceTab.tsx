@@ -24,7 +24,7 @@ export function AdherenceTab({ usageLogs }: Props) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardContent className="pt-6 text-center">
-            <p className="text-3xl font-bold text-primary">{totalLogs}</p>
+            <p className="text-3xl font-bold text-primary-text">{totalLogs}</p>
             <p className="text-sm text-muted-foreground">Usos do Playbook</p>
           </CardContent>
         </Card>

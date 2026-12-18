@@ -136,11 +136,11 @@ export default function ShopFloorDashboardPage() {
 
       {allAlerts.length > 0 && (
         <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-base flex items-center gap-2"><AlertTriangle className="h-4 w-4 text-destructive" /> Alertas e Gargalos</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-base flex items-center gap-2"><AlertTriangle className="h-4 w-4 text-destructive-text" /> Alertas e Gargalos</CardTitle></CardHeader>
           <CardContent>
             <div className="space-y-2 max-h-[300px] overflow-y-auto">
               {allAlerts.map((a, i) => (
-                <div key={i} className={cn('p-3 rounded-lg text-sm', a.severity === 'error' ? 'bg-destructive/10 text-destructive' : 'bg-warning/10 text-warning-text')}>⚠️ {a.message}</div>
+                <div key={i} className={cn('p-3 rounded-lg text-sm', a.severity === 'error' ? 'bg-destructive/10 text-destructive-text' : 'bg-warning/10 text-warning-text')}>⚠️ {a.message}</div>
               ))}
             </div>
           </CardContent>
@@ -226,8 +226,8 @@ export default function ShopFloorDashboardPage() {
                   <TableCell className="font-mono text-sm">{o.currentOP}</TableCell>
                   <TableCell>{o.currentStep}</TableCell>
                   <TableCell className="text-right font-medium">{o.totalProduced}</TableCell>
-                  <TableCell className="text-right text-destructive">{o.totalRejected}</TableCell>
-                  <TableCell className="text-right"><span className={cn('font-bold', o.pcsPerHour < 10 ? 'text-destructive' : 'text-success')}>{o.pcsPerHour.toFixed(1)}</span></TableCell>
+                  <TableCell className="text-right text-destructive-text">{o.totalRejected}</TableCell>
+                  <TableCell className="text-right"><span className={cn('font-bold', o.pcsPerHour < 10 ? 'text-destructive-text' : 'text-success-text')}>{o.pcsPerHour.toFixed(1)}</span></TableCell>
                 </TableRow>
               ))}
             </TableBody>

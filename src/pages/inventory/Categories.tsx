@@ -140,7 +140,7 @@ export default function CategoriesPage() {
                       <Badge variant="outline">{category.products_count || 0}</Badge>
                     </TableCell>
                     <TableCell>
-                      <Badge className={category.active ? 'bg-success/10 text-success border-success/30' : 'bg-muted text-muted-foreground'}>
+                      <Badge className={category.active ? 'bg-success/10 text-success-text border-success/30' : 'bg-muted text-muted-foreground'}>
                         {category.active ? 'Ativa' : 'Inativa'}
                       </Badge>
                     </TableCell>
@@ -150,7 +150,7 @@ export default function CategoriesPage() {
                           <Edit className="h-4 w-4" />
                         </Button>
                         <Button variant="ghost" size="icon" onClick={() => { setEditingCategory(category); setIsDeleteOpen(true); }}>
-                          <Trash2 className="h-4 w-4 text-destructive" />
+                          <Trash2 className="h-4 w-4 text-destructive-text" />
                         </Button>
                       </div>
                     </TableCell>
@@ -201,7 +201,7 @@ export default function CategoriesPage() {
             <DialogDescription>
               Tem certeza que deseja excluir a categoria "{editingCategory?.name}"?
               {editingCategory && (editingCategory.products_count || 0) > 0 && (
-                <span className="block mt-2 text-destructive font-medium">
+                <span className="block mt-2 text-destructive-text font-medium">
                   Esta categoria possui {editingCategory.products_count} produtos vinculados e não pode ser excluída.
                 </span>
               )}

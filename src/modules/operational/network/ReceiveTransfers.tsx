@@ -111,7 +111,7 @@ export default function ReceiveTransfersPage() {
 
       {isError ? (
         <div role="alert" className="flex flex-col items-start gap-3 rounded-md border border-destructive/30 bg-destructive/5 p-4">
-          <p className="text-sm text-destructive">Não foi possível consultar os recebimentos. Tente novamente.</p>
+          <p className="text-sm text-destructive-text">Não foi possível consultar os recebimentos. Tente novamente.</p>
           <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>Tentar novamente</Button>
         </div>
       ) : inbound.length === 0 ? (

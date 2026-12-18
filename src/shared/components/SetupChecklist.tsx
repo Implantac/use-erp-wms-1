@@ -62,7 +62,7 @@ export function SetupChecklist({ className }: SetupChecklistProps) {
           >
             <div className="flex items-start gap-3">
               {step.done ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-text" aria-hidden="true" />
               ) : (
                 <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               )}

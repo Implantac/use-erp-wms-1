@@ -77,7 +77,7 @@ export default function GlobalSettings() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Building2 className="h-5 w-5 text-primary" />
+                <Building2 className="h-5 w-5 text-primary-text" />
                 Modelo de Negócio
               </CardTitle>
               <CardDescription>Defina como o sistema deve se comportar em relação a vendas e estoque.</CardDescription>
@@ -127,7 +127,7 @@ export default function GlobalSettings() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Store className="h-5 w-5 text-primary" />
+                <Store className="h-5 w-5 text-primary-text" />
                 Estrutura Organizacional
               </CardTitle>
               <CardDescription>Gestão de Matriz, Filiais e Unidades de Negócio.</CardDescription>

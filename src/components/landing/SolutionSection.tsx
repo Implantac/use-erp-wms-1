@@ -48,7 +48,7 @@ export default function SolutionSection() {
             <div key={step.label} className="flex items-center gap-2 md:gap-3">
               <div className="flex flex-col items-center gap-2 group">
                 <div className="h-12 w-12 md:h-14 md:w-14 rounded-2xl bg-gradient-to-br from-primary/15 to-primary/5 border border-primary/15 shadow-sm flex items-center justify-center hover:shadow-lg hover:border-primary/30 hover:from-primary/20 transition-all duration-300">
-                  <step.icon className="h-5 w-5 md:h-6 md:w-6 text-primary group-hover:scale-110 transition-transform duration-200" />
+                  <step.icon className="h-5 w-5 md:h-6 md:w-6 text-primary-text group-hover:scale-110 transition-transform duration-200" />
                 </div>
                 <span className="text-[11px] md:text-xs font-semibold text-muted-foreground">{step.label}</span>
               </div>
@@ -74,11 +74,11 @@ export default function SolutionSection() {
             <CardContent className="p-5 sm:p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary/12 to-primary/4 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <m.icon className="h-5 w-5 text-primary" />
+                  <m.icon className="h-5 w-5 text-primary-text" />
                 </div>
                 <div>
                   <h3 className="font-bold text-sm text-foreground leading-tight">{m.label}</h3>
-                  <span className="text-[10px] font-semibold text-primary/70">{m.highlight}</span>
+                  <span className="text-[10px] font-semibold text-primary-text">{m.highlight}</span>
                 </div>
               </div>
               <p className="text-muted-foreground text-xs leading-relaxed">{m.desc}</p>

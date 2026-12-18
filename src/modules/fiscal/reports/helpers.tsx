@@ -7,8 +7,8 @@ import type { FiscalReport } from '@/types/fiscal';
 
 export const statusConfig: Record<string, { color: string; icon: React.ComponentType<{ className?: string }> }> = {
   pending: { color: 'bg-warning/10 text-warning-text', icon: Clock },
-  generated: { color: 'bg-success/10 text-success', icon: CheckCircle },
-  error: { color: 'bg-destructive/10 text-destructive', icon: XCircle },
+  generated: { color: 'bg-success/10 text-success-text', icon: CheckCircle },
+  error: { color: 'bg-destructive/10 text-destructive-text', icon: XCircle },
 };
 
 export const formatCurrency = (value: number) => formatBRL(value);

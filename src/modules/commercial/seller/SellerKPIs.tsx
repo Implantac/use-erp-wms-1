@@ -38,7 +38,7 @@ export function SellerKPIs({ stats }: { stats: SellerStats }) {
         <CardContent className="pt-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-medium">Progresso da Meta Mensal</span>
-            <span className="text-sm font-bold text-primary">{stats.targetPct.toFixed(1)}%</span>
+            <span className="text-sm font-bold text-primary-text">{stats.targetPct.toFixed(1)}%</span>
           </div>
           <Progress value={Math.min(stats.targetPct, 100)} className="h-3" />
           <div className="flex justify-between mt-1 text-[10px] text-muted-foreground">

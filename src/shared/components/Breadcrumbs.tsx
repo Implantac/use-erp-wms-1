@@ -97,7 +97,7 @@ export function Breadcrumbs({ className }: { className?: string }) {
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <Link to="/dashboard" className="flex items-center gap-1 text-muted-foreground hover:text-primary">
+            <Link to="/dashboard" className="flex items-center gap-1 text-muted-foreground hover:text-primary-text">
               <Home className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="sr-only sm:not-sr-only">Início</span>
             </Link>
@@ -109,7 +109,7 @@ export function Breadcrumbs({ className }: { className?: string }) {
             <BreadcrumbItem>
               {c.href ? (
                 <BreadcrumbLink asChild>
-                  <Link to={c.href} className="text-muted-foreground hover:text-primary">
+                  <Link to={c.href} className="text-muted-foreground hover:text-primary-text">
                     {c.label}
                   </Link>
                 </BreadcrumbLink>

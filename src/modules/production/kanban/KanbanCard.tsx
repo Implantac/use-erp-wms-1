@@ -124,7 +124,7 @@ export function KanbanCard({ order, dragHandleProps, isDragging, columnKey, onMo
         </div>
 
         {order.due_date && (
-          <p className={cn('text-[10px] flex items-center gap-0.5', isLate ? 'text-destructive font-medium' : 'text-muted-foreground')}>
+          <p className={cn('text-[10px] flex items-center gap-0.5', isLate ? 'text-destructive-text font-medium' : 'text-muted-foreground')}>
             <Calendar className="h-2.5 w-2.5" />
             {format(parseISO(order.due_date), 'dd/MM')}
           </p>
@@ -160,7 +160,7 @@ export function KanbanCard({ order, dragHandleProps, isDragging, columnKey, onMo
                       onClick={() => timeLogs.pauseTimer(order.id)}>
                       <Pause className="h-2.5 w-2.5 mr-0.5" /> Pausar
                     </Button>
-                    <Button size="sm" variant="outline" className="text-[10px] h-6 flex-1 px-1 text-destructive border-destructive/30 hover:bg-destructive/10"
+                    <Button size="sm" variant="outline" className="text-[10px] h-6 flex-1 px-1 text-destructive-text border-destructive/30 hover:bg-destructive/10"
                       onClick={() => timeLogs.finishTimer(order.id)}>
                       <Square className="h-2.5 w-2.5 mr-0.5" /> Finalizar
                     </Button>
@@ -172,7 +172,7 @@ export function KanbanCard({ order, dragHandleProps, isDragging, columnKey, onMo
                       onClick={() => timeLogs.resumeTimer(order.id)}>
                       <Play className="h-2.5 w-2.5 mr-0.5" /> Retomar
                     </Button>
-                    <Button size="sm" variant="outline" className="text-[10px] h-6 flex-1 px-1 text-destructive border-destructive/30 hover:bg-destructive/10"
+                    <Button size="sm" variant="outline" className="text-[10px] h-6 flex-1 px-1 text-destructive-text border-destructive/30 hover:bg-destructive/10"
                       onClick={() => timeLogs.finishTimer(order.id)}>
                       <Square className="h-2.5 w-2.5 mr-0.5" /> Finalizar
                     </Button>

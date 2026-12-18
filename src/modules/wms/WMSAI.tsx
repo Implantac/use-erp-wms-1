@@ -110,7 +110,7 @@ export default function WMSAIPage() {
               <div className="space-y-4">
                 <div className="p-4 border rounded-lg bg-primary/5 border-primary/20">
                   <h4 className="font-bold text-sm mb-2 flex items-center gap-2">
-                    <TrendingUp className="h-4 w-4 text-primary" /> Análise de Giro (Heatmap)
+                    <TrendingUp className="h-4 w-4 text-primary-text" /> Análise de Giro (Heatmap)
                   </h4>
                   <p className="text-xs text-muted-foreground mb-4">
                     A IA identificou que 15% dos itens da Curva A estão em endereços de fundo de armazém. 

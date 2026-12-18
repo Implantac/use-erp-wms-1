@@ -7,7 +7,7 @@ export function LostSalesTab({ lostAlerts }: { lostAlerts: any[] }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-sm font-medium flex items-center gap-2 text-destructive">
+        <CardTitle className="text-sm font-medium flex items-center gap-2 text-destructive-text">
           <AlertTriangle className="h-4 w-4" />
           Você Está Perdendo Essas Vendas
         </CardTitle>
@@ -30,7 +30,7 @@ export function LostSalesTab({ lostAlerts }: { lostAlerts: any[] }) {
               </div>
             ))}
             <div className="p-3 rounded-lg bg-destructive/10 text-center">
-              <p className="text-sm font-medium text-destructive">
+              <p className="text-sm font-medium text-destructive-text">
                 Total em risco: {formatBRL(lostAlerts.reduce((s, a) => s + a.estimatedLoss, 0))}
               </p>
             </div>

@@ -144,14 +144,14 @@ export default function WMSAnalytics() {
   const slaPct = measuredPercent(kpi?.slaOnTime ?? 0, slaTotal);
 
   if (!companyId) return <p role="alert">Selecione uma empresa para consultar os indicadores WMS.</p>;
-  if (queryError) return <p role="alert" className="text-destructive">Falha na consulta WMS. Nenhum indicador foi confirmado. <Button onClick={() => void load()}>Tentar novamente</Button></p>;
+  if (queryError) return <p role="alert" className="text-destructive-text">Falha na consulta WMS. Nenhum indicador foi confirmado. <Button onClick={() => void load()}>Tentar novamente</Button></p>;
   if (!kpi) return <p role="status">Consultando indicadores WMS...</p>;
 
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2"><Gauge className="h-6 w-6 text-primary" /> WMS Analytics &amp; SLA</h1>
+          <h1 className="text-2xl font-bold flex items-center gap-2"><Gauge className="h-6 w-6 text-primary-text" /> WMS Analytics &amp; SLA</h1>
           <p className="text-sm text-muted-foreground">Indicadores calculados dos registros retornados da empresa selecionada; amostras extensas exigem agregação no servidor.</p>
         </div>
         <div className="flex items-center gap-2">

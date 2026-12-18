@@ -139,7 +139,7 @@ const PODCapturePage = () => {
                 {coords.lat.toFixed(5)}, {coords.lng.toFixed(5)}
               </Badge>
             ) : geoError ? (
-              <p className="text-xs text-destructive">{geoError}</p>
+              <p className="text-xs text-destructive-text">{geoError}</p>
             ) : (
               <span className="text-xs text-muted-foreground flex items-center gap-2">
                 <Loader2 className="h-3 w-3 animate-spin" /> Obtendo GPS...

@@ -21,10 +21,10 @@ type StockReservationRow = Tables<'stock_reservations'>;
 
 const reservationStatusConfig: Record<string, { label: string; color: string }> = {
   pending: { label: 'Pendente', color: 'bg-warning/10 text-warning-text' },
-  reserved: { label: 'Reservado', color: 'bg-info/10 text-info' },
-  picked: { label: 'Separado', color: 'bg-success/10 text-success' },
+  reserved: { label: 'Reservado', color: 'bg-info/10 text-info-text' },
+  picked: { label: 'Separado', color: 'bg-success/10 text-success-text' },
   released: { label: 'Liberado', color: 'bg-muted text-muted-foreground' },
-  cancelled: { label: 'Cancelado', color: 'bg-destructive/10 text-destructive' },
+  cancelled: { label: 'Cancelado', color: 'bg-destructive/10 text-destructive-text' },
 };
 
 export default function SeparationQueue() {
@@ -81,15 +81,15 @@ export default function SeparationQueue() {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <Card><CardContent className="p-4 flex items-center gap-3">
-          <Package className="h-8 w-8 text-primary" />
+          <Package className="h-8 w-8 text-primary-text" />
           <div><p className="text-2xl font-bold">{reservations?.length || 0}</p><p className="text-xs text-muted-foreground">Total Reservas</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-3">
-          <Lock className="h-8 w-8 text-info" />
+          <Lock className="h-8 w-8 text-info-text" />
           <div><p className="text-2xl font-bold">{statusCounts['reserved'] || 0}</p><p className="text-xs text-muted-foreground">Reservados</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-3">
-          <CheckCircle className="h-8 w-8 text-success" />
+          <CheckCircle className="h-8 w-8 text-success-text" />
           <div><p className="text-2xl font-bold">{statusCounts['picked'] || 0}</p><p className="text-xs text-muted-foreground">Separados</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-3">

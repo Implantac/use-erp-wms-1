@@ -216,7 +216,7 @@ export function SettlementDialog({ open, onOpenChange, target, onSettled }: Prop
                       onClick={() => updateSplit(idx, { payment_method: m.value })}
                       className={cn(
                         'flex flex-col items-center gap-1 rounded-md border p-2 text-[11px] font-medium transition',
-                        active ? 'border-primary bg-primary/10 text-primary' : 'hover:bg-muted'
+                        active ? 'border-primary bg-primary/10 text-primary-text' : 'hover:bg-muted'
                       )}
                     >
                       <Icon className="h-4 w-4" />

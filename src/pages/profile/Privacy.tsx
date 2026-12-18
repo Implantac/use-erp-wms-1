@@ -124,7 +124,7 @@ export default function ProfilePrivacy() {
 
         <Card className="border-destructive/40">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-destructive">
+            <CardTitle className="flex items-center gap-2 text-destructive-text">
               <Trash2 className="h-5 w-5" /> Excluir minha conta
             </CardTitle>
             <CardDescription>

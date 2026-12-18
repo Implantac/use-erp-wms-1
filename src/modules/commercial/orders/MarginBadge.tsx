@@ -20,7 +20,7 @@ export function MarginBadge({ value, size = 'sm' }: Props) {
   const tone =
     pct >= 20 ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-500' :
     pct >= 8  ? 'border-yellow-500/40 bg-yellow-500/10 text-yellow-500' :
-                'border-destructive/40 bg-destructive/10 text-destructive';
+                'border-destructive/40 bg-destructive/10 text-destructive-text';
   const Icon = pct >= 20 ? TrendingUp : pct >= 8 ? Minus : TrendingDown;
   return (
     <Badge variant="outline" className={`gap-1 font-mono ${tone} ${size === 'md' ? 'text-sm' : 'text-xs'}`}>

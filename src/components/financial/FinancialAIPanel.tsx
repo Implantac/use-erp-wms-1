@@ -7,7 +7,7 @@ import { Brain, AlertTriangle, TrendingUp, Lightbulb, ShieldCheck } from 'lucide
 
 import { formatBRL, formatDateTime, formatNumber } from '@/lib/formatters';
 const severityColor: Record<string, string> = {
-  critical: 'bg-destructive/10 text-destructive border-destructive/30',
+  critical: 'bg-destructive/10 text-destructive-text border-destructive/30',
   high: 'bg-warning/10 text-warning-text border-warning/30',
   medium: 'bg-warning/5 text-warning-foreground border-warning/20',
   low: 'bg-muted text-muted-foreground border-border',
@@ -34,15 +34,15 @@ export function FinancialAIPanel() {
   if (!data) return null;
 
   const gradeColor =
-    data.scoreGrade === 'A' ? 'text-success' :
-    data.scoreGrade === 'B' ? 'text-primary' :
-    data.scoreGrade === 'C' ? 'text-warning-text' : 'text-destructive';
+    data.scoreGrade === 'A' ? 'text-success-text' :
+    data.scoreGrade === 'B' ? 'text-primary-text' :
+    data.scoreGrade === 'C' ? 'text-warning-text' : 'text-destructive-text';
 
   return (
     <Card className="border-primary/20">
       <CardHeader>
         <CardTitle className="text-base flex items-center justify-between">
-          <span className="flex items-center gap-2"><Brain className="h-4 w-4 text-primary" /> IA Financeira — Análise Inteligente</span>
+          <span className="flex items-center gap-2"><Brain className="h-4 w-4 text-primary-text" /> IA Financeira — Análise Inteligente</span>
           <Badge variant="outline" className="font-mono">Score: <span className={`ml-1 font-bold ${gradeColor}`}>{data.score}/100 ({data.scoreGrade})</span></Badge>
         </CardTitle>
       </CardHeader>
@@ -58,19 +58,19 @@ export function FinancialAIPanel() {
         <div className="grid gap-3 md:grid-cols-3">
           <div className="rounded-lg border p-3">
             <p className="text-xs text-muted-foreground">Projeção 30d</p>
-            <p className={`text-lg font-bold ${data.metrics.projectedBalance30d >= 0 ? 'text-success' : 'text-destructive'}`}>
+            <p className={`text-lg font-bold ${data.metrics.projectedBalance30d >= 0 ? 'text-success-text' : 'text-destructive-text'}`}>
               {formatBRL(data.metrics.projectedBalance30d)}
             </p>
           </div>
           <div className="rounded-lg border p-3">
             <p className="text-xs text-muted-foreground">Projeção 60d</p>
-            <p className={`text-lg font-bold ${data.metrics.projectedBalance60d >= 0 ? 'text-success' : 'text-destructive'}`}>
+            <p className={`text-lg font-bold ${data.metrics.projectedBalance60d >= 0 ? 'text-success-text' : 'text-destructive-text'}`}>
               {formatBRL(data.metrics.projectedBalance60d)}
             </p>
           </div>
           <div className="rounded-lg border p-3">
             <p className="text-xs text-muted-foreground">Projeção 90d</p>
-            <p className={`text-lg font-bold ${data.metrics.projectedBalance90d >= 0 ? 'text-success' : 'text-destructive'}`}>
+            <p className={`text-lg font-bold ${data.metrics.projectedBalance90d >= 0 ? 'text-success-text' : 'text-destructive-text'}`}>
               {formatBRL(data.metrics.projectedBalance90d)}
             </p>
           </div>

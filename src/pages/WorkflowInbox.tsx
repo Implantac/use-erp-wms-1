@@ -58,7 +58,7 @@ export default function WorkflowInbox() {
 
       {loading ? (
         <div className="flex justify-center py-12" role="status" aria-live="polite" aria-label="Carregando workflows">
-          <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
+          <Loader2 className="h-6 w-6 animate-spin text-primary-text" aria-hidden="true" />
           <span className="sr-only">Carregando workflows…</span>
         </div>
       ) : pending.length === 0 ? (

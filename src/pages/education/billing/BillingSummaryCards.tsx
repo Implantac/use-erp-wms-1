@@ -42,9 +42,9 @@ export function BillingSummaryCards({ summary, billingStatus, setBillingStatus }
         }`}
         aria-pressed={billingStatus === "overdue"}
       >
-        <div className="text-xs text-destructive">Vencidas</div>
-        <div className="text-lg font-semibold text-destructive">{summary.overdueCount}</div>
-        <div className="text-xs text-destructive">{formatCurrencyPtBr(summary.overdueValue)}</div>
+        <div className="text-xs text-destructive-text">Vencidas</div>
+        <div className="text-lg font-semibold text-destructive-text">{summary.overdueCount}</div>
+        <div className="text-xs text-destructive-text">{formatCurrencyPtBr(summary.overdueValue)}</div>
       </button>
     </div>
   );

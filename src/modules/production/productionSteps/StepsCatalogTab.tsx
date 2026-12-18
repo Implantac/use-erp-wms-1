@@ -54,7 +54,7 @@ export function StepsCatalogTab({ steps, onNew, onEdit, onDelete }: Props) {
                   <TableCell className="text-right">
                     <div className="flex gap-1 justify-end">
                       <Button variant="ghost" size="sm" onClick={() => onEdit(s)}><Pencil className="h-4 w-4" /></Button>
-                      <Button variant="ghost" size="sm" onClick={() => onDelete(s.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                      <Button variant="ghost" size="sm" onClick={() => onDelete(s.id)}><Trash2 className="h-4 w-4 text-destructive-text" /></Button>
                     </div>
                   </TableCell>
                 </TableRow>

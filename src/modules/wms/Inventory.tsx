@@ -222,7 +222,7 @@ export default function InventoryPage() {
                         <TableCell>{count.zone || '-'}</TableCell>
                         <TableCell>{formatDate(count.scheduledDate)}</TableCell>
                         <TableCell>{count.itemsCount}</TableCell>
-                        <TableCell className={count.discrepancies > 0 ? 'text-destructive font-medium' : ''}>{count.discrepancies}</TableCell>
+                        <TableCell className={count.discrepancies > 0 ? 'text-destructive-text font-medium' : ''}>{count.discrepancies}</TableCell>
                         <TableCell>{count.operator || '-'}</TableCell>
                         <TableCell>
                           <StatusBadge status={count.status} type="inventory" />

@@ -47,7 +47,7 @@ export class ModuleErrorBoundary extends Component<Props, State> {
         <Card className="max-w-lg w-full p-6 space-y-4 border-destructive/40">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-full bg-destructive/10">
-              <AlertTriangle className="h-5 w-5 text-destructive" />
+              <AlertTriangle className="h-5 w-5 text-destructive-text" />
             </div>
             <div>
               <h2 className="text-lg font-semibold">

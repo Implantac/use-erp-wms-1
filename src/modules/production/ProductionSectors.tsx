@@ -19,9 +19,9 @@ import { Switch } from '@/ui/base/switch';
 const emptySector: Partial<ProductionSector> = { code: '', name: '', responsible: '', sector_type: 'production', description: '', is_active: true };
 
 const kpiConfig = [
-  { label: 'Total Setores', icon: Building2, color: 'text-primary', ring: 'ring-primary/20' },
-  { label: 'Ativos', icon: Activity, color: 'text-success', ring: 'ring-success/20' },
-  { label: 'Produção', icon: Factory, color: 'text-info', ring: 'ring-info/20' },
+  { label: 'Total Setores', icon: Building2, color: 'text-primary-text', ring: 'ring-primary/20' },
+  { label: 'Ativos', icon: Activity, color: 'text-success-text', ring: 'ring-success/20' },
+  { label: 'Produção', icon: Factory, color: 'text-info-text', ring: 'ring-info/20' },
   { label: 'Apoio', icon: Building2, color: 'text-warning-text', ring: 'ring-warning/20' },
 ];
 
@@ -122,7 +122,7 @@ export default function ProductionSectorsPage() {
                 </TableRow>
               ) : filtered.map(s => (
                 <TableRow key={s.id} className="group hover:bg-muted/30">
-                  <TableCell className="font-mono font-bold text-primary">{s.code}</TableCell>
+                  <TableCell className="font-mono font-bold text-primary-text">{s.code}</TableCell>
                   <TableCell className="font-medium">{s.name}</TableCell>
                   <TableCell className="hidden sm:table-cell">
                     <Badge variant={s.sector_type === 'production' ? 'default' : 'secondary'} className="gap-1">
@@ -140,7 +140,7 @@ export default function ProductionSectorsPage() {
                   <TableCell>
                     <div className="flex gap-1 justify-end sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                       <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(s)}><Pencil className="h-4 w-4" /></Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setDeleteId(s.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setDeleteId(s.id)}><Trash2 className="h-4 w-4 text-destructive-text" /></Button>
                     </div>
                   </TableCell>
                 </TableRow>
@@ -155,7 +155,7 @@ export default function ProductionSectorsPage() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center"><Factory className="h-4 w-4 text-primary" /></div>
+              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center"><Factory className="h-4 w-4 text-primary-text" /></div>
               {editing ? 'Editar Setor' : 'Novo Setor'}
             </DialogTitle>
             <DialogDescription>Preencha os dados do setor de produção</DialogDescription>
@@ -195,7 +195,7 @@ export default function ProductionSectorsPage() {
       <Dialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-destructive" />Confirmar Exclusão</DialogTitle>
+            <DialogTitle className="flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-destructive-text" />Confirmar Exclusão</DialogTitle>
             <DialogDescription>Esta ação não pode ser desfeita. Deseja realmente excluir este setor?</DialogDescription>
           </DialogHeader>
           <DialogFooter>

@@ -21,14 +21,14 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/ui/b
 const moduleStatusMap: Record<string, { label: string; color: string; explanation: string; icon: LucideIcon }> = {
   commercial: {
     label: 'Otimizado',
-    color: 'text-success',
+    color: 'text-success-text',
     explanation: 'Motor de conversão operando com 94% de eficiência preditiva. Lead score calibrado.',
 
     icon: TrendingUp
   },
   financial: {
     label: 'Estável',
-    color: 'text-primary',
+    color: 'text-primary-text',
     explanation: 'Fluxo de caixa projetado sem rupturas nos próximos 45 dias. DRE em conformidade.',
 
     icon: CheckCircle2
@@ -42,38 +42,38 @@ const moduleStatusMap: Record<string, { label: string; color: string; explanatio
   },
   inventory: {
     label: 'Crítico',
-    color: 'text-destructive',
+    color: 'text-destructive-text',
     explanation: 'Ruptura de estoque iminente em 12 SKUs de alta rotatividade. Necessário ressuprimento urgente.',
 
     icon: AlertCircle
   },
   rh: {
     label: 'Saudável',
-    color: 'text-success',
+    color: 'text-success-text',
     explanation: 'Clima organizacional e produtividade acima da meta setorial. Turnover reduzido em 12%.',
     icon: CheckCircle2
   },
   purchasing: {
     label: 'Eficiente',
-    color: 'text-success',
+    color: 'text-success-text',
     explanation: 'SLA de fornecedores em 98%. IA negociando condições otimizadas automaticamente.',
     icon: TrendingUp
   },
   fiscal: {
     label: 'Compliance',
-    color: 'text-info',
+    color: 'text-info-text',
     explanation: 'Nenhuma pendência detectada. SPED e obrigações acessórias geradas com 100% de precisão.',
     icon: CheckCircle2
   },
   operational: {
     label: 'Fluidez',
-    color: 'text-success',
+    color: 'text-success-text',
     explanation: 'Entregas 12% mais rápidas com roteirização dinâmica. Custo por km reduzido.',
     icon: TrendingUp
   },
   qualidade: {
     label: 'Certificado',
-    color: 'text-success',
+    color: 'text-success-text',
     explanation: 'Zero não-conformidades críticas nos últimos 30 dias. Auditoria contínua ativa.',
     icon: CheckCircle2
   }
@@ -147,14 +147,14 @@ export function ExecutiveConsensus({ consensus = [] }: { consensus?: ConsensusIt
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="p-1.5 rounded-lg bg-primary/10">
-              <Brain className="h-4 w-4 text-primary animate-pulse" />
+              <Brain className="h-4 w-4 text-primary-text animate-pulse" />
             </div>
             <div>
-              <CardTitle className="text-xs font-bold uppercase tracking-widest text-primary/80">Consenso AI</CardTitle>
+              <CardTitle className="text-xs font-bold uppercase tracking-widest text-primary-text">Consenso AI</CardTitle>
               <p className="text-[10px] text-muted-foreground font-medium">Orquestração Multi-Agente</p>
             </div>
           </div>
-          <Badge variant="outline" className="text-[9px] bg-background font-mono border-primary/30 text-primary">
+          <Badge variant="outline" className="text-[9px] bg-background font-mono border-primary/30 text-primary-text">
             LIVE
           </Badge>
         </div>
@@ -206,9 +206,9 @@ export function ExecutiveConsensus({ consensus = [] }: { consensus?: ConsensusIt
               >
                 <div className={cn(
                   "mt-1 p-2 rounded-xl shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-sm",
-                  item.status === 'success' ? "bg-success/10 text-success" :
-                  item.status === 'alert' ? "bg-destructive/10 text-destructive shadow-[0_0_15px_rgba(239,68,68,0.15)]" :
-                  item.status === 'recommendation' ? "bg-info/10 text-info" :
+                  item.status === 'success' ? "bg-success/10 text-success-text" :
+                  item.status === 'alert' ? "bg-destructive/10 text-destructive-text shadow-[0_0_15px_rgba(239,68,68,0.15)]" :
+                  item.status === 'recommendation' ? "bg-info/10 text-info-text" :
                   "bg-muted text-muted-foreground"
                 )}>
                   {item.status === 'success' ? <CheckCircle2 className="h-4 w-4" /> :
@@ -219,7 +219,7 @@ export function ExecutiveConsensus({ consensus = [] }: { consensus?: ConsensusIt
                 <div className="space-y-1.5 flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <p className="text-[10px] font-black uppercase text-primary/70 tracking-tight truncate">
+                      <p className="text-[10px] font-black uppercase text-primary-text tracking-tight truncate">
                         {item.specialist}
                       </p>
                       <ArrowRight className="h-2.5 w-2.5 text-muted-foreground/40 shrink-0" />
@@ -227,13 +227,13 @@ export function ExecutiveConsensus({ consensus = [] }: { consensus?: ConsensusIt
                         {item.module || 'Global'}
                       </span>
                     </div>
-                    {item.status === 'recommendation' && <TrendingUp className="h-3 w-3 text-info animate-pulse shrink-0" />}
+                    {item.status === 'recommendation' && <TrendingUp className="h-3 w-3 text-info-text animate-pulse shrink-0" />}
                   </div>
                   <p className="text-xs font-medium leading-relaxed text-foreground/90 group-hover:text-foreground transition-colors">
                     {item.insight}
                   </p>
                   <div className="flex items-center gap-1 pt-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="text-[9px] font-bold text-primary flex items-center gap-0.5">
+                    <span className="text-[9px] font-bold text-primary-text flex items-center gap-0.5">
                       Ver análise completa <ChevronRight className="h-2 w-2" />
                     </span>
                   </div>
@@ -251,7 +251,7 @@ export function ExecutiveConsensus({ consensus = [] }: { consensus?: ConsensusIt
             <p className="text-[9px] text-muted-foreground uppercase tracking-widest font-bold">
               Latência Analítica
             </p>
-            <span className="text-[10px] font-mono text-primary font-bold">
+            <span className="text-[10px] font-mono text-primary-text font-bold">
               {lastRun?.duration_ms ? `${(lastRun.duration_ms/1000).toFixed(2)}s` : '0.84s'}
             </span>
           </div>

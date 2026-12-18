@@ -31,8 +31,8 @@ export function ReceivableDetailsDialog({ open, onOpenChange, account }: Props) 
               <div><p className="text-muted-foreground">Vencimento</p><p>{format(new Date(account.due_date), 'dd/MM/yyyy', { locale: ptBR })}</p></div>
               <div><p className="text-muted-foreground">Parcela</p><p>{account.total_installments && account.total_installments > 1 ? `${account.installment_number}/${account.total_installments}` : 'Única'}</p></div>
               <div><p className="text-muted-foreground">Valor Original</p><p className="font-medium">{formatBRL(Number(account.original_amount ?? account.amount))}</p></div>
-              <div><p className="text-muted-foreground">Em Aberto</p><p className="font-medium text-primary">{formatBRL(Number(account.open_amount ?? account.amount))}</p></div>
-              <div><p className="text-muted-foreground">Pago</p><p className="text-success">{formatBRL(Number(account.paid_amount ?? 0))}</p></div>
+              <div><p className="text-muted-foreground">Em Aberto</p><p className="font-medium text-primary-text">{formatBRL(Number(account.open_amount ?? account.amount))}</p></div>
+              <div><p className="text-muted-foreground">Pago</p><p className="text-success-text">{formatBRL(Number(account.paid_amount ?? 0))}</p></div>
               <div><p className="text-muted-foreground">Juros</p><p>{formatBRL(Number(account.interest ?? 0))}</p></div>
               <div><p className="text-muted-foreground">Multa</p><p>{formatBRL(Number(account.penalty ?? 0))}</p></div>
               <div><p className="text-muted-foreground">Desconto</p><p>{formatBRL(Number(account.discount_amount ?? 0))}</p></div>

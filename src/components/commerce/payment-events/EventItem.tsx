@@ -37,7 +37,7 @@ export function EventItem({ event, orderNumber }: { event: Event; orderNumber?: 
           {event.status_after ?? "—"}
         </Badge>
         {event.signature_valid === false && (
-          <span className="ml-auto flex items-center gap-1 text-destructive">
+          <span className="ml-auto flex items-center gap-1 text-destructive-text">
             <ShieldAlert className="h-3 w-3" /> assinatura inválida
           </span>
         )}

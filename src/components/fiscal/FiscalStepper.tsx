@@ -38,7 +38,7 @@ export function FiscalStepper({ steps, currentStep, onStepClick, completedSteps 
                 onClick={() => isClickable && onStepClick?.(idx)}
                 className={cn(
                   'group flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300',
-                  isActive && 'border-primary bg-background text-primary ring-4 ring-primary/20 scale-110',
+                  isActive && 'border-primary bg-background text-primary-text ring-4 ring-primary/20 scale-110',
                   isCompleted && !isActive && 'border-primary bg-primary text-primary-foreground',
                   !isActive && !isCompleted && 'border-muted bg-background text-muted-foreground hover:border-muted-foreground/50',
                   !isClickable && 'cursor-not-allowed opacity-50'
@@ -59,7 +59,7 @@ export function FiscalStepper({ steps, currentStep, onStepClick, completedSteps 
                 )}>
                   <p className={cn(
                     "text-[11px] font-bold uppercase tracking-wider",
-                    isActive ? "text-primary" : "text-muted-foreground"
+                    isActive ? "text-primary-text" : "text-muted-foreground"
                   )}>
                     {step.label}
                   </p>

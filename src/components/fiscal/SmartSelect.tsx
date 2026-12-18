@@ -107,7 +107,7 @@ export function SmartSelect({
                 <Check
                   className={cn(
                     'mt-0.5 h-4 w-4 shrink-0',
-                    value === opt.value ? 'opacity-100 text-primary' : 'opacity-0'
+                    value === opt.value ? 'opacity-100 text-primary-text' : 'opacity-0'
                   )}
                 />
                 <div className="flex-1 min-w-0">

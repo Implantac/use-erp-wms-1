@@ -39,7 +39,7 @@ export default function SuccessDashboard() {
         <div>
           <div className="flex items-center gap-3 mb-1">
             <div className="p-2 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20">
-              <Heart className="h-5 w-5 text-primary" />
+              <Heart className="h-5 w-5 text-primary-text" />
             </div>
             <div>
               <h1 className="text-2xl font-bold tracking-tight">Use Success</h1>

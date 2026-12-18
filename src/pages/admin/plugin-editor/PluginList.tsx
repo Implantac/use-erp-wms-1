@@ -23,7 +23,7 @@ export function PluginList({ plugins, isLoading, selectedId, onSelect }: Props) 
       <CardContent className="p-2 max-h-[70vh] overflow-y-auto">
         {isLoading ? (
           <div className="flex justify-center py-8">
-            <Loader2 className="h-5 w-5 animate-spin text-primary" />
+            <Loader2 className="h-5 w-5 animate-spin text-primary-text" />
           </div>
         ) : (plugins ?? []).length === 0 ? (
           <p className="text-sm text-muted-foreground text-center py-6">Nenhum plugin cadastrado.</p>
@@ -35,7 +35,7 @@ export function PluginList({ plugins, isLoading, selectedId, onSelect }: Props) 
                   type="button"
                   onClick={() => onSelect(p.id)}
                   className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
-                    selectedId === p.id ? "bg-primary/10 text-primary" : "hover:bg-muted"
+                    selectedId === p.id ? "bg-primary/10 text-primary-text" : "hover:bg-muted"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">

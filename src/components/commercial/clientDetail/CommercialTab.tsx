@@ -16,7 +16,7 @@ export function CommercialTab({ client, clientFunnel, creditUsage }: { client: D
         </div>
         <div className="p-3 rounded-lg bg-muted/50">
           <span className="text-muted-foreground block text-xs">Saldo Atual</span>
-          <p className={`text-lg font-semibold ${creditUsage > 80 ? 'text-destructive' : ''}`}>{formatBRL(client.current_balance)}</p>
+          <p className={`text-lg font-semibold ${creditUsage > 80 ? 'text-destructive-text' : ''}`}>{formatBRL(client.current_balance)}</p>
         </div>
       </div>
       <div className="grid grid-cols-3 gap-3 text-sm">
@@ -45,7 +45,7 @@ export function CommercialTab({ client, clientFunnel, creditUsage }: { client: D
                   <p className="font-medium">{f.title}</p>
                   <p className="text-xs text-muted-foreground">{f.stage} • {f.probability}%</p>
                 </div>
-                <span className="font-semibold text-primary">{formatBRL(f.value)}</span>
+                <span className="font-semibold text-primary-text">{formatBRL(f.value)}</span>
               </div>
             ))}
           </div>

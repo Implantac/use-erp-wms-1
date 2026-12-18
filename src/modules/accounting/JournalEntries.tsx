@@ -108,7 +108,7 @@ export default function JournalEntriesPage() {
                 <div className="flex gap-1">
                   <Button variant="ghost" size="icon" onClick={() => setSelectedEntry(row)}><Eye className="h-4 w-4" /></Button>
                   {row.status === 'draft' && (
-                    <Button variant="ghost" size="icon" className="text-success" onClick={() => postEntry(row.id)}><CheckCircle className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon" className="text-success-text" onClick={() => postEntry(row.id)}><CheckCircle className="h-4 w-4" /></Button>
                   )}
                 </div>
               )}

@@ -37,7 +37,7 @@ export function BrainHero({
             'relative flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 ring-1 ring-primary/30',
             saudeInfo && `ring-2 ${saudeInfo.ring}`,
           )}>
-            <Brain className="h-7 w-7 text-primary" />
+            <Brain className="h-7 w-7 text-primary-text" />
             {saudeInfo && (
               <span className={cn('absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full ring-2 ring-background animate-pulse', saudeInfo.dot)} />
             )}
@@ -89,7 +89,7 @@ export function BrainHero({
           value={pendingCount}
           sub={criticalCount > 0 ? `${criticalCount} críticas` : 'sem críticas'}
           icon={<AlertTriangle className="h-4 w-4" />}
-          valueClassName={criticalCount > 0 ? 'text-destructive' : undefined}
+          valueClassName={criticalCount > 0 ? 'text-destructive-text' : undefined}
         />
         <KpiTile
           label="Auto-executadas"

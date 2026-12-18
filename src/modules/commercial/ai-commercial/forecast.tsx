@@ -10,7 +10,7 @@ export function ForecastSummary({ latestForecast }: { latestForecast: AIForecast
       <CardContent className="py-4">
         <div className="flex flex-wrap items-center gap-6">
           <div className="flex items-center gap-2">
-            <BarChart3 className="h-5 w-5 text-primary" />
+            <BarChart3 className="h-5 w-5 text-primary-text" />
             <span className="font-medium text-sm">Previsão {latestForecast.period}</span>
           </div>
           <div className="text-center">
@@ -19,7 +19,7 @@ export function ForecastSummary({ latestForecast }: { latestForecast: AIForecast
           </div>
           <div className="text-center">
             <div className="text-xs text-muted-foreground">Realista</div>
-            <div className="text-lg font-bold text-primary">{formatBRL(latestForecast.predicted_revenue || 0)}</div>
+            <div className="text-lg font-bold text-primary-text">{formatBRL(latestForecast.predicted_revenue || 0)}</div>
           </div>
           <div className="text-center">
             <div className="text-xs text-muted-foreground">Otimista</div>
@@ -58,7 +58,7 @@ export function ForecastCard({ forecast }: { forecast: AIForecast }) {
     <Card>
       <CardHeader>
         <CardTitle className="text-sm flex items-center gap-2">
-          <BarChart3 className="h-4 w-4 text-primary" />
+          <BarChart3 className="h-4 w-4 text-primary-text" />
           Forecast — {forecast.period}
           <span className="text-xs text-muted-foreground ml-auto">{formatDate(forecast.forecast_date)}</span>
         </CardTitle>
@@ -71,7 +71,7 @@ export function ForecastCard({ forecast }: { forecast: AIForecast }) {
           </div>
           <div className="text-center p-3 rounded-lg bg-primary/10 border border-primary/20">
             <div className="text-xs text-muted-foreground">Realista</div>
-            <div className="text-lg font-bold text-primary">{formatBRL(forecast.predicted_revenue || 0)}</div>
+            <div className="text-lg font-bold text-primary-text">{formatBRL(forecast.predicted_revenue || 0)}</div>
           </div>
           <div className="text-center p-3 rounded-lg bg-muted/50">
             <div className="text-xs text-muted-foreground">Otimista</div>

@@ -34,8 +34,8 @@ export function ModuleKPISection({ title, icon: Icon, kpis, accentColor }: Modul
               {kpi.trendValue && (
                 <p className={cn(
                   "text-[11px] font-medium",
-                  kpi.trend === 'up' && "text-success",
-                  kpi.trend === 'down' && "text-destructive",
+                  kpi.trend === 'up' && "text-success-text",
+                  kpi.trend === 'down' && "text-destructive-text",
                   kpi.trend === 'neutral' && "text-muted-foreground"
                 )}>
                   {kpi.trend === 'up' && '↑ '}

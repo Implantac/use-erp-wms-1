@@ -81,7 +81,7 @@ export default function BankAccounts() {
           <Card key={acc.id}>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <div className="flex items-center gap-2">
-                <Building2 className="h-5 w-5 text-primary" />
+                <Building2 className="h-5 w-5 text-primary-text" />
                 <div>
                   <CardTitle className="text-sm">{acc.name}</CardTitle>
                   <p className="text-xs text-muted-foreground">{acc.bank_name} {acc.agency && `| Ag: ${acc.agency}`} {acc.account_number && `| CC: ${acc.account_number}`}</p>

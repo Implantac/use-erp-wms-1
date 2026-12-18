@@ -32,11 +32,11 @@ export function PrescriptiveAlert() {
     <Card className="border-l-4 border-l-destructive bg-destructive/5 overflow-hidden">
       <CardContent className="p-4 space-y-3">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-full bg-destructive/10 text-destructive">
+          <div className="p-2 rounded-full bg-destructive/10 text-destructive-text">
             <AlertTriangle className="h-4 w-4" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-destructive">Risco de ruptura ({critical.length})</h4>
+            <h4 className="text-sm font-bold text-destructive-text">Risco de ruptura ({critical.length})</h4>
             <p className="text-[11px] text-muted-foreground">Ações recomendadas para hoje</p>
           </div>
         </div>

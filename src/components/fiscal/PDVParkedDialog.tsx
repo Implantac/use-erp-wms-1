@@ -45,12 +45,12 @@ export function PDVParkedDialog({ open, parked, onResume, onDelete, onClose }: P
                   </div>
                   <div className="text-right">
                     <div className="text-[9px] uppercase font-bold text-muted-foreground">Total</div>
-                    <div className="font-black tabular-nums text-primary">{formatBRL(p.total)}</div>
+                    <div className="font-black tabular-nums text-primary-text">{formatBRL(p.total)}</div>
                   </div>
                   <Button size="sm" variant="outline" className="gap-1.5" onClick={() => onResume(p.id)}>
                     <Play className="h-3.5 w-3.5" /> Retomar
                   </Button>
-                  <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => onDelete(p.id)}>
+                  <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive-text" onClick={() => onDelete(p.id)}>
                     <Trash2 className="h-3.5 w-3.5" />
                   </Button>
                 </div>

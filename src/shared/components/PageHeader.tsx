@@ -14,7 +14,7 @@ export function PageHeader({ title, description, children, actions, icon: Icon }
     <div className="flex flex-col gap-4 pb-5 mb-6 border-b border-border/60 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-4 min-w-0">
         {Icon && (
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-inset ring-primary/20 shadow-elevation-1">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary-text ring-1 ring-inset ring-primary/20 shadow-elevation-1">
             <Icon className="h-5 w-5" />
           </div>
         )}

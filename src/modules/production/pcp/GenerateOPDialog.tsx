@@ -104,7 +104,7 @@ export function GenerateOPDialog({ order, onClose, onGenerated }: Props) {
                     <TableCell className="text-right">{formatNumber(item.quantity)}</TableCell>
                     <TableCell className="max-w-[260px] text-xs">
                       {state ? (
-                        <span className={state.status === 'error' ? 'text-destructive' : state.status === 'done' ? 'text-green-700 dark:text-green-300' : 'text-muted-foreground'}>{state.message}</span>
+                        <span className={state.status === 'error' ? 'text-destructive-text' : state.status === 'done' ? 'text-green-700 dark:text-green-300' : 'text-muted-foreground'}>{state.message}</span>
                       ) : !item.product_id ? (
                         <Badge variant="outline">sem produto vinculado</Badge>
                       ) : (

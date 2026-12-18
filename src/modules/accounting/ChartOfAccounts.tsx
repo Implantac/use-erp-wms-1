@@ -174,7 +174,7 @@ export default function ChartOfAccountsPage() {
           {account.isAnalytical && (
             <Badge variant="secondary" className="text-xs">Analítica</Badge>
           )}
-          <span className={cn('w-32 text-right font-mono text-sm', account.balance < 0 && 'text-destructive')}>
+          <span className={cn('w-32 text-right font-mono text-sm', account.balance < 0 && 'text-destructive-text')}>
             {formatCurrency(Math.abs(account.balance))}
           </span>
         </div>

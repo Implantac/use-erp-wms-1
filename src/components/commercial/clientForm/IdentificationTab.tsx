@@ -36,7 +36,7 @@ export function IdentificationTab({ formData, update, errors, setPersonType, han
                 active ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40'
               )}
             >
-              <Icon className={cn('h-6 w-6', active ? 'text-primary' : 'text-muted-foreground')} />
+              <Icon className={cn('h-6 w-6', active ? 'text-primary-text' : 'text-muted-foreground')} />
               <div>
                 <p className="font-semibold text-sm">{pt === 'PJ' ? 'Pessoa Jurídica' : 'Pessoa Física'}</p>
                 <p className="text-xs text-muted-foreground">{pt === 'PJ' ? 'CNPJ · Razão Social · IE' : 'CPF · RG · Data de Nascimento'}</p>
@@ -63,7 +63,7 @@ export function IdentificationTab({ formData, update, errors, setPersonType, han
             </Button>
           )}
         </div>
-        {errors.document && <p className="text-xs text-destructive">{errors.document}</p>}
+        {errors.document && <p className="text-xs text-destructive-text">{errors.document}</p>}
         {duplicate && (
           <p className="text-xs text-amber-600 dark:text-amber-400 flex items-center gap-1">
             <AlertTriangle className="h-3 w-3" />
@@ -75,7 +75,7 @@ export function IdentificationTab({ formData, update, errors, setPersonType, han
       <div className="space-y-2">
         <Label>{formData.person_type === 'PJ' ? 'Razão Social' : 'Nome Completo'} *</Label>
         <Input value={formData.name} onChange={(e) => update({ name: e.target.value })} aria-invalid={!!errors.name || undefined} className={errors.name ? 'border-destructive' : ''} />
-        {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
+        {errors.name && <p className="text-xs text-destructive-text">{errors.name}</p>}
       </div>
 
       {formData.person_type === 'PJ' && (
@@ -132,12 +132,12 @@ export function IdentificationTab({ formData, update, errors, setPersonType, han
         <div className="space-y-2">
           <Label>E-mail *</Label>
           <Input type="email" value={formData.email} onChange={(e) => update({ email: e.target.value })} aria-invalid={!!errors.email || undefined} className={errors.email ? 'border-destructive' : ''} />
-          {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
+          {errors.email && <p className="text-xs text-destructive-text">{errors.email}</p>}
         </div>
         <div className="space-y-2">
           <Label>Telefone *</Label>
           <Input value={formData.phone} onChange={(e) => update({ phone: maskPhone(e.target.value) })} placeholder="(00) 0000-0000" aria-invalid={!!errors.phone || undefined} className={errors.phone ? 'border-destructive' : ''} />
-          {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
+          {errors.phone && <p className="text-xs text-destructive-text">{errors.phone}</p>}
         </div>
       </div>
 

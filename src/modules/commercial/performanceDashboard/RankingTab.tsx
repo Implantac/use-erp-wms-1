@@ -13,7 +13,7 @@ export function RankingTab({ performances }: { performances: any[] }) {
         <Card>
           <CardHeader>
             <CardTitle className="text-sm font-medium flex items-center gap-2">
-              <Trophy className="h-4 w-4 text-primary" /> Ranking de Vendedores
+              <Trophy className="h-4 w-4 text-primary-text" /> Ranking de Vendedores
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -33,7 +33,7 @@ export function RankingTab({ performances }: { performances: any[] }) {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-medium truncate">{p.repName}</span>
-                        <span className="text-sm font-bold text-primary">{formatBRL(p.totalSales)}</span>
+                        <span className="text-sm font-bold text-primary-text">{formatBRL(p.totalSales)}</span>
                       </div>
                       <div className="flex items-center gap-3 mt-1 text-[10px] text-muted-foreground">
                         <span>{p.ordersCount} pedidos</span>
@@ -44,7 +44,7 @@ export function RankingTab({ performances }: { performances: any[] }) {
                       {p.monthlyTarget > 0 && (
                         <div className="flex items-center gap-2 mt-1">
                           <Progress value={Math.min(p.targetPct, 100)} className="h-1 flex-1" />
-                          <span className={`text-[10px] font-medium ${p.targetPct >= 100 ? 'text-emerald-600' : p.targetPct >= 70 ? 'text-amber-600' : 'text-destructive'}`}>
+                          <span className={`text-[10px] font-medium ${p.targetPct >= 100 ? 'text-emerald-600' : p.targetPct >= 70 ? 'text-amber-600' : 'text-destructive-text'}`}>
                             {p.targetPct.toFixed(0)}%
                           </span>
                         </div>
@@ -108,14 +108,14 @@ export function RankingTab({ performances }: { performances: any[] }) {
                   <tr key={p.repId} className="border-b hover:bg-muted/30">
                     <td className="px-3 py-2 font-bold">{p.ranking}</td>
                     <td className="px-3 py-2 font-medium">{p.repName}</td>
-                    <td className="px-3 py-2 text-right font-semibold text-primary">{formatBRL(p.totalSales)}</td>
+                    <td className="px-3 py-2 text-right font-semibold text-primary-text">{formatBRL(p.totalSales)}</td>
                     <td className="px-3 py-2 text-right">{p.ordersCount}</td>
                     <td className="px-3 py-2 text-right">{formatBRL(p.avgTicket)}</td>
                     <td className="px-3 py-2 text-right">
                       <Badge variant={p.conversionRate >= 50 ? 'default' : 'secondary'}>{p.conversionRate.toFixed(0)}%</Badge>
                     </td>
                     <td className="px-3 py-2 text-right text-emerald-600">{p.wonDeals}</td>
-                    <td className="px-3 py-2 text-right text-destructive">{p.lostDeals}</td>
+                    <td className="px-3 py-2 text-right text-destructive-text">{p.lostDeals}</td>
                     <td className="px-3 py-2 text-right">{p.clientsServed}</td>
                     <td className="px-3 py-2 text-right">
                       {p.monthlyTarget > 0 ? (

@@ -107,7 +107,7 @@ export default function EnterpriseConfig() {
 
   if (loadingCompany) return (
     <div className="flex items-center justify-center h-screen">
-      <RefreshCw className="h-8 w-8 animate-spin text-primary" />
+      <RefreshCw className="h-8 w-8 animate-spin text-primary-text" />
     </div>
   );
 
@@ -207,7 +207,7 @@ export default function EnterpriseConfig() {
             <Card className="border-primary/10 shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <Store className="h-5 w-5 text-primary" />
+                  <Store className="h-5 w-5 text-primary-text" />
                   Perfil Operacional
                 </CardTitle>
                 <CardDescription>Determine o DNA da sua operação.</CardDescription>
@@ -246,7 +246,7 @@ export default function EnterpriseConfig() {
             <Card className="border-primary/10 shadow-sm">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <Package className="h-5 w-5 text-primary" />
+                  <Package className="h-5 w-5 text-primary-text" />
                   Políticas de Estoque
                 </CardTitle>
                 <CardDescription>Controle de movimentação e inventário.</CardDescription>
@@ -254,7 +254,7 @@ export default function EnterpriseConfig() {
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between p-4 border rounded-xl bg-muted/5">
                   <div className="space-y-0.5">
-                    <Label className="text-sm font-bold text-destructive">Permitir Saldo Negativo</Label>
+                    <Label className="text-sm font-bold text-destructive-text">Permitir Saldo Negativo</Label>
                     <p className="text-xs text-muted-foreground italic">Venda de produtos sem confirmação de estoque físico.</p>
                   </div>
                   <Switch 
@@ -292,7 +292,7 @@ export default function EnterpriseConfig() {
               ].map((mod) => (
                 <div key={mod.id} className="flex items-center justify-between p-4 border rounded-xl hover:bg-muted/5 transition-colors">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                    <div className="p-2 rounded-lg bg-primary/10 text-primary-text">
                       <mod.icon className="h-5 w-5" />
                     </div>
                     <Label className="cursor-pointer">{mod.label}</Label>
@@ -315,7 +315,7 @@ export default function EnterpriseConfig() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Zap className="h-5 w-5 text-primary" />
+                  <Zap className="h-5 w-5 text-primary-text" />
                   Regras de Venda
                 </CardTitle>
               </CardHeader>
@@ -347,7 +347,7 @@ export default function EnterpriseConfig() {
             <Card className="bg-primary/5 border-primary/20">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <UserCheck className="h-5 w-5 text-primary" />
+                  <UserCheck className="h-5 w-5 text-primary-text" />
                   Ciclo de Vida de Operações
                 </CardTitle>
               </CardHeader>
@@ -371,9 +371,9 @@ export default function EnterpriseConfig() {
           <Card className="border-l-4 border-l-primary shadow-sm overflow-hidden">
             <CardHeader className="bg-primary/5 pb-4">
               <div className="flex items-center gap-3">
-                <ShieldCheck className="h-6 w-6 text-primary" />
+                <ShieldCheck className="h-6 w-6 text-primary-text" />
                 <div>
-                  <CardTitle className="text-lg font-black uppercase tracking-tight text-primary">Controle de Governança & Auditoria</CardTitle>
+                  <CardTitle className="text-lg font-black uppercase tracking-tight text-primary-text">Controle de Governança & Auditoria</CardTitle>
                   <CardDescription className="text-xs font-medium">Configurações de conformidade, trilha imutável e segurança UEEF SEC-LEVEL 3.</CardDescription>
                 </div>
               </div>
@@ -390,7 +390,7 @@ export default function EnterpriseConfig() {
                 <div className="flex flex-row items-center justify-between rounded-lg border p-4 bg-muted/20 hover:bg-muted/30 transition-colors">
                   <div className="space-y-0.5">
                     <Label className="text-sm font-bold flex items-center gap-2">
-                      <History className="h-4 w-4 text-primary" />
+                      <History className="h-4 w-4 text-primary-text" />
                       Ledger Logístico Imutável
                     </Label>
                     <p className="text-[10px] text-muted-foreground font-medium uppercase">Registrar cada mudança de estado (Requested {"->"} Received)</p>
@@ -404,7 +404,7 @@ export default function EnterpriseConfig() {
                 <div className="flex flex-row items-center justify-between rounded-lg border p-4 bg-muted/20 hover:bg-muted/30 transition-colors">
                   <div className="space-y-0.5">
                     <Label className="text-sm font-bold flex items-center gap-2">
-                      <Lock className="h-4 w-4 text-primary" />
+                      <Lock className="h-4 w-4 text-primary-text" />
                       Trilha de Auditoria do Sistema
                     </Label>
                     <p className="text-[10px] text-muted-foreground font-medium uppercase">Log de atividades administrativas e acessos sensíveis</p>

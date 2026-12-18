@@ -79,7 +79,7 @@ export function ClientAIWidget({ clientId }: Props) {
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
-          <Brain className="h-4 w-4 text-primary" /> Análise IA
+          <Brain className="h-4 w-4 text-primary-text" /> Análise IA
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
@@ -124,11 +124,11 @@ export function ClientAIWidget({ clientId }: Props) {
         {recommendations.length > 0 && (
           <div className="space-y-1.5 pt-1 border-t">
             <div className="text-xs font-medium flex items-center gap-1">
-              <Sparkles className="h-3 w-3 text-primary" /> Recomendações
+              <Sparkles className="h-3 w-3 text-primary-text" /> Recomendações
             </div>
             {recommendations.slice(0, 3).map((rec: any) => (
               <div key={rec.id} className="flex items-start gap-1.5 text-xs">
-                <ArrowRight className="h-3 w-3 text-primary mt-0.5 shrink-0" />
+                <ArrowRight className="h-3 w-3 text-primary-text mt-0.5 shrink-0" />
                 <span className="text-muted-foreground">{rec.title}</span>
               </div>
             ))}

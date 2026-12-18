@@ -31,7 +31,7 @@ export function RealtimeStatus({ className }: RealtimeStatusProps) {
       label: 'Falha na conexão',
       icon: <AlertTriangle className="h-3 w-3" />,
       variant: 'destructive' as const,
-      className: 'bg-destructive/15 text-destructive border-destructive/30'
+      className: 'bg-destructive/15 text-destructive-text border-destructive/30'
     }
   };
 

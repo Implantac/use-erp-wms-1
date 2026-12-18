@@ -7,8 +7,8 @@ export function OrderStatusTimeline({ currentStatus }: { currentStatus: string }
   if (currentStatus === 'cancelled') {
     return (
       <div className="flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3">
-        <XCircle className="h-5 w-5 text-destructive" />
-        <span className="text-sm font-medium text-destructive">Pedido Cancelado</span>
+        <XCircle className="h-5 w-5 text-destructive-text" />
+        <span className="text-sm font-medium text-destructive-text">Pedido Cancelado</span>
       </div>
     );
   }
@@ -28,7 +28,7 @@ export function OrderStatusTimeline({ currentStatus }: { currentStatus: string }
                   isCompleted
                     ? 'bg-primary text-primary-foreground'
                     : isCurrent
-                    ? 'bg-primary/20 text-primary ring-2 ring-primary'
+                    ? 'bg-primary/20 text-primary-text ring-2 ring-primary'
                     : 'bg-muted text-muted-foreground'
                 }`}
               >
@@ -36,7 +36,7 @@ export function OrderStatusTimeline({ currentStatus }: { currentStatus: string }
               </div>
               <span
                 className={`text-[10px] whitespace-nowrap ${
-                  isCurrent ? 'font-semibold text-primary' : isCompleted ? 'text-foreground' : 'text-muted-foreground'
+                  isCurrent ? 'font-semibold text-primary-text' : isCompleted ? 'text-foreground' : 'text-muted-foreground'
                 }`}
               >
                 {getOrderStatusLabel(step)}

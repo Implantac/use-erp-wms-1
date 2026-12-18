@@ -32,7 +32,7 @@ interface TimelineEvent {
 }
 
 const toneClasses: Record<TimelineEvent['tone'], string> = {
-  primary: 'bg-primary/10 text-primary border-primary/20',
+  primary: 'bg-primary/10 text-primary-text border-primary/20',
   success: 'bg-green-500/10 text-green-600 border-green-500/20',
   warning: 'bg-yellow-500/10 text-yellow-600 border-yellow-500/20',
   info: 'bg-blue-500/10 text-blue-600 border-blue-500/20',

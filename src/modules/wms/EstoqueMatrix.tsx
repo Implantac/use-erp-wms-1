@@ -207,7 +207,7 @@ export default function EstoqueMatrix() {
                             key={b.id}
                             className={cn(
                               'text-center tabular-nums cursor-pointer transition hover:bg-muted/40',
-                              sev === 'critical' && 'bg-destructive/10 text-destructive',
+                              sev === 'critical' && 'bg-destructive/10 text-destructive-text',
                               sev === 'low' && 'bg-amber-500/10 text-amber-600'
                             )}
                             onClick={() =>

@@ -23,7 +23,7 @@ export function AuditTrailPanel({ entityName, entityId, limit = 200, height = 42
   if (loading) return <ListSkeleton rows={6} />;
   if (error) {
     return (
-      <div className="text-sm text-destructive p-3 border border-destructive/30 rounded-md bg-destructive/5">
+      <div className="text-sm text-destructive-text p-3 border border-destructive/30 rounded-md bg-destructive/5">
         {error}
       </div>
     );

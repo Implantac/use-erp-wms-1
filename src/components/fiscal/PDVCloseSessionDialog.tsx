@@ -87,7 +87,7 @@ export function PDVCloseSessionDialog({ open, summary, onClose, onCancel }: Prop
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-primary/10 text-primary rounded-lg"><Lock className="h-5 w-5" /></div>
+          <div className="p-2.5 bg-primary/10 text-primary-text rounded-lg"><Lock className="h-5 w-5" /></div>
           <div>
             <h3 className="font-black text-lg">Fechamento de caixa (cego)</h3>
             <p className="text-xs text-muted-foreground">Conte o dinheiro fisicamente antes de comparar com o sistema.</p>

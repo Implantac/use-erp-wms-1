@@ -80,7 +80,7 @@ export default function ColetorPicking() {
               <button onClick={() => setSelectedId(o.id)} className="w-full text-left active:scale-[0.99] transition-transform">
                 <Card className="p-3">
                   <div className="flex items-center gap-3">
-                    <ListChecks className="h-5 w-5 text-primary shrink-0" aria-hidden />
+                    <ListChecks className="h-5 w-5 text-primary-text shrink-0" aria-hidden />
                     <div className="flex-1 min-w-0">
                       <p className="font-medium truncate">{o.order_number}</p>
                       <p className="text-xs text-muted-foreground truncate">{o.customer_name}</p>
@@ -118,7 +118,7 @@ export default function ColetorPicking() {
             <li key={i.id}>
               <Card className={done ? 'p-3 border-primary/40 bg-primary/5' : 'p-3'}>
                 <div className="flex items-center gap-3">
-                  {done && <CheckCircle2 className="h-4 w-4 text-primary shrink-0" aria-hidden />}
+                  {done && <CheckCircle2 className="h-4 w-4 text-primary-text shrink-0" aria-hidden />}
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{i.product_name}</p>
                     <p className="text-[11px] text-muted-foreground font-mono">{i.location} · {i.product_code}</p>

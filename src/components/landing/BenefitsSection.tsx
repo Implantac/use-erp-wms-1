@@ -41,7 +41,7 @@ export default function BenefitsSection({ onWhatsApp }: Props) {
               {b.before}
             </span>
             <ArrowRight className="h-3.5 w-3.5 text-muted-foreground/15 hidden sm:block shrink-0 group-hover:text-primary/50 transition-colors" />
-            <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
+            <CheckCircle2 className="h-4 w-4 text-success-text shrink-0" />
             <span className="font-semibold text-sm text-foreground">{b.after}</span>
           </div>
         ))}

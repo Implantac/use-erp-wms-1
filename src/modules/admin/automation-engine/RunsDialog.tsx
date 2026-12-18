@@ -25,7 +25,7 @@ export function RunsDialog({ ruleId, onClose }: { ruleId: string | null; onClose
                 r.status === "success"
                   ? "text-emerald-500"
                   : r.status === "error"
-                    ? "text-destructive"
+                    ? "text-destructive-text"
                     : "text-amber-500";
               return (
                 <div key={r.id} className="border rounded p-3 text-sm">

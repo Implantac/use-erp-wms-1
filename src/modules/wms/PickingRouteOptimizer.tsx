@@ -228,7 +228,7 @@ export default function PickingRouteOptimizer() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm text-muted-foreground">Distância total</CardTitle>
           </CardHeader>
-          <CardContent className="text-3xl font-bold text-primary">
+          <CardContent className="text-3xl font-bold text-primary-text">
             {totalDistance.toFixed(1)} u
           </CardContent>
         </Card>

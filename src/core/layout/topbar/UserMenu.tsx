@@ -23,7 +23,7 @@ export function UserMenu() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="group flex items-center gap-2 h-9 pl-1.5 pr-2 rounded-md text-sidebar-foreground hover:text-sidebar-foreground hover:bg-sidebar-accent transition-colors">
           <div className="relative flex h-7 w-7 items-center justify-center rounded-full bg-sidebar-accent ring-1 ring-sidebar-primary/50">
-            <User className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+            <User className="h-3.5 w-3.5 text-primary-text" aria-hidden="true" />
           </div>
           <span className="hidden md:inline-block text-sm text-sidebar-foreground font-medium max-w-[120px] truncate">
             {user?.name || 'Usuário'}
@@ -40,12 +40,12 @@ export function UserMenu() {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator className="bg-sidebar-border" />
-        <DropdownMenuItem onClick={() => navigate('/perfil')} className="text-sidebar-foreground/80 hover:text-primary focus:text-primary">
+        <DropdownMenuItem onClick={() => navigate('/perfil')} className="text-sidebar-foreground/80 hover:text-primary-text focus:text-primary-text">
           <User className="mr-2 h-4 w-4" />
           Meu Perfil
         </DropdownMenuItem>
         <DropdownMenuSeparator className="bg-sidebar-border" />
-        <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive">
+        <DropdownMenuItem onClick={handleLogout} className="text-destructive-text focus:text-destructive-text">
           <LogOut className="mr-2 h-4 w-4" />
           Sair
         </DropdownMenuItem>

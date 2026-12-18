@@ -23,13 +23,13 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 const colorClasses: Record<string, { bg: string; icon: string; badge: string }> = {
   primary: {
     bg: 'bg-primary/10',
-    icon: 'text-primary',
-    badge: 'bg-primary/10 text-primary',
+    icon: 'text-primary-text',
+    badge: 'bg-primary/10 text-primary-text',
   },
   success: {
     bg: 'bg-success/10',
-    icon: 'text-success',
-    badge: 'bg-success/10 text-success',
+    icon: 'text-success-text',
+    badge: 'bg-success/10 text-success-text',
   },
   warning: {
     bg: 'bg-warning/10',
@@ -38,13 +38,13 @@ const colorClasses: Record<string, { bg: string; icon: string; badge: string }> 
   },
   destructive: {
     bg: 'bg-destructive/10',
-    icon: 'text-destructive',
-    badge: 'bg-destructive/10 text-destructive',
+    icon: 'text-destructive-text',
+    badge: 'bg-destructive/10 text-destructive-text',
   },
   info: {
     bg: 'bg-info/10',
-    icon: 'text-info',
-    badge: 'bg-info/10 text-info',
+    icon: 'text-info-text',
+    badge: 'bg-info/10 text-info-text',
   },
 };
 
@@ -67,8 +67,8 @@ export function KPICard({ kpi }: Props) {
               <div
                 className={cn(
                   'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium',
-                  kpi.changeType === 'increase' && 'bg-success/10 text-success',
-                  kpi.changeType === 'decrease' && 'bg-destructive/10 text-destructive',
+                  kpi.changeType === 'increase' && 'bg-success/10 text-success-text',
+                  kpi.changeType === 'decrease' && 'bg-destructive/10 text-destructive-text',
                   kpi.changeType === 'neutral' && 'bg-muted text-muted-foreground'
                 )}
               >

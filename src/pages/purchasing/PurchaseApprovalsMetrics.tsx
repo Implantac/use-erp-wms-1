@@ -69,7 +69,7 @@ export default function PurchaseApprovalsMetrics() {
                 <p className="text-xs uppercase text-muted-foreground">Total</p>
                 <p className="text-2xl font-bold">{totals.total}</p>
               </div>
-              <Activity className="h-5 w-5 text-primary" aria-hidden />
+              <Activity className="h-5 w-5 text-primary-text" aria-hidden />
             </div>
             <div className="mt-2 flex gap-2 text-xs">
               <Badge variant="outline">{totals.pending} pend.</Badge>
@@ -87,7 +87,7 @@ export default function PurchaseApprovalsMetrics() {
                   {totals.avg_lead_time_hours.toFixed(1)}h
                 </p>
               </div>
-              <Clock className="h-5 w-5 text-info" aria-hidden />
+              <Clock className="h-5 w-5 text-info-text" aria-hidden />
             </div>
             <p className="mt-2 text-xs text-muted-foreground">Da submissão à decisão</p>
           </CardContent>
@@ -100,7 +100,7 @@ export default function PurchaseApprovalsMetrics() {
                 <p className="text-2xl font-bold">{totals.breach_rate.toFixed(1)}%</p>
               </div>
               <AlertTriangle
-                className={`h-5 w-5 ${totals.breach_rate > 20 ? "text-destructive" : "text-warning-text"}`}
+                className={`h-5 w-5 ${totals.breach_rate > 20 ? "text-destructive-text" : "text-warning-text"}`}
                 aria-hidden
               />
             </div>
@@ -120,12 +120,12 @@ export default function PurchaseApprovalsMetrics() {
                     : 0}%
                 </p>
               </div>
-              <CheckCircle2 className="h-5 w-5 text-success" aria-hidden />
+              <CheckCircle2 className="h-5 w-5 text-success-text" aria-hidden />
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
               {totals.rejected > 0 && (
                 <span className="inline-flex items-center gap-1">
-                  <XCircle className="h-3 w-3 text-destructive" /> {totals.rejected} rejeições
+                  <XCircle className="h-3 w-3 text-destructive-text" /> {totals.rejected} rejeições
                 </span>
               )}
             </p>
@@ -191,8 +191,8 @@ export default function PurchaseApprovalsMetrics() {
                         {r.approver.slice(0, 8)}…
                       </TableCell>
                       <TableCell className="text-right">{r.total}</TableCell>
-                      <TableCell className="text-right text-success">{r.approved}</TableCell>
-                      <TableCell className="text-right text-destructive">{r.rejected}</TableCell>
+                      <TableCell className="text-right text-success-text">{r.approved}</TableCell>
+                      <TableCell className="text-right text-destructive-text">{r.rejected}</TableCell>
                       <TableCell className="text-right tabular-nums">
                         {Number(r.avg_hours).toFixed(1)}
                       </TableCell>
@@ -232,7 +232,7 @@ export default function PurchaseApprovalsMetrics() {
                         {r.requester.slice(0, 8)}…
                       </TableCell>
                       <TableCell className="text-right">{r.total}</TableCell>
-                      <TableCell className="text-right text-success">{r.approved}</TableCell>
+                      <TableCell className="text-right text-success-text">{r.approved}</TableCell>
                       <TableCell className="text-right tabular-nums">
                         {currency(Number(r.total_amount))}
                       </TableCell>

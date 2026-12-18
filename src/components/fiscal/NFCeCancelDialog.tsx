@@ -32,7 +32,7 @@ export function NFCeCancelDialog({ nfce, open, onOpenChange, onConfirm }: Props)
     <Dialog open={open} onOpenChange={(v) => { if (!saving) onOpenChange(v); }}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-destructive">
+          <DialogTitle className="flex items-center gap-2 text-destructive-text">
             <AlertTriangle className="h-5 w-5" /> Cancelar NFC-e {nfce?.number}
           </DialogTitle>
           <DialogDescription>
@@ -48,7 +48,7 @@ export function NFCeCancelDialog({ nfce, open, onOpenChange, onConfirm }: Props)
             rows={4}
             placeholder="Ex.: Cliente desistiu da compra, item cadastrado incorretamente..."
           />
-          <p className={`text-xs ${reason.trim().length >= min ? 'text-muted-foreground' : 'text-destructive'}`}>
+          <p className={`text-xs ${reason.trim().length >= min ? 'text-muted-foreground' : 'text-destructive-text'}`}>
             {reason.trim().length}/{min} caracteres mínimos
           </p>
         </div>

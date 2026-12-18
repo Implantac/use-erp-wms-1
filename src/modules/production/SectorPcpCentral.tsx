@@ -191,8 +191,8 @@ export default function SectorPcpCentral({ config }: { config: SectorCentralConf
       </PageHeader>
 
       {!hasCompany && <p role="alert" className="text-sm text-muted-foreground">Selecione uma empresa para operar o PCP de {config.noun}.</p>}
-      {loadError && <p role="alert" className="text-sm text-destructive">Falha ao carregar OPs; a central não exibe indicadores sem fonte confiável.</p>}
-      {execution.error && <p role="alert" className="text-sm text-destructive">Execução da OP selecionada indisponível: {execution.error}</p>}
+      {loadError && <p role="alert" className="text-sm text-destructive-text">Falha ao carregar OPs; a central não exibe indicadores sem fonte confiável.</p>}
+      {execution.error && <p role="alert" className="text-sm text-destructive-text">Execução da OP selecionada indisponível: {execution.error}</p>}
       {usingFallbackOrders && <p role="alert" className="text-sm text-amber-700">Nenhuma OP está marcada por setor/centro como {config.noun}. Para não esconder trabalho existente, a lista abaixo mostra todas as OPs apenas para seleção manual; os KPIs não as classificam como {config.noun}.</p>}
 
       <SectorSetupGuide kind={config.key} noun={config.noun} />

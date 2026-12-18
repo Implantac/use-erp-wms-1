@@ -13,9 +13,9 @@ export function RoutineTab() {
           <div className="space-y-3">
             {dailyRoutine.map((item, i) => (
               <div key={i} className="flex items-center gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors">
-                <div className="text-sm font-mono font-bold text-primary min-w-[50px]">{item.time}</div>
+                <div className="text-sm font-mono font-bold text-primary-text min-w-[50px]">{item.time}</div>
                 <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
-                  <item.icon className="h-4 w-4 text-primary" />
+                  <item.icon className="h-4 w-4 text-primary-text" />
                 </div>
                 <p className="text-sm font-medium">{item.task}</p>
               </div>

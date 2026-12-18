@@ -11,7 +11,7 @@ export function LearningPathsCard({ isDone }: { isDone: (slug: string) => boolea
     <Card className="mb-6 border-primary/20">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Route className="h-5 w-5 text-primary" /> Trilhas de aprendizado por perfil
+          <Route className="h-5 w-5 text-primary-text" /> Trilhas de aprendizado por perfil
         </CardTitle>
         <CardDescription>
           Não sabe por onde começar? Escolha o perfil que mais se aproxima do seu papel e siga a trilha na ordem.
@@ -34,7 +34,7 @@ export function LearningPathsCard({ isDone }: { isDone: (slug: string) => boolea
                     <p className="font-semibold text-sm">{path.title}</p>
                     <p className="text-xs text-muted-foreground">{path.persona}</p>
                   </div>
-                  <span className="text-xs font-semibold text-primary tabular-nums shrink-0">
+                  <span className="text-xs font-semibold text-primary-text tabular-nums shrink-0">
                     {doneInPath}/{path.modules.length}
                   </span>
                 </div>

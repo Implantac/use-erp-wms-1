@@ -123,7 +123,7 @@ export default function StorefrontHome() {
                 >
                   <Tag className="h-5 w-5" style={{ color: storefront.primary_color }} />
                 </div>
-                <div className="font-medium text-sm group-hover:text-primary">
+                <div className="font-medium text-sm group-hover:text-primary-text">
                   {c.name}
                 </div>
               </Link>
@@ -198,7 +198,7 @@ function ProductRow({
         <h2 className="text-xl font-semibold">{title}</h2>
         <Link
           to={`/loja/${slug}/busca`}
-          className="text-sm text-muted-foreground hover:text-primary"
+          className="text-sm text-muted-foreground hover:text-primary-text"
         >
           Ver todos →
         </Link>
@@ -263,7 +263,7 @@ export function ProductCard({
       </Link>
       <CardContent className="p-3 space-y-2">
         <Link to={`/loja/${slug}/produto/${item.id}`}>
-          <h3 className="text-sm font-medium line-clamp-2 hover:text-primary">
+          <h3 className="text-sm font-medium line-clamp-2 hover:text-primary-text">
             {item.product.name}
           </h3>
         </Link>

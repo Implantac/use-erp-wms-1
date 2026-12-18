@@ -45,7 +45,7 @@ export default function ApparelDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Giro de Coleção</CardTitle>
-            <TrendingUp className="h-4 w-4 text-success" />
+            <TrendingUp className="h-4 w-4 text-success-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">14 dias</div>

@@ -59,7 +59,7 @@ export default function ConferenceQueue() {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <Card><CardContent className="p-4 flex items-center gap-3">
-          <ClipboardCheck className="h-8 w-8 text-primary" />
+          <ClipboardCheck className="h-8 w-8 text-primary-text" />
           <div><p className="text-2xl font-bold">{conferences?.length || 0}</p><p className="text-xs text-muted-foreground">Total</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-3">
@@ -67,11 +67,11 @@ export default function ConferenceQueue() {
           <div><p className="text-2xl font-bold">{statusCounts['pending'] || 0}</p><p className="text-xs text-muted-foreground">Pendentes</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-3">
-          <AlertTriangle className="h-8 w-8 text-destructive" />
+          <AlertTriangle className="h-8 w-8 text-destructive-text" />
           <div><p className="text-2xl font-bold">{statusCounts['divergent'] || 0}</p><p className="text-xs text-muted-foreground">Divergentes</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-3">
-          <CheckCircle className="h-8 w-8 text-success" />
+          <CheckCircle className="h-8 w-8 text-success-text" />
           <div><p className="text-2xl font-bold">{(statusCounts['completed'] || 0) + (statusCounts['approved'] || 0)}</p><p className="text-xs text-muted-foreground">Concluídas</p></div>
         </CardContent></Card>
       </div>
@@ -108,7 +108,7 @@ export default function ConferenceQueue() {
                     <TableCell><StatusBadge status={c.status} type="order" /></TableCell>
                     <TableCell>{c.total_items}</TableCell>
                     <TableCell>{c.checked_items}</TableCell>
-                    <TableCell>{c.divergent_items > 0 ? <span className="text-destructive font-medium">{c.divergent_items}</span> : 0}</TableCell>
+                    <TableCell>{c.divergent_items > 0 ? <span className="text-destructive-text font-medium">{c.divergent_items}</span> : 0}</TableCell>
                     <TableCell>{c.conferee || '-'}</TableCell>
                     <TableCell>{format(new Date(c.created_at), 'dd/MM/yyyy HH:mm')}</TableCell>
                     <TableCell className="text-right">

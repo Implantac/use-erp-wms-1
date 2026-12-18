@@ -147,11 +147,11 @@ export function ClientFormDialog({ open, onOpenChange, client, totalClients }: P
         <Tabs value={tab} onValueChange={setTab} className="flex-1 overflow-hidden flex flex-col">
           <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="identification" className="gap-1.5">
-              {hasTabError(['name', 'document', 'email', 'phone']) && <AlertCircle className="h-3 w-3 text-destructive" />}
+              {hasTabError(['name', 'document', 'email', 'phone']) && <AlertCircle className="h-3 w-3 text-destructive-text" />}
               Identificação
             </TabsTrigger>
             <TabsTrigger value="address" className="gap-1.5">
-              {hasTabError(['address_zip_code', 'address_city', 'address_state']) && <AlertCircle className="h-3 w-3 text-destructive" />}
+              {hasTabError(['address_zip_code', 'address_city', 'address_state']) && <AlertCircle className="h-3 w-3 text-destructive-text" />}
               Endereço
             </TabsTrigger>
             <TabsTrigger value="commercial">Comercial</TabsTrigger>

@@ -276,13 +276,13 @@ export default function CashFlow() {
                   <TableCell>{format(new Date(entry.date), 'dd/MM/yyyy', { locale: ptBR })}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      {entry.type === 'income' ? <ArrowUpRight className="h-4 w-4 text-success" /> : <ArrowDownRight className="h-4 w-4 text-destructive" />}
+                      {entry.type === 'income' ? <ArrowUpRight className="h-4 w-4 text-success-text" /> : <ArrowDownRight className="h-4 w-4 text-destructive-text" />}
                       <span className="font-medium">{entry.description}</span>
                     </div>
                   </TableCell>
                   <TableCell>{entry.category}</TableCell>
                   <TableCell className="text-muted-foreground">{entry.reference || '-'}</TableCell>
-                  <TableCell className={`text-right font-medium ${entry.type === 'income' ? 'text-success' : 'text-destructive'}`}>
+                  <TableCell className={`text-right font-medium ${entry.type === 'income' ? 'text-success-text' : 'text-destructive-text'}`}>
                     {entry.type === 'income' ? '+' : '-'} {formatBRL(Number(entry.amount))}
                   </TableCell>
                   <TableCell className="text-right font-medium">{formatBRL(Number(entry.balance))}</TableCell>

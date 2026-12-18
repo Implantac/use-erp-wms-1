@@ -79,7 +79,7 @@ export function TransferDialog() {
             <Label>Valor</Label>
             <Input type="number" step="0.01" min="0" value={amount} onChange={e => setAmount(e.target.value)} placeholder="0,00" />
             {insufficient && (
-              <p className="text-xs text-destructive">Saldo insuficiente. Disponível: {formatBRL(Number(fromAcc!.balance))}</p>
+              <p className="text-xs text-destructive-text">Saldo insuficiente. Disponível: {formatBRL(Number(fromAcc!.balance))}</p>
             )}
           </div>
           <div className="grid gap-2">

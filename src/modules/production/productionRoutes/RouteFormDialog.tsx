@@ -29,7 +29,7 @@ export function RouteFormDialog({ open, onOpenChange, editing, form, setForm, pr
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center"><GitBranch className="h-4 w-4 text-primary" /></div>
+            <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center"><GitBranch className="h-4 w-4 text-primary-text" /></div>
             {editing ? 'Editar Rota' : 'Nova Rota'}
           </DialogTitle>
           <DialogDescription>Configure a rota produtiva e vincule a um produto</DialogDescription>
@@ -63,7 +63,7 @@ export function DeleteRouteDialog({ open, onOpenChange, onConfirm }: DeleteProps
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-destructive" />Confirmar Exclusão</DialogTitle>
+          <DialogTitle className="flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-destructive-text" />Confirmar Exclusão</DialogTitle>
           <DialogDescription>Todas as etapas desta rota serão excluídas. Deseja continuar?</DialogDescription>
         </DialogHeader>
         <DialogFooter>

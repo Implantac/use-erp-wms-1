@@ -210,7 +210,7 @@ export function SupplyAnalysisPanel() {
       <CardContent className="space-y-3">
         {requestsQuery.isLoading && <p className="text-sm text-muted-foreground">Carregando solicitações…</p>}
         {requestsQuery.isError && inboxQuery.isError && (
-          <p className="rounded-md border border-destructive/40 p-3 text-sm text-destructive">
+          <p className="rounded-md border border-destructive/40 p-3 text-sm text-destructive-text">
             Não foi possível carregar as solicitações: {(requestsQuery.error as any)?.message || (inboxQuery.error as any)?.message || 'erro inesperado'}
           </p>
         )}
@@ -301,7 +301,7 @@ export function MySupplyRequestsPanel({ branchId }: { branchId?: string }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Package className="h-5 w-5 text-primary" /> Minhas solicitações de reposição
+          <Package className="h-5 w-5 text-primary-text" /> Minhas solicitações de reposição
         </CardTitle>
         <CardDescription>
           Toda solicitação desta unidade entra na <strong>caixa de entrada da Fábrica</strong> para

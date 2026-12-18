@@ -103,7 +103,7 @@ export function PDVCashMovementDialog({
         </div>
         <div className="rounded-lg bg-muted/50 p-3 flex justify-between items-center">
           <span className="text-xs font-bold text-muted-foreground uppercase">Saldo atual</span>
-          <span className="font-black tabular-nums text-primary">{formatBRL(cashBalance)}</span>
+          <span className="font-black tabular-nums text-primary-text">{formatBRL(cashBalance)}</span>
         </div>
         <div className="space-y-2">
           <Label className="text-xs uppercase font-bold text-muted-foreground">Valor</Label>

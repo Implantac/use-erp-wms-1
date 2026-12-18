@@ -58,7 +58,7 @@ export function PlaybookFunnelTab({ playbooks, loading, selectedStage, setSelect
                 {pb.scripts.length > 0 && (
                   <div>
                     <h4 className="text-sm font-semibold mb-2 flex items-center gap-1">
-                      <MessageSquare className="h-4 w-4 text-primary" /> Scripts
+                      <MessageSquare className="h-4 w-4 text-primary-text" /> Scripts
                     </h4>
                     <div className="space-y-2">
                       {pb.scripts.map((s: string, i: number) => (

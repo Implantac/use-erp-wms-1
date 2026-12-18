@@ -62,7 +62,7 @@ export default function ProductionOrdersPage() {
       <ProductionDailyQueue />
 
       {!hasCompany && <p role="alert" className="text-sm text-muted-foreground">Selecione uma empresa para consultar OPs.</p>}
-      {loadError && <p role="alert" className="text-sm text-destructive">Falha na consulta de OPs; não é possível confirmar os totais.</p>}
+      {loadError && <p role="alert" className="text-sm text-destructive-text">Falha na consulta de OPs; não é possível confirmar os totais.</p>}
       {hasCompany && !loadError && <>
       <div className="grid gap-4 md:grid-cols-4">
         <KPICard title="Em Produção" value={inProgressCount} icon={<PlayCircle className="h-5 w-5" />} accentColor="primary" index={0} />

@@ -108,7 +108,7 @@ export default function SalesReportCanal() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <Card className="p-4">
           <div className="flex items-center gap-2 mb-2">
-            <Store className="h-4 w-4 text-primary" />
+            <Store className="h-4 w-4 text-primary-text" />
             <span className="text-sm text-muted-foreground">Varejo (PDV)</span>
           </div>
           <div className="text-2xl font-bold">{fmtBRL(kpis.varejoTot)}</div>
@@ -116,7 +116,7 @@ export default function SalesReportCanal() {
         </Card>
         <Card className="p-4">
           <div className="flex items-center gap-2 mb-2">
-            <Factory className="h-4 w-4 text-primary" />
+            <Factory className="h-4 w-4 text-primary-text" />
             <span className="text-sm text-muted-foreground">Atacado / Indústria</span>
           </div>
           <div className="text-2xl font-bold">{fmtBRL(kpis.atacadoTot)}</div>

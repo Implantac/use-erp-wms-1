@@ -43,7 +43,7 @@ export function TransferDetail({ movement }: TransferDetailProps) {
       <div className="space-y-3">
         <div className="flex flex-wrap items-stretch gap-2">
           <div className="flex-1 min-w-[220px] rounded-lg border-2 border-primary/40 bg-primary/5 p-3">
-            <p className="flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-primary">
+            <p className="flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-primary-text">
               <Building2 className="h-3 w-3" /> Origem: fábrica (indústria do grupo)
             </p>
             <p className="mt-1 text-sm font-black uppercase">{movement.origin_company || movement.origin_name || 'Fábrica'}</p>
@@ -73,7 +73,7 @@ export function TransferDetail({ movement }: TransferDetailProps) {
     <div className="space-y-3">
       <div className="flex flex-wrap items-stretch gap-2">
         <div className="flex-1 min-w-[220px] rounded-lg border-2 border-primary/40 bg-primary/5 p-3">
-          <p className="flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-primary">
+          <p className="flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-primary-text">
             <Building2 className="h-3 w-3" /> Origem da transferência
           </p>
           <p className="mt-1 text-sm font-black uppercase">

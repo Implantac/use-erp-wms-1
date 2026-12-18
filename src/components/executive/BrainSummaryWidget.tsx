@@ -26,7 +26,7 @@ export function BrainSummaryWidget() {
     <Card className="border-l-4 border-l-primary">
       <CardHeader className="pb-2 flex flex-row items-center justify-between">
         <CardTitle className="text-base flex items-center gap-2">
-          <Brain className="h-4 w-4 text-primary" /> Cérebro Nativo
+          <Brain className="h-4 w-4 text-primary-text" /> Cérebro Nativo
           {saude && <span className="text-xs text-muted-foreground font-normal ml-1">{saudeIcon[saude] || ''} {saude}</span>}
         </CardTitle>
         <div className="flex gap-1">
@@ -41,7 +41,7 @@ export function BrainSummaryWidget() {
       <CardContent className="space-y-2">
         {veredicto ? (
           <div className="flex gap-2">
-            <Sparkles className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+            <Sparkles className="h-4 w-4 text-primary-text shrink-0 mt-0.5" />
             <p className="text-sm leading-relaxed">{veredicto}</p>
           </div>
         ) : (

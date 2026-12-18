@@ -11,7 +11,7 @@ export function RevenueCashflowRow({ revenue12m, cashflow }: { revenue12m: Succe
       <Card className="lg:col-span-2">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <TrendingUp className="h-4 w-4 text-primary" /> Faturamento últimos 12 meses
+            <TrendingUp className="h-4 w-4 text-primary-text" /> Faturamento últimos 12 meses
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -21,7 +21,7 @@ export function RevenueCashflowRow({ revenue12m, cashflow }: { revenue12m: Succe
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Wallet className="h-4 w-4 text-primary" /> Fluxo previsto 90d
+            <Wallet className="h-4 w-4 text-primary-text" /> Fluxo previsto 90d
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">

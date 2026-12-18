@@ -8,14 +8,14 @@ import { Progress } from "@/ui/base/progress";
 import { useStoreCentral } from "@/hooks/operational/store/useStoreCentral";
 import { useSupplyChainExecution } from "@/hooks/operational/network/useSupplyChainExecution";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/ui/base/tabs";
-import { 
-  Store, 
-  Package, 
-  AlertTriangle, 
-  Truck, 
-  RefreshCw, 
-  ChevronRight, 
-  CheckCircle2, 
+import {
+  Store,
+  Package,
+  AlertTriangle,
+  Truck,
+  RefreshCw,
+  ChevronRight,
+  CheckCircle2,
   Heart,
   ShieldCheck,
   DollarSign,
@@ -153,7 +153,7 @@ export default function StoreCentral() {
         </div>
       </div>
 
-      <PageHeader 
+      <PageHeader
         title={`Bom dia, ${currentBranch?.name?.split(' ')[0] || 'Gestor'}.`}
         description="Aqui está o que precisa da sua atenção hoje."
         icon={Heart}
@@ -161,9 +161,9 @@ export default function StoreCentral() {
         <div className="flex items-center gap-2">
           <Badge variant="outline" className={cn(
             "font-bold",
-            health?.status === 'excellent' ? "border-success/20 bg-success/10 text-success" :
+            health?.status === 'excellent' ? "border-success/20 bg-success/10 text-success-text" :
             health?.status === 'attention' ? "border-amber-500/20 bg-amber-500/10 text-amber-500" :
-            health?.status === 'critical' ? "border-destructive/20 bg-destructive/10 text-destructive" :
+            health?.status === 'critical' ? "border-destructive/20 bg-destructive/10 text-destructive-text" :
             "border-muted bg-muted text-muted-foreground"
           )}>
             Estado: {health?.status === 'excellent' ? '🟢 Normal' :
@@ -179,30 +179,30 @@ export default function StoreCentral() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Lado Esquerdo: Resumo e KPIs */}
         <div className="lg:col-span-3 space-y-6">
-          
+
           {/* Dashboard Superior */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <KPICard 
-              title="Vendas Hoje" 
-              value={new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(kpis?.sales || 0)} 
+            <KPICard
+              title="Vendas Hoje"
+              value={new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(kpis?.sales || 0)}
               icon={DollarSign}
               variant="default"
             />
-            <KPICard 
-              title="Ticket Médio" 
-              value={new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(kpis?.ticketAverage || 0)} 
+            <KPICard
+              title="Ticket Médio"
+              value={new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(kpis?.ticketAverage || 0)}
               icon={Ticket}
               variant="default"
             />
-            <KPICard 
-              title="Estoque" 
-              value={new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format((kpis?.stockValue || 0) / 1000) + ' mil'} 
+            <KPICard
+              title="Estoque"
+              value={new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format((kpis?.stockValue || 0) / 1000) + ' mil'}
               icon={Package}
               variant="info"
             />
-            <KPICard 
-              title="Rupturas" 
-              value={kpis?.ruptures || 0} 
+            <KPICard
+              title="Rupturas"
+              value={kpis?.ruptures || 0}
               icon={AlertTriangle}
               variant={ (kpis?.ruptures || 0) > 0 ? "warning" : "success" }
             />
@@ -214,7 +214,7 @@ export default function StoreCentral() {
              <Card className="bg-primary/5 border-primary/20">
                <CardHeader className="pb-2">
                  <CardTitle className="text-sm font-bold flex items-center gap-2">
-                   <Lightbulb className="h-4 w-4 text-primary" /> Ações Sugeridas
+                   <Lightbulb className="h-4 w-4 text-primary-text" /> Ações Sugeridas
                  </CardTitle>
                </CardHeader>
                <CardContent className="p-0">
@@ -267,7 +267,7 @@ export default function StoreCentral() {
                 <FileText className="h-4 w-4" /> Fiscal
                 {inTransit.length > 0 && <Badge variant="outline" className="ml-1 h-5 w-5 p-0 flex items-center justify-center rounded-full text-[10px] bg-orange-500/10 text-orange-500 border-orange-500/20">!</Badge>}
               </TabsTrigger>
-              <TabsTrigger value="novo" className="gap-2 text-primary font-bold">
+              <TabsTrigger value="novo" className="gap-2 text-primary-text font-bold">
                 <ArrowUpCircle className="h-4 w-4" /> Solicitar
               </TabsTrigger>
             </TabsList>
@@ -290,10 +290,10 @@ export default function StoreCentral() {
                       <CardDescription>Pendências críticas que exigem ação imediata (P3 - Minha Loja)</CardDescription>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Badge variant="outline" className="text-destructive border-destructive/20 bg-destructive/5 animate-pulse">
+                      <Badge variant="outline" className="text-destructive-text border-destructive/20 bg-destructive/5 animate-pulse">
                         {alerts?.filter(a => a.type === 'critical').length} Críticos
                       </Badge>
-                      <Badge variant="outline" className="text-primary border-primary/20 bg-primary/5">
+                      <Badge variant="outline" className="text-primary-text border-primary/20 bg-primary/5">
                         EOE Intelligence
                       </Badge>
                     </div>
@@ -303,7 +303,7 @@ export default function StoreCentral() {
                   <div className="divide-y">
                     {isLoading ? (
                       <div className="p-8 text-center">
-                        <RefreshCw className="h-8 w-8 animate-spin mx-auto text-primary opacity-20" />
+                        <RefreshCw className="h-8 w-8 animate-spin mx-auto text-primary-text opacity-20" />
                         <p className="text-xs text-muted-foreground mt-2">Carregando tarefas críticas...</p>
                       </div>
                     ) : alerts?.length > 0 ? (
@@ -314,8 +314,8 @@ export default function StoreCentral() {
                           )}
                           <div className={cn(
                             "p-2 rounded-full ring-1 ring-inset relative z-10",
-                            alert.type === 'critical' ? "bg-destructive/10 text-destructive ring-destructive/20 shadow-[0_0_10px_rgba(239,68,68,0.2)]" : 
-                            alert.type === 'warning' ? "bg-warning/10 text-warning-text ring-warning/20" : "bg-primary/10 text-primary ring-primary/20"
+                            alert.type === 'critical' ? "bg-destructive/10 text-destructive-text ring-destructive/20 shadow-[0_0_10px_rgba(239,68,68,0.2)]" :
+                            alert.type === 'warning' ? "bg-warning/10 text-warning-text ring-warning/20" : "bg-primary/10 text-primary-text ring-primary/20"
                           )}>
                             {alert.category === 'rupture' && <AlertTriangle className="h-5 w-5" />}
                             {alert.category === 'receiving' && <Package className="h-5 w-5" />}
@@ -353,7 +353,7 @@ export default function StoreCentral() {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
-                    <ListTodo className="h-5 w-5 text-primary" /> Fila de Execução Operacional
+                    <ListTodo className="h-5 w-5 text-primary-text" /> Fila de Execução Operacional
                   </CardTitle>
                   <CardDescription>Ações logísticas aguardando processamento nesta unidade</CardDescription>
                 </CardHeader>
@@ -363,7 +363,7 @@ export default function StoreCentral() {
                       tasks.map((task: any) => {
                         const isOrigin = task.origin_unit_id === currentBranch?.id;
                         const status = task.current_status;
-                        
+
                         // Determinar ações possíveis com base no status e se é origem ou destino
                         let nextAction = null;
                         if (isOrigin) {
@@ -379,7 +379,7 @@ export default function StoreCentral() {
                         return (
                           <div key={task.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-muted/30 transition-colors gap-4">
                             <div className="flex items-center gap-4">
-                              <div className="p-2 rounded bg-primary/10 text-primary">
+                              <div className="p-2 rounded bg-primary/10 text-primary-text">
                                 {status === 'SEPARAÇÃO' ? <Package className="h-5 w-5" /> : <Truck className="h-5 w-5" />}
                               </div>
                               <div>
@@ -388,17 +388,17 @@ export default function StoreCentral() {
                                   <Badge variant="outline" className="text-[9px] h-4 py-0">{status}</Badge>
                                 </div>
                                 <div className="flex items-center gap-2 text-[10px] text-muted-foreground mt-0.5">
-                                  <span className={cn(isOrigin && "font-bold text-primary")}>{task.origin?.name}</span>
+                                  <span className={cn(isOrigin && "font-bold text-primary-text")}>{task.origin?.name}</span>
                                   <ArrowRight className="h-2 w-2" />
-                                  <span className={cn(!isOrigin && "font-bold text-primary")}>{task.destination?.name}</span>
+                                  <span className={cn(!isOrigin && "font-bold text-primary-text")}>{task.destination?.name}</span>
                                 </div>
                               </div>
                             </div>
-                            
+
                             <div className="flex items-center gap-2">
                               {nextAction && (
-                                <Button 
-                                  size="sm" 
+                                <Button
+                                  size="sm"
                                   className="h-8 text-xs gap-1.5"
                                   disabled={isProcessing}
                                   onClick={() => transition({ transferId: task.id, toStatus: nextAction.status })}
@@ -469,7 +469,7 @@ export default function StoreCentral() {
               <Card className="border-primary/40 bg-primary/5">
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
-                    <ArrowUpCircle className="h-5 w-5 text-primary" /> Nova Solicitação de Abastecimento
+                    <ArrowUpCircle className="h-5 w-5 text-primary-text" /> Nova Solicitação de Abastecimento
                   </CardTitle>
                   <CardDescription>Solicite aqui mesmo — sem sair desta tela. A origem é decidida pela Fábrica.</CardDescription>
                 </CardHeader>
@@ -588,7 +588,7 @@ export default function StoreCentral() {
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between p-3 rounded-lg border bg-accent/30">
                   <div className="flex items-center gap-3">
-                    <div className="p-1.5 rounded bg-primary/10 text-primary">
+                    <div className="p-1.5 rounded bg-primary/10 text-primary-text">
                       <Clock className="h-4 w-4" />
                     </div>
                     <div>
@@ -602,7 +602,7 @@ export default function StoreCentral() {
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-lg border bg-accent/30">
                   <div className="flex items-center gap-3">
-                    <div className="p-1.5 rounded bg-success/10 text-success">
+                    <div className="p-1.5 rounded bg-success/10 text-success-text">
                       <CheckCircle2 className="h-4 w-4" />
                     </div>
                     <div>
@@ -632,7 +632,7 @@ export default function StoreCentral() {
                   </div>
                   <div className={cn(
                     "flex items-center justify-between text-sm font-medium p-2 rounded",
-                    (kpis?.unitsPending || 0) > 0 ? "text-destructive bg-destructive/5" : "text-success bg-success/5"
+                    (kpis?.unitsPending || 0) > 0 ? "text-destructive-text bg-destructive/5" : "text-success-text bg-success/5"
                   )}>
                     <div className="flex items-center gap-2">
                       <AlertTriangle className="h-4 w-4" />
@@ -657,13 +657,13 @@ export default function StoreCentral() {
           <Card className="bg-primary/5 border-primary/20">
             <CardHeader className="pb-2">
               <CardTitle className="text-md flex items-center gap-2">
-                <Heart className="h-4 w-4 text-primary" /> Saúde Operacional
+                <Heart className="h-4 w-4 text-primary-text" /> Saúde Operacional
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex flex-col items-center justify-center py-4">
-                <div className="text-4xl font-black text-primary">{health?.score ?? '—'}</div>
-                <div className="text-[10px] font-bold uppercase tracking-widest text-primary/70">Score Total</div>
+                <div className="text-4xl font-black text-primary-text">{health?.score ?? '—'}</div>
+                <div className="text-[10px] font-bold uppercase tracking-widest text-primary-text">Score Total</div>
                 <Badge className={cn(
                   "mt-2",
                   health?.status === 'excellent' ? "bg-success text-white hover:bg-success/90" :
@@ -698,11 +698,11 @@ export default function StoreCentral() {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-md flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-success" /> Acuracidade
+                <ShieldCheck className="h-4 w-4 text-success-text" /> Acuracidade
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-success">
+              <div className="text-2xl font-bold text-success-text">
                 {reliability === null || reliability === undefined ? '—' : `${reliability}%`}
               </div>
               <p className="text-[10px] text-muted-foreground mt-1">
@@ -723,10 +723,10 @@ export default function StoreCentral() {
 
           <Card className="border-dashed border-primary/40 bg-primary/5">
             <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-black uppercase text-primary/70">Auditoria Cíclica (Smart)</CardTitle>
+              <CardTitle className="text-xs font-black uppercase text-primary-text">Auditoria Cíclica (Smart)</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div className="flex items-center gap-2 text-primary">
+              <div className="flex items-center gap-2 text-primary-text">
                 <ClipboardList className="h-4 w-4" />
                 <span className="text-sm font-bold">12 SKUs Críticos</span>
               </div>
@@ -743,9 +743,9 @@ export default function StoreCentral() {
 }
 
 function KPICard({ title, value, icon: Icon, variant = 'default' }: {
-  title: string, 
-  value: string | number, 
-  icon: any, 
+  title: string,
+  value: string | number,
+  icon: any,
   variant?: 'default' | 'info' | 'warning' | 'success'
 }) {
   return (
@@ -764,9 +764,9 @@ function KPICard({ title, value, icon: Icon, variant = 'default' }: {
           <Icon className={cn(
             "h-4 w-4",
             variant === 'default' && "text-muted-foreground",
-            variant === 'info' && "text-info",
+            variant === 'info' && "text-info-text",
             variant === 'warning' && "text-warning-text",
-            variant === 'success' && "text-success",
+            variant === 'success' && "text-success-text",
           )} />
         </div>
       </CardContent>

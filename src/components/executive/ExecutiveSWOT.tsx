@@ -55,9 +55,9 @@ export function ExecutiveSWOT({ data, isLoading }: Props) {
   }, []);
 
   const toggleFilter = (id: string) => {
-    setActiveFilters(prev => 
-      prev.includes(id) 
-        ? (prev.length > 1 ? prev.filter(f => f !== id) : prev) 
+    setActiveFilters(prev =>
+      prev.includes(id)
+        ? (prev.length > 1 ? prev.filter(f => f !== id) : prev)
         : [...prev, id]
     );
   };
@@ -79,43 +79,43 @@ export function ExecutiveSWOT({ data, isLoading }: Props) {
   }
 
   const sections = [
-    { 
+    {
       id: 'strengths',
-      title: 'Forças', 
-      items: data?.strengths || [], 
-      icon: TrendingUp, 
-      color: 'text-success', 
-      bg: 'bg-success/5', 
+      title: 'Forças',
+      items: data?.strengths || [],
+      icon: TrendingUp,
+      color: 'text-success-text',
+      bg: 'bg-success/5',
       border: 'border-success/20',
       description: 'Vantagens competitivas e capacidades internas.'
     },
-    { 
+    {
       id: 'weaknesses',
-      title: 'Fraquezas', 
-      items: data?.weaknesses || [], 
-      icon: TrendingDown, 
-      color: 'text-destructive', 
-      bg: 'bg-destructive/5', 
+      title: 'Fraquezas',
+      items: data?.weaknesses || [],
+      icon: TrendingDown,
+      color: 'text-destructive-text',
+      bg: 'bg-destructive/5',
       border: 'border-destructive/20',
       description: 'Pontos de melhoria e limitações operacionais.'
     },
-    { 
+    {
       id: 'opportunities',
-      title: 'Oportunidades', 
-      items: data?.opportunities || [], 
-      icon: Zap, 
-      color: 'text-primary', 
-      bg: 'bg-primary/5', 
+      title: 'Oportunidades',
+      items: data?.opportunities || [],
+      icon: Zap,
+      color: 'text-primary-text',
+      bg: 'bg-primary/5',
       border: 'border-primary/20',
       description: 'Fatores externos favoráveis ao crescimento.'
     },
-    { 
+    {
       id: 'threats',
-      title: 'Ameaças', 
-      items: data?.threats || [], 
-      icon: ShieldAlert, 
-      color: 'text-orange-500', 
-      bg: 'bg-orange-500/5', 
+      title: 'Ameaças',
+      items: data?.threats || [],
+      icon: ShieldAlert,
+      color: 'text-orange-500',
+      bg: 'bg-orange-500/5',
       border: 'border-orange-500/20',
       description: 'Riscos externos e barreiras ao sucesso.'
     },
@@ -126,7 +126,7 @@ export function ExecutiveSWOT({ data, isLoading }: Props) {
   return (
     <div className="space-y-4 relative">
       {showSyncBadge && (
-        <div className="absolute -top-8 right-0 flex items-center gap-1.5 bg-primary/10 text-primary px-2 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider animate-in fade-in slide-in-from-top-1 duration-300 border border-primary/20 shadow-sm z-50">
+        <div className="absolute -top-8 right-0 flex items-center gap-1.5 bg-primary/10 text-primary-text px-2 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider animate-in fade-in slide-in-from-top-1 duration-300 border border-primary/20 shadow-sm z-50">
           <RefreshCw className="h-3 w-3 animate-spin" />
           Sincronizado
         </div>
@@ -150,7 +150,7 @@ export function ExecutiveSWOT({ data, isLoading }: Props) {
             </Button>
           ))}
         </div>
-        
+
         <div className="flex gap-2">
           <Button
             variant="ghost"
@@ -184,7 +184,7 @@ export function ExecutiveSWOT({ data, isLoading }: Props) {
               <h3 className="font-bold text-sm uppercase tracking-tight">{section.title}</h3>
             </div>
             <p className="text-[10px] text-muted-foreground mb-3 leading-tight">{section.description}</p>
-            
+
             <div className="space-y-2">
               {section.items.length > 0 ? (
                 section.items.map((item, i) => (

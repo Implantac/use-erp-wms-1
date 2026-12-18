@@ -47,7 +47,7 @@ export function Product360Drawer({ open, onOpenChange, productId, productName }:
       <SheetContent className="w-full sm:max-w-2xl overflow-y-auto">
         <SheetHeader>
           <div className="flex items-center gap-2">
-            <Package className="h-5 w-5 text-primary" />
+            <Package className="h-5 w-5 text-primary-text" />
             <SheetTitle className="truncate">{product?.productName || productName || 'Produto'}</SheetTitle>
           </div>
           <SheetDescription>Visão consolidada 360° do SKU</SheetDescription>
@@ -73,7 +73,7 @@ export function Product360Drawer({ open, onOpenChange, productId, productName }:
               </CardContent></Card>
               <Card><CardContent className="p-3">
                 <p className="text-[10px] uppercase text-muted-foreground font-bold">Disponível</p>
-                <p className="text-lg font-black text-success">{product.availableQty}</p>
+                <p className="text-lg font-black text-success-text">{product.availableQty}</p>
               </CardContent></Card>
               <Card><CardContent className="p-3">
                 <p className="text-[10px] uppercase text-muted-foreground font-bold">Reservado</p>
@@ -119,13 +119,13 @@ export function Product360Drawer({ open, onOpenChange, productId, productName }:
                   <Card className="border-primary/20 bg-primary/5">
                     <CardContent className="p-4">
                       <div className="flex items-center gap-2 mb-2">
-                        <TrendingUp className="h-4 w-4 text-primary" />
+                        <TrendingUp className="h-4 w-4 text-primary-text" />
                         <span className="text-sm font-bold">Rentabilidade Estimada</span>
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div>
                           <p className="text-[10px] uppercase text-muted-foreground">Margem</p>
-                          <p className={`text-xl font-black ${costData.profit_margin > 20 ? 'text-success' : 'text-warning-text'}`}>
+                          <p className={`text-xl font-black ${costData.profit_margin > 20 ? 'text-success-text' : 'text-warning-text'}`}>
                             {costData.profit_margin.toFixed(1)}%
                           </p>
                         </div>
@@ -254,7 +254,7 @@ export function Product360Drawer({ open, onOpenChange, productId, productName }:
                         </div>
                         <div>
                           <p className="text-[9px] text-muted-foreground uppercase">Lote Econômico (EOQ)</p>
-                          <p className="text-sm font-bold text-success">{Math.round(demand.predicted_demand * 0.5)} {product.unit}</p>
+                          <p className="text-sm font-bold text-success-text">{Math.round(demand.predicted_demand * 0.5)} {product.unit}</p>
                         </div>
                       </div>
                     </div>
@@ -278,7 +278,7 @@ export function Product360Drawer({ open, onOpenChange, productId, productName }:
                 </div>
 
                 {product.availableQty <= product.minStock && (
-                  <div className="flex items-center gap-2 p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive text-xs">
+                  <div className="flex items-center gap-2 p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive-text text-xs">
                     <AlertTriangle className="h-4 w-4" />
                     Atenção: Produto abaixo do estoque mínimo de segurança.
                   </div>

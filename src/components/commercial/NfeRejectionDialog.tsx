@@ -32,7 +32,7 @@ export function NfeRejectionDialog({ open, onOpenChange, rejectionCode, rejectio
         <DialogHeader>
           <div className="flex items-start gap-3">
             <div className="rounded-full bg-destructive/15 p-2">
-              <AlertTriangle className="h-5 w-5 text-destructive" />
+              <AlertTriangle className="h-5 w-5 text-destructive-text" />
             </div>
             <div>
               <DialogTitle>NF-e rejeitada pela SEFAZ</DialogTitle>
@@ -52,7 +52,7 @@ export function NfeRejectionDialog({ open, onOpenChange, rejectionCode, rejectio
           )}
           {(hint || suggestion) && (
             <div className="rounded-md border border-primary/30 bg-primary/5 p-3">
-              <div className="text-xs uppercase tracking-wide text-primary mb-1">Como resolver</div>
+              <div className="text-xs uppercase tracking-wide text-primary-text mb-1">Como resolver</div>
               <div>{suggestion ?? hint}</div>
             </div>
           )}

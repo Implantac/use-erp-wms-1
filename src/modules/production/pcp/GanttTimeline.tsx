@@ -68,7 +68,7 @@ export function GanttTimeline({ orders }: { orders: any[] }) {
             <div className="w-48 flex-shrink-0 text-xs font-medium text-muted-foreground">OP / Produto</div>
             <div className="flex-1 flex">
               {ganttData.days.map((d, i) => (
-                <div key={i} className={cn('flex-1 text-center text-[10px]', d.isToday && 'font-bold text-primary')}>
+                <div key={i} className={cn('flex-1 text-center text-[10px]', d.isToday && 'font-bold text-primary-text')}>
                   {d.label}
                 </div>
               ))}
@@ -112,7 +112,7 @@ export function GanttTimeline({ orders }: { orders: any[] }) {
                         <p className="font-medium">{row.order_number} — {row.product_name}</p>
                         <p>Progresso: {row.pct.toFixed(0)}% ({row.produced_quantity}/{row.quantity})</p>
                         <p>Prazo: {format(parseISO(row.due_date), 'dd/MM/yyyy')}</p>
-                        {row.isLate && <p className="text-destructive font-bold">⚠ ATRASADA</p>}
+                        {row.isLate && <p className="text-destructive-text font-bold">⚠ ATRASADA</p>}
                       </div>
                     </TooltipContent>
                   </UITooltip>

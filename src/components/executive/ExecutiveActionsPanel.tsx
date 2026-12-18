@@ -18,7 +18,7 @@ interface Props {
 }
 
 const priorityConfig = {
-  critical: { color: 'text-destructive bg-destructive/10', icon: AlertCircle, label: 'Crítico' },
+  critical: { color: 'text-destructive-text bg-destructive/10', icon: AlertCircle, label: 'Crítico' },
   high: { color: 'text-orange-600 bg-orange-500/10', icon: Zap, label: 'Alta' },
   medium: { color: 'text-blue-600 bg-blue-500/10', icon: TrendingUp, label: 'Média' },
   low: { color: 'text-muted-foreground bg-muted', icon: CheckCircle2, label: 'Baixa' },
@@ -31,7 +31,7 @@ export function ExecutiveActionsPanel({ actions, onExecute }: Props) {
     <Card className="border-primary/20 bg-primary/5 shadow-sm">
       <CardHeader className="pb-3">
         <CardTitle className="text-sm font-bold flex items-center gap-2">
-          <Zap className="h-4 w-4 text-primary" />
+          <Zap className="h-4 w-4 text-primary-text" />
           Ações Estratégicas Recomendadas
         </CardTitle>
       </CardHeader>
@@ -59,7 +59,7 @@ export function ExecutiveActionsPanel({ actions, onExecute }: Props) {
                   </div>
 
                   <div className="flex items-center justify-between gap-2 pt-1 border-t border-dashed">
-                    <span className="text-[10px] font-medium text-primary">Impacto: {action.impact}</span>
+                    <span className="text-[10px] font-medium text-primary-text">Impacto: {action.impact}</span>
                     <Button 
                       variant="ghost" 
                       size="sm" 

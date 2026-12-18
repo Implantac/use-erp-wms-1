@@ -11,7 +11,7 @@ export function RoadmapCard() {
     <Card className="mb-6 border-primary/20">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Map className="h-5 w-5 text-primary" /> Roteiro cronológico de implantação
+          <Map className="h-5 w-5 text-primary-text" /> Roteiro cronológico de implantação
         </CardTitle>
         <CardDescription>
           A ordem correta para implantar um ERP. Cada fase tem entregável e critério de saída (gate). Não pule fases —
@@ -24,7 +24,7 @@ export function RoadmapCard() {
             <AccordionItem key={phase.code} value={phase.code}>
               <AccordionTrigger className="hover:no-underline">
                 <div className="flex items-center gap-3 text-left flex-1 min-w-0">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-xs">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-text font-bold text-xs">
                     {phase.code}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -59,7 +59,7 @@ export function RoadmapCard() {
                       <p className="text-sm">{phase.deliverable}</p>
                     </div>
                     <div className="rounded-md border border-primary/30 bg-primary/5 p-2.5">
-                      <p className="text-xs font-semibold uppercase text-primary mb-1">Gate (critério de saída)</p>
+                      <p className="text-xs font-semibold uppercase text-primary-text mb-1">Gate (critério de saída)</p>
                       <p className="text-sm">{phase.gate}</p>
                     </div>
                     {phase.modules.length > 0 && (

@@ -67,7 +67,7 @@ export default function DREDynamicPage() {
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <span>DRE no período</span>
-            <span className={grandTotal >= 0 ? 'text-success' : 'text-destructive'}>
+            <span className={grandTotal >= 0 ? 'text-success-text' : 'text-destructive-text'}>
               Resultado: R$ {formatNumber(grandTotal, 2)}
             </span>
           </CardTitle>
@@ -94,7 +94,7 @@ export default function DREDynamicPage() {
                   <>
                     <TableRow key={section} className="bg-muted/50 font-semibold">
                       <TableCell>{SECTION_LABELS[section] || section}</TableCell>
-                      <TableCell className={`text-right ${info.total >= 0 ? 'text-success' : 'text-destructive'}`}>
+                      <TableCell className={`text-right ${info.total >= 0 ? 'text-success-text' : 'text-destructive-text'}`}>
                         R$ {formatNumber(info.total, 2)}
                       </TableCell>
                     </TableRow>

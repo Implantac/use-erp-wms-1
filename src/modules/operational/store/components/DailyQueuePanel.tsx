@@ -109,7 +109,7 @@ export function DailyQueuePanel({ branchId }: { branchId?: string }) {
           {tiles.map((t) => (
             <div key={t.label} className="rounded-lg border p-3">
               <div className="flex items-center justify-between">
-                <t.icon className={`h-4 w-4 ${t.danger ? 'text-red-500' : 'text-primary'}`} />
+                <t.icon className={`h-4 w-4 ${t.danger ? 'text-red-500' : 'text-primary-text'}`} />
                 <span className={`text-xl font-black ${t.danger ? 'text-red-500' : ''}`}>{t.count}</span>
               </div>
               <p className="mt-1 text-[11px] font-bold uppercase tracking-wide">{t.label}</p>

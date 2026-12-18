@@ -50,7 +50,7 @@ const RouteManifest = () => {
   if (!route) {
     return (
       <div className="p-6">
-        <Link to="/tms/rotas" className="text-primary underline">Voltar para rotas</Link>
+        <Link to="/tms/rotas" className="text-primary-text underline">Voltar para rotas</Link>
       </div>
     );
   }

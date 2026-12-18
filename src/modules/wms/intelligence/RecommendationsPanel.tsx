@@ -68,7 +68,7 @@ export default function RecommendationsPanel() {
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
         <div>
           <CardTitle className="flex items-center gap-2">
-            <Brain className="h-5 w-5 text-primary" aria-hidden="true" />
+            <Brain className="h-5 w-5 text-primary-text" aria-hidden="true" />
             Recomendações Operacionais
           </CardTitle>
           <p className="text-xs text-muted-foreground mt-1">

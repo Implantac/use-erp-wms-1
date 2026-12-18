@@ -115,11 +115,11 @@ export function NFCeDetailsDialog({ nfce, open, onOpenChange, onPrint }: Props) 
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Desconto</p>
-                <p className="font-medium text-destructive">-{formatBRL(nfce.discount)}</p>
+                <p className="font-medium text-destructive-text">-{formatBRL(nfce.discount)}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Total</p>
-                <p className="text-xl font-bold text-primary">{formatBRL(nfce.total)}</p>
+                <p className="text-xl font-bold text-primary-text">{formatBRL(nfce.total)}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Forma de Pagamento</p>
@@ -144,7 +144,7 @@ export function NFCeDetailsDialog({ nfce, open, onOpenChange, onPrint }: Props) 
               <>
                 <Separator />
                 <div className="rounded-lg bg-destructive/10 p-4">
-                  <p className="font-medium text-destructive">Cupom Cancelado</p>
+                  <p className="font-medium text-destructive-text">Cupom Cancelado</p>
                   <p className="text-sm text-muted-foreground mt-1">
                     Data: {fmtDate(nfce.cancellationDate)}
                   </p>

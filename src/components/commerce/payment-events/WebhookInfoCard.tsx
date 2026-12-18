@@ -6,7 +6,7 @@ export function WebhookInfoCard({ webhookUrl }: { webhookUrl: string }) {
     <Card>
       <CardContent className="p-4 space-y-2">
         <div className="flex items-center gap-2">
-          <Webhook className="h-5 w-5 text-primary" />
+          <Webhook className="h-5 w-5 text-primary-text" />
           <h3 className="font-medium text-sm">Endpoint de webhook</h3>
         </div>
         <p className="text-xs text-muted-foreground">

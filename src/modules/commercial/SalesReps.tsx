@@ -148,7 +148,7 @@ export default function SalesRepsPage() {
       <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem onClick={() => openEdit(r)}><Pencil className="h-4 w-4 mr-2" />Editar</DropdownMenuItem>
-        <DropdownMenuItem className="text-destructive" onClick={() => { setSelected(r); setIsDeleteOpen(true); }}><Trash2 className="h-4 w-4 mr-2" />Excluir</DropdownMenuItem>
+        <DropdownMenuItem className="text-destructive-text" onClick={() => { setSelected(r); setIsDeleteOpen(true); }}><Trash2 className="h-4 w-4 mr-2" />Excluir</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -229,7 +229,7 @@ export default function SalesRepsPage() {
                     </div>
                     <div className="p-2 rounded bg-muted/50">
                       <p className="text-[10px] text-muted-foreground">Faturamento</p>
-                      <p className="font-semibold text-primary">{formatBRL(rep.revenue)}</p>
+                      <p className="font-semibold text-primary-text">{formatBRL(rep.revenue)}</p>
                     </div>
                     <div className="p-2 rounded bg-muted/50">
                       <p className="text-[10px] text-muted-foreground">Conversão</p>

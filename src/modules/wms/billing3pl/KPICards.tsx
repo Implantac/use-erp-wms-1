@@ -22,7 +22,7 @@ export function KPICards({ contracts, invoices, totalMTD }: { contracts: Contrac
         <CardHeader className="pb-2">
           <CardTitle className="text-sm text-muted-foreground">Faturado no mês</CardTitle>
         </CardHeader>
-        <CardContent className="text-3xl font-bold text-primary">{brl(totalMTD)}</CardContent>
+        <CardContent className="text-3xl font-bold text-primary-text">{brl(totalMTD)}</CardContent>
       </Card>
     </div>
   );

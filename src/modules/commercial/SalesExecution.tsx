@@ -56,7 +56,7 @@ function TodayGoalCards() {
                 <span className="text-sm font-normal text-muted-foreground"> / {c.isCurrency ? `R$ ${formatNumber(c.target)}` : c.target}</span>
               </div>
               <Progress value={pct} className="mt-2 h-2" />
-              <span className={`text-xs font-medium ${pct >= 100 ? 'text-emerald-500' : pct >= 60 ? 'text-amber-500' : 'text-destructive'}`}>
+              <span className={`text-xs font-medium ${pct >= 100 ? 'text-emerald-500' : pct >= 60 ? 'text-amber-500' : 'text-destructive-text'}`}>
                 {pct}% concluído
               </span>
             </CardContent>
@@ -150,7 +150,7 @@ function SmartQueueTab() {
                     <Input placeholder="Próximo passo obrigatório *" value={contactForm.next_action} onChange={(e) => setContactForm(p => ({ ...p, next_action: e.target.value }))} />
                     <Input type="date" value={contactForm.next_action_date} onChange={(e) => setContactForm(p => ({ ...p, next_action_date: e.target.value }))} />
                     {!contactForm.next_action && (
-                      <p className="text-xs text-destructive flex items-center gap-1">
+                      <p className="text-xs text-destructive-text flex items-center gap-1">
                         <AlertTriangle className="h-3 w-3" /> Defina o próximo passo!
                       </p>
                     )}
@@ -213,7 +213,7 @@ function RankingTab() {
                 </Badge>
               </TableCell>
               <TableCell className="text-right">
-                <span className={rep.avgResponseTime > 120 ? 'text-destructive' : ''}>{rep.avgResponseTime} min</span>
+                <span className={rep.avgResponseTime > 120 ? 'text-destructive-text' : ''}>{rep.avgResponseTime} min</span>
               </TableCell>
               <TableCell className="text-right">
                 {rep.noFollowUp > 0 && <Badge variant="destructive">{rep.noFollowUp}</Badge>}
@@ -241,11 +241,11 @@ function LostClientsTab() {
       {/* Recovery KPIs */}
       <div className="grid grid-cols-3 gap-3">
         <Card><CardContent className="p-3 text-center">
-          <div className="text-xl font-bold text-destructive">{clients.length}</div>
+          <div className="text-xl font-bold text-destructive-text">{clients.length}</div>
           <div className="text-[10px] text-muted-foreground">Clientes Inativos</div>
         </CardContent></Card>
         <Card><CardContent className="p-3 text-center">
-          <div className="text-xl font-bold text-primary">R$ {formatNumber(total)}</div>
+          <div className="text-xl font-bold text-primary-text">R$ {formatNumber(total)}</div>
           <div className="text-[10px] text-muted-foreground">Receita Histórica</div>
         </CardContent></Card>
         <Card><CardContent className="p-3 text-center">
@@ -255,7 +255,7 @@ function LostClientsTab() {
       </div>
 
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        <UserX className="h-4 w-4 text-destructive" /> Clientes sem compra há 90+ dias — contate via WhatsApp ou telefone
+        <UserX className="h-4 w-4 text-destructive-text" /> Clientes sem compra há 90+ dias — contate via WhatsApp ou telefone
       </div>
       <div className="space-y-2">
         {clients.map((c) => {

@@ -60,7 +60,7 @@ export function FiscalEmissionMonitor() {
       <CardContent>
         {!companyId ? <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
           : isLoading ? <p role="status" className="text-sm text-muted-foreground">Carregando transmissões...</p>
-          : isError ? <p role="alert" className="text-sm text-destructive">{String(error).includes('PGRST205') || String(error).includes('42P01') ? 'Acompanhamento de transmissões ainda não está disponível nesta empresa.' : 'Não foi possível consultar as transmissões. Tente atualizar.'}</p>
+          : isError ? <p role="alert" className="text-sm text-destructive-text">{String(error).includes('PGRST205') || String(error).includes('42P01') ? 'Acompanhamento de transmissões ainda não está disponível nesta empresa.' : 'Não foi possível consultar as transmissões. Tente atualizar.'}</p>
           : shown.length === 0 ? <p className="text-sm text-muted-foreground">{filter === 'attention' ? 'Nenhuma transmissão rejeitada.' : 'Nenhuma transmissão registrada.'}</p>
           : <div className="divide-y">{shown.map((job) => (
             <div key={job.id} className="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
@@ -72,7 +72,7 @@ export function FiscalEmissionMonitor() {
                   <Badge variant={job.status === 'rejected' ? 'destructive' : 'outline'}>{labels[job.status] ?? job.status}</Badge>
                 </div>
                 <p className="text-xs text-muted-foreground">{new Date(job.queued_at).toLocaleString('pt-BR')}{job.attempt_count > 0 ? ` · ${job.attempt_count} tentativa(s)` : ''}</p>
-                {job.last_error && <p className="text-sm text-destructive break-words" role="alert">{job.last_error}</p>}
+                {job.last_error && <p className="text-sm text-destructive-text break-words" role="alert">{job.last_error}</p>}
               </div>
               {job.protocol && <span className="text-xs text-muted-foreground break-all">Protocolo: {job.protocol}</span>}
             </div>

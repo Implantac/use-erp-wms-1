@@ -42,14 +42,14 @@ export function FormField({ label, children, hint, error, required, className, i
   return (
     <div className={cn('space-y-1', className)}>
       <Label htmlFor={fieldId}>
-        {label}{required ? <span className="ml-0.5 text-destructive" aria-hidden="true">*</span> : null}
+        {label}{required ? <span className="ml-0.5 text-destructive-text" aria-hidden="true">*</span> : null}
       </Label>
       {control}
       {hint && !error ? (
         <p id={`${fieldId}-hint`} className="text-xs text-muted-foreground">{hint}</p>
       ) : null}
       {error ? (
-        <p id={`${fieldId}-error`} role="alert" className="text-xs text-destructive">{error}</p>
+        <p id={`${fieldId}-error`} role="alert" className="text-xs text-destructive-text">{error}</p>
       ) : null}
     </div>
   );

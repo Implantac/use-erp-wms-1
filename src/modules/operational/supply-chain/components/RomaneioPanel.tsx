@@ -157,7 +157,7 @@ export function RomaneioPanel({ movements, canManage, onChanged }: RomaneioPanel
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-black uppercase flex items-center gap-2">
-            <Truck className="h-4 w-4 text-primary" /> Pronto para expedir — agrupado por Loja
+            <Truck className="h-4 w-4 text-primary-text" /> Pronto para expedir — agrupado por Loja
           </CardTitle>
           <p className="text-xs text-muted-foreground">
             Solicitações de dias e produtos diferentes ficam juntas aqui. Marque o que entra na carga de cada
@@ -229,7 +229,7 @@ export function RomaneioPanel({ movements, canManage, onChanged }: RomaneioPanel
                         {selected.length} de {g.transfers.length} selecionada(s)
                       </span>
                       <span className="flex gap-2">
-                        <button type="button" className="font-bold text-primary hover:underline" onClick={() => setGroupSelection(g, true)}>
+                        <button type="button" className="font-bold text-primary-text hover:underline" onClick={() => setGroupSelection(g, true)}>
                           Marcar todas
                         </button>
                         <button type="button" className="font-bold text-muted-foreground hover:underline" onClick={() => setGroupSelection(g, false)}>
@@ -270,7 +270,7 @@ export function RomaneioPanel({ movements, canManage, onChanged }: RomaneioPanel
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-black uppercase flex items-center gap-2">
-            <FileText className="h-4 w-4 text-primary" /> Romaneios
+            <FileText className="h-4 w-4 text-primary-text" /> Romaneios
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -409,7 +409,7 @@ function RomaneioDocument({ doc }: { doc: any }) {
 
       <div className="flex flex-wrap items-stretch gap-2">
         <div className="flex-1 min-w-[200px] rounded-lg border-2 border-primary/40 bg-primary/5 p-3">
-          <p className="text-[9px] font-black uppercase tracking-widest text-primary">Origem (expedição)</p>
+          <p className="text-[9px] font-black uppercase tracking-widest text-primary-text">Origem (expedição)</p>
           <p className="mt-1 text-sm font-black uppercase">{doc.origin_name || '—'}</p>
         </div>
         <div className="flex-1 min-w-[200px] rounded-lg border bg-muted/30 p-3">

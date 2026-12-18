@@ -43,7 +43,7 @@ export function AgingList({ accounts }: Props) {
           <p className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
             <FileText className="h-3.5 w-3.5" /> Aging List
           </p>
-          <p className="text-sm font-bold text-destructive">{formatBRL(totalOverdue)}</p>
+          <p className="text-sm font-bold text-destructive-text">{formatBRL(totalOverdue)}</p>
         </div>
         <div className="flex h-5 w-full rounded-full overflow-hidden">
           {bucketData.map((b, i) => (

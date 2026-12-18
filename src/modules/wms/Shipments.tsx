@@ -181,7 +181,7 @@ export default function ShipmentsPage() {
                       <TableCell>
                         {s.trackingNumber ? (
                           <div className="flex items-center gap-1 font-mono text-[10px] bg-muted px-2 py-0.5 rounded-md border border-border/50">
-                            <MapPin className="h-2.5 w-2.5 text-primary" />{s.trackingNumber}
+                            <MapPin className="h-2.5 w-2.5 text-primary-text" />{s.trackingNumber}
                           </div>
                         ) : '-'}
                       </TableCell>

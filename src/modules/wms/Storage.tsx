@@ -160,7 +160,7 @@ export default function StoragePage() {
                         <span className="text-muted-foreground">Ocupação</span>
                         <span className={cn(
                           'font-semibold tabular-nums',
-                          occupancyPercent > 85 ? 'text-destructive' : occupancyPercent > 60 ? 'text-yellow-600' : 'text-green-600'
+                          occupancyPercent > 85 ? 'text-destructive-text' : occupancyPercent > 60 ? 'text-yellow-600' : 'text-green-600'
                         )}>
                           {location.occupied}/{location.capacity} ({occupancyPercent}%)
                         </span>

@@ -39,9 +39,9 @@ export default function TransformationSection() {
           <div className="p-6 rounded-2xl bg-card border border-destructive/20 shadow-md flex flex-col">
             <div className="flex items-center gap-2 mb-6">
               <div className="h-8 w-8 rounded-lg bg-destructive/10 flex items-center justify-center">
-                <XCircle className="h-4 w-4 text-destructive" />
+                <XCircle className="h-4 w-4 text-destructive-text" />
               </div>
-              <h3 className="font-bold text-destructive text-lg">Antes</h3>
+              <h3 className="font-bold text-destructive-text text-lg">Antes</h3>
             </div>
             <div className="flex flex-col gap-3 flex-1">
               {beforeItems.map((item) => (
@@ -52,19 +52,19 @@ export default function TransformationSection() {
               ))}
             </div>
             <div className="mt-5 pt-4 border-t border-destructive/10">
-              <p className="text-xs text-destructive/60 font-semibold text-center">😤 Mais trabalho, menos resultado</p>
+              <p className="text-xs text-destructive-text font-semibold text-center">😤 Mais trabalho, menos resultado</p>
             </div>
           </div>
 
           {/* Arrow */}
           <div className="hidden md:flex items-center justify-center">
             <div className="h-16 w-16 rounded-full bg-gradient-to-br from-primary/15 to-primary/5 border border-primary/20 flex items-center justify-center shadow-lg">
-              <ArrowRight className="h-7 w-7 text-primary" />
+              <ArrowRight className="h-7 w-7 text-primary-text" />
             </div>
           </div>
           <div className="md:hidden flex justify-center">
             <div className="h-12 w-12 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center rotate-90">
-              <ArrowRight className="h-5 w-5 text-primary" />
+              <ArrowRight className="h-5 w-5 text-primary-text" />
             </div>
           </div>
 
@@ -73,10 +73,10 @@ export default function TransformationSection() {
             <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-success/30 to-transparent" />
             <div className="flex items-center gap-2 mb-6">
               <div className="h-8 w-8 rounded-lg bg-success/10 flex items-center justify-center">
-                <CheckCircle2 className="h-4 w-4 text-success" />
+                <CheckCircle2 className="h-4 w-4 text-success-text" />
               </div>
-              <h3 className="font-bold text-success text-lg">Depois</h3>
-              <Sparkles className="h-4 w-4 text-primary ml-auto animate-pulse" />
+              <h3 className="font-bold text-success-text text-lg">Depois</h3>
+              <Sparkles className="h-4 w-4 text-primary-text ml-auto animate-pulse" />
             </div>
             <div className="flex flex-col gap-3 flex-1">
               {afterItems.map((item) => (
@@ -87,7 +87,7 @@ export default function TransformationSection() {
               ))}
             </div>
             <div className="mt-5 pt-4 border-t border-success/10">
-              <p className="text-xs text-success/70 font-semibold text-center">📈 Menos erro, mais lucro, total controle</p>
+              <p className="text-xs text-success-text font-semibold text-center">📈 Menos erro, mais lucro, total controle</p>
             </div>
           </div>
         </div>

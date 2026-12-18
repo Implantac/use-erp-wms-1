@@ -21,7 +21,7 @@ export function CapacityTab({ workCenterData, delayedOPs, today }: { workCenterD
       </Card>
       {delayedOPs.length > 0 && (
         <Card className="border-destructive/30">
-          <CardHeader><CardTitle className="text-destructive flex items-center gap-2"><AlertTriangle className="h-5 w-5" /> OPs Atrasadas ({delayedOPs.length})</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-destructive-text flex items-center gap-2"><AlertTriangle className="h-5 w-5" /> OPs Atrasadas ({delayedOPs.length})</CardTitle></CardHeader>
           <CardContent>
             <div className="space-y-2">
               {delayedOPs.map(o => (

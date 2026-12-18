@@ -47,11 +47,11 @@ interface EnterpriseKPICardProps {
 }
 
 const colorMap: Record<string, { border: string; iconBg: string; iconText: string }> = {
-  primary: { border: "border-l-primary", iconBg: "bg-primary/10", iconText: "text-primary" },
-  success: { border: "border-l-success", iconBg: "bg-success/10", iconText: "text-success" },
+  primary: { border: "border-l-primary", iconBg: "bg-primary/10", iconText: "text-primary-text" },
+  success: { border: "border-l-success", iconBg: "bg-success/10", iconText: "text-success-text" },
   warning: { border: "border-l-warning", iconBg: "bg-warning/10", iconText: "text-warning-text" },
-  danger: { border: "border-l-destructive", iconBg: "bg-destructive/10", iconText: "text-destructive" },
-  info: { border: "border-l-info", iconBg: "bg-info/10", iconText: "text-info" },
+  danger: { border: "border-l-destructive", iconBg: "bg-destructive/10", iconText: "text-destructive-text" },
+  info: { border: "border-l-info", iconBg: "bg-info/10", iconText: "text-info-text" },
   accent: { border: "border-l-primary", iconBg: "bg-accent/10", iconText: "text-accent-foreground" },
 };
 
@@ -68,7 +68,7 @@ function DeltaChip({ label, value }: { label: string; value?: number }) {
     <span
       className={cn(
         "inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-medium tabular-nums",
-        positive ? "text-success bg-success/10" : "text-destructive bg-destructive/10",
+        positive ? "text-success-text bg-success/10" : "text-destructive-text bg-destructive/10",
       )}
       title={`${label}: ${formatDelta(value)}`}
     >
@@ -129,7 +129,7 @@ export function EnterpriseKPICard(props: EnterpriseKPICardProps) {
   };
 
   const statusColor =
-    status === "critical" ? "bg-destructive/10 text-destructive" : status === "warn" ? "bg-warning/10 text-warning-text" : status === "healthy" ? "bg-success/10 text-success" : "";
+    status === "critical" ? "bg-destructive/10 text-destructive-text" : status === "warn" ? "bg-warning/10 text-warning-text" : status === "healthy" ? "bg-success/10 text-success-text" : "";
 
   return (
     <Card
@@ -174,7 +174,7 @@ export function EnterpriseKPICard(props: EnterpriseKPICardProps) {
               <TrendIcon
                 className={cn(
                   "h-3.5 w-3.5",
-                  trend === "up" ? "text-success" : trend === "down" ? "text-destructive" : "text-muted-foreground",
+                  trend === "up" ? "text-success-text" : trend === "down" ? "text-destructive-text" : "text-muted-foreground",
                 )}
               />
             )}

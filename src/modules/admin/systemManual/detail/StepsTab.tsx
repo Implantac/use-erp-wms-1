@@ -8,7 +8,7 @@ export function StepsTab({ manual }: { manual: ModuleManual }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <ListChecks className="h-4 w-4 text-primary" /> Passo a passo de uso
+            <ListChecks className="h-4 w-4 text-primary-text" /> Passo a passo de uso
           </CardTitle>
           <CardDescription>Siga na ordem para o fluxo padrão de operação.</CardDescription>
         </CardHeader>

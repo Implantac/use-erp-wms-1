@@ -44,7 +44,7 @@ export function BrainDecisions({ decisions, onApprove, approvePending, onAnalyze
                 <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{d.rationale}</p>
                 {d.proposed_action?.tool && (
                   <div className="mt-2 text-xs bg-muted/50 rounded-lg p-2 font-mono text-muted-foreground border border-dashed">
-                    <Zap className="h-3 w-3 inline mr-1.5 text-primary" />
+                    <Zap className="h-3 w-3 inline mr-1.5 text-primary-text" />
                     {d.proposed_action.tool}
                   </div>
                 )}

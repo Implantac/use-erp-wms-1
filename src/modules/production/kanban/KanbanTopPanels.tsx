@@ -42,13 +42,13 @@ export function KanbanWipPanel({ wipMetrics }: { wipMetrics: WipMetrics }) {
     <Card className="border-primary/30 bg-primary/5">
       <CardContent className="py-3 px-4">
         <div className="flex items-center gap-2 mb-2">
-          <Layers className="h-4 w-4 text-primary" />
+          <Layers className="h-4 w-4 text-primary-text" />
           <span className="text-sm font-medium">WIP — Material em Processo</span>
           <Badge variant="outline" className="ml-auto text-[10px]">{wipMetrics.totalOrders} OPs</Badge>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div className="text-center">
-            <p className="text-lg font-bold text-primary">{formatNumber(wipMetrics.totalQty)}</p>
+            <p className="text-lg font-bold text-primary-text">{formatNumber(wipMetrics.totalQty)}</p>
             <p className="text-[10px] text-muted-foreground uppercase">Unidades em Processo</p>
           </div>
           <div className="text-center">
@@ -83,7 +83,7 @@ export function KanbanSuggestions({ suggestions }: { suggestions: Suggestion[] }
           {suggestions.map((s, i) => (
             <p key={i} className={cn(
               'text-xs',
-              s.severity === 'critical' ? 'text-destructive font-medium'
+              s.severity === 'critical' ? 'text-destructive-text font-medium'
                 : s.severity === 'warning' ? 'text-warning-text' : 'text-muted-foreground'
             )}>
               {s.icon} {s.text}

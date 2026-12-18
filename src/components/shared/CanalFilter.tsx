@@ -33,7 +33,7 @@ export function CanalFilter({ showBranch = true, className }: Props) {
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className ?? ''}`}>
       <div className="flex items-center gap-2 rounded-lg border border-border/50 bg-card/50 backdrop-blur px-3 py-1.5">
-        <Icon className="h-4 w-4 text-primary" />
+        <Icon className="h-4 w-4 text-primary-text" />
         <Select value={canal} onValueChange={(v) => setCanal(v as CanalFilter)}>
           <SelectTrigger
             className="h-8 w-[220px] border-0 bg-transparent focus:ring-0"

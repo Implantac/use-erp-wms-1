@@ -99,9 +99,9 @@ export default function UnifiedSupplyChain() {
         <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b pb-4">
           <div>
             <h1 className="text-3xl font-black uppercase tracking-tight flex items-center gap-3">
-              {unitType === 'factory' && <Factory className="h-8 w-8 text-primary" />}
-              {unitType === 'warehouse' && <Package className="h-8 w-8 text-primary" />}
-              {unitType === 'store' && <Store className="h-8 w-8 text-primary" />}
+              {unitType === 'factory' && <Factory className="h-8 w-8 text-primary-text" />}
+              {unitType === 'warehouse' && <Package className="h-8 w-8 text-primary-text" />}
+              {unitType === 'store' && <Store className="h-8 w-8 text-primary-text" />}
               Central de Abastecimento
             </h1>
             <p className="text-muted-foreground font-medium">
@@ -175,7 +175,7 @@ export default function UnifiedSupplyChain() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
                 <CardTitle className="text-sm font-black uppercase flex items-center gap-2">
-                  <ArrowRightLeft className="h-4 w-4 text-primary" /> Fluxo de Movimentação
+                  <ArrowRightLeft className="h-4 w-4 text-primary-text" /> Fluxo de Movimentação
                 </CardTitle>
                 <div className="flex items-center gap-2">
                   {statusFilter && (

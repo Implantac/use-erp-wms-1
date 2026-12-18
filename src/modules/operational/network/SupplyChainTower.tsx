@@ -82,7 +82,7 @@ export default function SupplyChainTower() {
                 return (
                   <div key={idx} className="p-4 flex items-center justify-between hover:bg-muted/50 transition-colors">
                     <div className="flex items-center gap-3">
-                      <div className={projected.status === 'critical' ? 'text-destructive' : 'text-amber-500'}>
+                      <div className={projected.status === 'critical' ? 'text-destructive-text' : 'text-amber-500'}>
                         <AlertTriangle className="h-5 w-5" />
                       </div>
                       <div>
@@ -93,7 +93,7 @@ export default function SupplyChainTower() {
                     <div className="text-right flex items-center gap-6">
                         <div>
                             <p className="text-[10px] uppercase text-muted-foreground font-medium">Cobertura</p>
-                            <p className={`text-sm font-bold ${projected.status === 'critical' ? 'text-destructive' : 'text-amber-500'}`}>
+                            <p className={`text-sm font-bold ${projected.status === 'critical' ? 'text-destructive-text' : 'text-amber-500'}`}>
                                 {projected.coverageDays.toFixed(1)} dias
                             </p>
                         </div>
@@ -122,11 +122,11 @@ export default function SupplyChainTower() {
                 <CardContent className="space-y-4">
                     <div className="flex justify-between items-center text-sm">
                         <span className="text-muted-foreground">Lojas com Risco</span>
-                        <Badge variant="outline" className="text-destructive border-destructive/20">{criticalCoverage} Unidades</Badge>
+                        <Badge variant="outline" className="text-destructive-text border-destructive/20">{criticalCoverage} Unidades</Badge>
                     </div>
                     <div className="flex justify-between items-center text-sm">
                         <span className="text-muted-foreground">Eficiência de Giro</span>
-                        <span className="font-bold text-success">92.4%</span>
+                        <span className="font-bold text-success-text">92.4%</span>
                     </div>
                     <Button className="w-full gap-2 mt-4" asChild>
                         <Link to="/operacional/saude-lojas">
@@ -139,7 +139,7 @@ export default function SupplyChainTower() {
             <Card>
                 <CardHeader>
                     <CardTitle className="text-md flex items-center gap-2">
-                        <Brain className="h-4 w-4 text-primary" /> Sugestões Pendentes
+                        <Brain className="h-4 w-4 text-primary-text" /> Sugestões Pendentes
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -147,7 +147,7 @@ export default function SupplyChainTower() {
                         <div className="p-3 rounded-lg border bg-accent/30 text-xs">
                             <p className="font-bold">Otimização de Surplus</p>
                             <p className="text-muted-foreground mt-1">Identificamos excesso de estoque em lojas que podem suprir as rupturas críticas identificadas.</p>
-                            <Button variant="link" className="p-0 h-auto text-[10px] mt-2 text-primary" asChild>
+                            <Button variant="link" className="p-0 h-auto text-[10px] mt-2 text-primary-text" asChild>
                                 <Link to="/logistica/reposicao-inteligente">Analisar agora</Link>
                             </Button>
                         </div>
@@ -163,10 +163,10 @@ export default function SupplyChainTower() {
 function StatCard({ title, value, icon: Icon, variant = 'default' }: any) {
     const colors = {
         default: 'bg-muted/50 border-border',
-        destructive: 'bg-destructive/5 border-destructive/20 text-destructive',
+        destructive: 'bg-destructive/5 border-destructive/20 text-destructive-text',
         warning: 'bg-amber-500/5 border-amber-500/20 text-amber-600',
         info: 'bg-blue-500/5 border-blue-500/20 text-blue-600',
-        success: 'bg-success/5 border-success/20 text-success'
+        success: 'bg-success/5 border-success/20 text-success-text'
     };
     return (
         <Card className={colors[variant as keyof typeof colors]}>

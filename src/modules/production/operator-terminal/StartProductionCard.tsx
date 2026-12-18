@@ -66,7 +66,7 @@ export function StartProductionCard({
                     <span className="flex items-center gap-2">
                       {o.priority === 'urgent' && '🔴'}
                       {o.priority === 'high' && '🟠'}
-                      {isLate && <AlertTriangle className="h-3 w-3 text-destructive" />}
+                      {isLate && <AlertTriangle className="h-3 w-3 text-destructive-text" />}
                       {o.order_number} — {o.product_name} ({o.produced_quantity}/{o.quantity})
                     </span>
                   </SelectItem>
@@ -136,7 +136,7 @@ export function StartProductionCard({
               <Badge variant="outline" className="text-xs">📐 {currentOrder.size_grid}</Badge>
             )}
             {currentOrder.due_date && (
-              <p className={cn('text-sm', new Date(currentOrder.due_date) < new Date() ? 'text-destructive font-medium' : '')}>
+              <p className={cn('text-sm', new Date(currentOrder.due_date) < new Date() ? 'text-destructive-text font-medium' : '')}>
                 Prazo: {format(new Date(currentOrder.due_date), 'dd/MM/yyyy')}
               </p>
             )}

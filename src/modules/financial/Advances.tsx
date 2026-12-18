@@ -134,7 +134,7 @@ export default function Advances() {
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-base flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-primary" /> Gestão de adiantamentos
+            <Sparkles className="h-4 w-4 text-primary-text" /> Gestão de adiantamentos
           </CardTitle>
         </CardHeader>
         <CardContent>

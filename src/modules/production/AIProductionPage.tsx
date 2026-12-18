@@ -13,10 +13,10 @@ import { format, parseISO } from 'date-fns';
 import { cn } from '@/lib/utils';
 
 const severityConfig: Record<string, { color: string; icon: LucideIcon }> = {
-  low: { color: 'bg-info/15 text-info', icon: Zap },
+  low: { color: 'bg-info/15 text-info-text', icon: Zap },
   medium: { color: 'bg-warning/15 text-warning-text', icon: AlertTriangle },
   high: { color: 'bg-warning/15 text-warning-text', icon: AlertTriangle },
-  critical: { color: 'bg-destructive/15 text-destructive', icon: TrendingDown },
+  critical: { color: 'bg-destructive/15 text-destructive-text', icon: TrendingDown },
 };
 
 const typeLabels: Record<string, string> = {
@@ -142,7 +142,7 @@ export default function AIProductionPage() {
                     <div className="space-y-3">
                       {decisions.priority_sequence.map((p, i) => (
                         <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
-                          <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-sm font-bold text-primary">
+                          <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-sm font-bold text-primary-text">
                             {i + 1}
                           </div>
                           <div className="flex-1">
@@ -199,7 +199,7 @@ export default function AIProductionPage() {
                         )}>
                           <div className="flex items-center justify-between">
                             <span className="font-medium">{m.material}</span>
-                            <Badge className={m.urgency === 'high' ? 'bg-destructive/15 text-destructive' : 'bg-warning/15 text-warning-text'}>
+                            <Badge className={m.urgency === 'high' ? 'bg-destructive/15 text-destructive-text' : 'bg-warning/15 text-warning-text'}>
                               {m.urgency}
                             </Badge>
                           </div>

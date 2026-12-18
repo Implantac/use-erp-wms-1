@@ -104,10 +104,10 @@ const modules: AIConsensusModule[] = [
 ];
 
 const statusConfig: Record<ModuleStatus, { label: string; color: string; icon: LucideIcon }> = {
-  healthy: { label: 'Saudável', color: 'text-success bg-success/10 border-success/20', icon: ShieldCheck },
+  healthy: { label: 'Saudável', color: 'text-success-text bg-success/10 border-success/20', icon: ShieldCheck },
   warning: { label: 'Atenção', color: 'text-warning-text bg-warning/10 border-warning/20', icon: AlertCircle },
-  critical: { label: 'Crítico', color: 'text-destructive bg-destructive/10 border-destructive/20', icon: ShieldAlert },
-  syncing: { label: 'Sincronizando', color: 'text-primary bg-primary/10 border-primary/20', icon: RefreshCw }
+  critical: { label: 'Crítico', color: 'text-destructive-text bg-destructive/10 border-destructive/20', icon: ShieldAlert },
+  syncing: { label: 'Sincronizando', color: 'text-primary-text bg-primary/10 border-primary/20', icon: RefreshCw }
 };
 
 export function AIConsensusPanel() {
@@ -116,7 +116,7 @@ export function AIConsensusPanel() {
       <CardHeader className="flex flex-row items-center justify-between pb-2 border-b border-sidebar-border/50">
         <div className="flex items-center gap-2">
           <div className="p-2 bg-primary/10 rounded-lg">
-            <Brain className="h-5 w-5 text-primary" />
+            <Brain className="h-5 w-5 text-primary-text" />
           </div>
           <div>
             <CardTitle className="text-lg font-bold">Consenso de IA por Módulo</CardTitle>
@@ -124,7 +124,7 @@ export function AIConsensusPanel() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 flex gap-1.5 items-center">
+            <Badge variant="outline" className="bg-primary/5 text-primary-text border-primary/20 flex gap-1.5 items-center">
               <Zap className="h-3 w-3 fill-primary" />
               Processamento Neural Ativo
             </Badge>
@@ -168,8 +168,8 @@ export function AIConsensusPanel() {
                         {module.lastUpdate}
                       </div>
                       <div className="flex items-center gap-1">
-                        <Activity className="h-3 w-3 text-primary" />
-                        <span className="font-mono font-bold text-primary">{module.integrity}% Integridade</span>
+                        <Activity className="h-3 w-3 text-primary-text" />
+                        <span className="font-mono font-bold text-primary-text">{module.integrity}% Integridade</span>
                       </div>
                     </div>
                     
@@ -189,7 +189,7 @@ export function AIConsensusPanel() {
         <div className="p-4 bg-primary/5 border-t border-sidebar-border/50">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[10px] font-bold text-muted-foreground uppercase">Status Global do Cérebro</span>
-            <span className="text-[10px] font-bold text-success uppercase">Otimizado</span>
+            <span className="text-[10px] font-bold text-success-text uppercase">Otimizado</span>
           </div>
           <div className="flex gap-1 h-1.5">
             <div className="flex-1 bg-success rounded-full opacity-80" />

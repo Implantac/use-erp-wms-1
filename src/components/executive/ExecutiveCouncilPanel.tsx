@@ -11,7 +11,7 @@ import { ExecutiveIntelligenceStatus } from './ExecutiveIntelligenceStatus';
 import { SpecialistDialog, type SpecialistProfile } from './SpecialistDialog';
 
 const specialists: SpecialistProfile[] = [
-  { role: 'Global CTO', icon: Cpu, color: 'text-primary',
+  { role: 'Global CTO', icon: Cpu, color: 'text-primary-text',
     focus: 'Arquitetura, stack, performance e roadmap tecnológico do ERP.',
     suggestions: ['Avaliar saúde da arquitetura', 'Riscos técnicos abertos', 'Próximos passos do roadmap'] },
   { role: 'SAP S/4HANA', icon: Building, color: 'text-blue-600',
@@ -61,16 +61,16 @@ export function ExecutiveCouncilPanel() {
       <CardHeader className="pb-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <Brain className="h-5 w-5 text-primary animate-pulse shrink-0" />
+            <Brain className="h-5 w-5 text-primary-text animate-pulse shrink-0" />
             <CardTitle className="text-sm font-bold uppercase tracking-wider truncate">Cérebro ERP Enterprise</CardTitle>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <ExecutiveIntelligenceStatus qualityScore={saude === 'critico' ? 15 : saude === 'alerta' ? 65 : 94} />
             <Badge variant="outline" className={cn(
               "text-[10px] border-primary/20 whitespace-nowrap",
-              saude === 'critico' ? 'bg-destructive/10 text-destructive border-destructive/20' :
+              saude === 'critico' ? 'bg-destructive/10 text-destructive-text border-destructive/20' :
               saude === 'alerta' ? 'bg-warning/10 text-warning-text border-warning/20' :
-              'text-primary'
+              'text-primary-text'
             )}>
               {saude === 'critico' ? '🔴 Estado Crítico' : saude === 'alerta' ? '⚠️ Alerta Ativo' : '✅ Sistema Saudável'}
             </Badge>
@@ -88,10 +88,10 @@ export function ExecutiveCouncilPanel() {
           <div className="p-3 rounded-lg bg-background/40 border border-primary/10 relative group">
             <div className="flex items-start gap-3">
               <div className="p-2 rounded-full bg-primary/10">
-                <ShieldAlert className="h-4 w-4 text-primary" />
+                <ShieldAlert className="h-4 w-4 text-primary-text" />
               </div>
               <div className="space-y-1">
-                <p className="text-[11px] font-bold text-primary uppercase tracking-tight flex items-center gap-1">
+                <p className="text-[11px] font-bold text-primary-text uppercase tracking-tight flex items-center gap-1">
                   <Activity className="h-3 w-3" /> Veredicto da Diretoria
                 </p>
                 <p className="text-xs leading-relaxed font-medium">
@@ -117,7 +117,7 @@ export function ExecutiveCouncilPanel() {
                 <div className={cn("mb-1.5 p-1.5 rounded-full bg-background ring-1 ring-primary/20 group-hover:ring-primary/40 group-hover:scale-110 transition-all shadow-sm", specialist.color)}>
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </div>
-                <span className="w-full text-[10px] font-bold leading-tight uppercase tracking-tight text-foreground/80 group-hover:text-primary transition-colors break-words hyphens-auto">
+                <span className="w-full text-[10px] font-bold leading-tight uppercase tracking-tight text-foreground/80 group-hover:text-primary-text transition-colors break-words hyphens-auto">
                   {specialist.role}
                 </span>
                 <div className="mt-1 h-1 w-0 bg-primary/40 rounded-full group-hover:w-full transition-all duration-300" />
@@ -135,7 +135,7 @@ export function ExecutiveCouncilPanel() {
         {!veredicto && (
           <div className="p-2 rounded bg-primary/10 border border-primary/10 flex items-center justify-center gap-3">
             <Rocket className="h-3 w-3 text-primary/60" />
-            <p className="text-[10px] font-medium text-primary/80 italic text-center">
+            <p className="text-[10px] font-medium text-primary-text italic text-center">
               "{executiveCouncil?.mission || 'Orquestração autônoma de dados para decisões estratégicas em tempo real.'}"
             </p>
           </div>
@@ -150,7 +150,7 @@ export function ExecutiveCouncilPanel() {
               </div>
               <div className="flex items-center gap-1">
                 <span className="text-[9px] text-muted-foreground uppercase">Precisão:</span>
-                <span className="text-[9px] font-bold text-primary">{(learning.approvalRate * 100).toFixed(0)}%</span>
+                <span className="text-[9px] font-bold text-primary-text">{(learning.approvalRate * 100).toFixed(0)}%</span>
               </div>
             </div>
             <span className="text-[9px] text-muted-foreground uppercase tracking-widest">Enterprise AI Architecture v2.5</span>

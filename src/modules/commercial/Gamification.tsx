@@ -109,7 +109,7 @@ export default function GamificationPage() {
                           </div>
                           <Progress value={pct} className="h-2 mt-1" />
                         </div>
-                        <span className="font-bold text-primary tabular-nums">{fmt(entry.total_points)} pts</span>
+                        <span className="font-bold text-primary-text tabular-nums">{fmt(entry.total_points)} pts</span>
                       </div>
                     );
                   })}
@@ -246,7 +246,7 @@ export default function GamificationPage() {
                     </div>
                   ) : (
                     <button
-                      className="text-sm text-primary hover:underline"
+                      className="text-sm text-primary-text hover:underline"
                       onClick={() => setSelectedChallenge(ch.id)}
                     >
                       Ver participantes →

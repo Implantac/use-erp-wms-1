@@ -59,7 +59,7 @@ export function WeavingJourneyGuide({ order, stages, onNavigate }: Props) {
                   : stage.state === 'blocked'
                     ? <AlertTriangle className="h-4 w-4 text-red-600" />
                     : stage.state === 'current'
-                      ? <CircleDot className="h-4 w-4 text-primary" />
+                      ? <CircleDot className="h-4 w-4 text-primary-text" />
                       : <Circle className="h-4 w-4 text-muted-foreground" />}
               </span>
               <span className="mt-2 block text-sm font-bold leading-tight">{stage.label}</span>

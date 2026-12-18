@@ -23,7 +23,7 @@ export default function PharmaDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Produção (Unidades)</CardTitle>
-            <Beaker className="h-4 w-4 text-primary" />
+            <Beaker className="h-4 w-4 text-primary-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">45.000</div>
@@ -34,7 +34,7 @@ export default function PharmaDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Conformidade (RDC 658)</CardTitle>
-            <ClipboardCheck className="h-4 w-4 text-success" />
+            <ClipboardCheck className="h-4 w-4 text-success-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">100%</div>

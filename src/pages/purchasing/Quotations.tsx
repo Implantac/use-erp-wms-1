@@ -126,7 +126,7 @@ export default function QuotationsPage() {
           </div>
 
           {list.isError ? (
-            <p className="py-8 text-center text-sm text-destructive">Não foi possível carregar as cotações. Tente atualizar.</p>
+            <p className="py-8 text-center text-sm text-destructive-text">Não foi possível carregar as cotações. Tente atualizar.</p>
           ) : list.isLoading ? (
             <div className="space-y-2">{[0, 1, 2].map((i) => <div key={i} className="h-12 animate-pulse rounded-md bg-muted" />)}</div>
           ) : filtered.length === 0 ? (

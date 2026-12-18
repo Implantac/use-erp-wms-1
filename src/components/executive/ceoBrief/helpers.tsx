@@ -11,8 +11,8 @@ export const impactColor = (impacto: string): BadgeVariant => {
 
 export const trendIcon = (t?: string | null) => {
   const v = t ?? 'neutral';
-  if (v === 'up') return <TrendingUp className="h-4 w-4 text-success" />;
-  if (v === 'down') return <TrendingDown className="h-4 w-4 text-destructive" />;
+  if (v === 'up') return <TrendingUp className="h-4 w-4 text-success-text" />;
+  if (v === 'down') return <TrendingDown className="h-4 w-4 text-destructive-text" />;
   return <Minus className="h-4 w-4 text-muted-foreground" />;
 };
 

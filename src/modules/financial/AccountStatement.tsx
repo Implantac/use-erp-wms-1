@@ -70,16 +70,16 @@ export default function AccountStatement() {
         <>
           <div className="grid gap-4 md:grid-cols-3">
             <Card>
-              <CardHeader className="pb-2"><CardTitle className="text-sm flex gap-2 items-center"><ArrowUpCircle className="h-4 w-4 text-destructive" />Débitos</CardTitle></CardHeader>
+              <CardHeader className="pb-2"><CardTitle className="text-sm flex gap-2 items-center"><ArrowUpCircle className="h-4 w-4 text-destructive-text" />Débitos</CardTitle></CardHeader>
               <CardContent className="text-2xl font-bold">{fmt(totals.debit)}</CardContent>
             </Card>
             <Card>
-              <CardHeader className="pb-2"><CardTitle className="text-sm flex gap-2 items-center"><ArrowDownCircle className="h-4 w-4 text-success" />Créditos</CardTitle></CardHeader>
+              <CardHeader className="pb-2"><CardTitle className="text-sm flex gap-2 items-center"><ArrowDownCircle className="h-4 w-4 text-success-text" />Créditos</CardTitle></CardHeader>
               <CardContent className="text-2xl font-bold">{fmt(totals.credit)}</CardContent>
             </Card>
             <Card>
-              <CardHeader className="pb-2"><CardTitle className="text-sm flex gap-2 items-center"><Wallet className="h-4 w-4 text-primary" />Saldo Período</CardTitle></CardHeader>
-              <CardContent className={`text-2xl font-bold ${totals.balance >= 0 ? 'text-success' : 'text-destructive'}`}>{fmt(totals.balance)}</CardContent>
+              <CardHeader className="pb-2"><CardTitle className="text-sm flex gap-2 items-center"><Wallet className="h-4 w-4 text-primary-text" />Saldo Período</CardTitle></CardHeader>
+              <CardContent className={`text-2xl font-bold ${totals.balance >= 0 ? 'text-success-text' : 'text-destructive-text'}`}>{fmt(totals.balance)}</CardContent>
             </Card>
           </div>
 
@@ -113,7 +113,7 @@ export default function AccountStatement() {
                       <TableCell className="text-xs uppercase text-muted-foreground">{r.category}</TableCell>
                       <TableCell className="max-w-[360px] truncate">{r.description}</TableCell>
                       <TableCell className="text-right font-medium">{fmt(r.amount)}</TableCell>
-                      <TableCell className={`text-right font-bold ${Number(r.running_balance) >= 0 ? 'text-success' : 'text-destructive'}`}>
+                      <TableCell className={`text-right font-bold ${Number(r.running_balance) >= 0 ? 'text-success-text' : 'text-destructive-text'}`}>
                         {fmt(Number(r.running_balance))}
                       </TableCell>
                     </TableRow>

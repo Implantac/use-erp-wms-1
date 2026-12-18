@@ -188,7 +188,7 @@ function LedgerTable({
               </TableCell>
               <TableCell
                 className={`text-right font-medium ${
-                  r.type === 'inflow' ? 'text-success' : 'text-destructive'
+                  r.type === 'inflow' ? 'text-success-text' : 'text-destructive-text'
                 }`}
               >
                 {r.type === 'inflow' ? '+' : '-'} {formatBRL(Number(r.amount))}

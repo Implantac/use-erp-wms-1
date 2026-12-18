@@ -22,7 +22,7 @@ export function SequenceDialog({ open, onOpenChange, result, applying, onApply }
       <DialogContent className="max-w-2xl max-h-[80vh]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <ListOrdered className="h-5 w-5 text-primary" /> Sequência Otimizada — Sugestão
+            <ListOrdered className="h-5 w-5 text-primary-text" /> Sequência Otimizada — Sugestão
           </DialogTitle>
           <DialogDescription>
             Sugestão heurística de agrupamento; não mede tempo ou economia de setup.
@@ -34,7 +34,7 @@ export function SequenceDialog({ open, onOpenChange, result, applying, onApply }
               <div className="grid grid-cols-3 gap-3">
                 <Card className="border-primary/30 bg-primary/5">
                   <CardContent className="py-3 px-4 text-center">
-                    <p className="text-2xl font-bold text-primary">{result.totalOrders}</p>
+                    <p className="text-2xl font-bold text-primary-text">{result.totalOrders}</p>
                     <p className="text-[10px] text-muted-foreground uppercase tracking-wider">OPs Sequenciadas</p>
                   </CardContent>
                 </Card>
@@ -60,7 +60,7 @@ export function SequenceDialog({ open, onOpenChange, result, applying, onApply }
                     'p-2.5 rounded-lg text-xs flex items-center gap-3',
                     s.setup_change ? 'bg-warning/10 border border-warning/20' : 'bg-muted/50'
                   )}>
-                    <span className="font-mono font-bold text-primary w-8 text-center">{s.sequence}</span>
+                    <span className="font-mono font-bold text-primary-text w-8 text-center">{s.sequence}</span>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="font-mono font-medium">{s.order_number}</span>

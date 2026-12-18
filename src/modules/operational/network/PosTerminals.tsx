@@ -43,7 +43,7 @@ export default function PosTerminalsPage() {
                       {terminal.status === 'active' ? "Ativo" : "Inativo"}
                     </Badge>
                   </div>
-                  <div className="mt-4 pt-4 border-t flex items-center gap-2 text-[10px] text-primary">
+                  <div className="mt-4 pt-4 border-t flex items-center gap-2 text-[10px] text-primary-text">
                     <ShieldCheck className="h-3 w-3" />
                     Autenticação Blindada Ativa
                   </div>

@@ -104,11 +104,11 @@ export default function BankReconciliation() {
   const getStatusBadge = (status: ReconciliationStatus) => {
     switch (status) {
       case 'reconciled':
-        return <Badge className="bg-success/10 text-success border-success/30"><CheckCircle2 className="mr-1 h-3 w-3" />Conciliado</Badge>;
+        return <Badge className="bg-success/10 text-success-text border-success/30"><CheckCircle2 className="mr-1 h-3 w-3" />Conciliado</Badge>;
       case 'pending':
         return <Badge className="bg-warning/10 text-warning-text border-warning/30"><AlertTriangle className="mr-1 h-3 w-3" />Pendente</Badge>;
       case 'divergent':
-        return <Badge className="bg-destructive/10 text-destructive border-destructive/30"><XCircle className="mr-1 h-3 w-3" />Divergente</Badge>;
+        return <Badge className="bg-destructive/10 text-destructive-text border-destructive/30"><XCircle className="mr-1 h-3 w-3" />Divergente</Badge>;
     }
   };
 
@@ -217,11 +217,11 @@ export default function BankReconciliation() {
                     <TableCell className="text-sm">{format(new Date(t.date), 'dd/MM', { locale: ptBR })}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1.5">
-                        {t.type === 'credit' ? <ArrowUpRight className="h-3 w-3 text-success" /> : <ArrowDownRight className="h-3 w-3 text-destructive" />}
+                        {t.type === 'credit' ? <ArrowUpRight className="h-3 w-3 text-success-text" /> : <ArrowDownRight className="h-3 w-3 text-destructive-text" />}
                         <span className="text-sm truncate max-w-[180px]">{t.description}</span>
                       </div>
                     </TableCell>
-                    <TableCell className={`text-right text-sm font-medium ${t.type === 'credit' ? 'text-success' : 'text-destructive'}`}>
+                    <TableCell className={`text-right text-sm font-medium ${t.type === 'credit' ? 'text-success-text' : 'text-destructive-text'}`}>
                       {t.type === 'credit' ? '+' : '-'}{formatCurrency(t.amount)}
                     </TableCell>
                     <TableCell>{getStatusBadge(t.status)}</TableCell>
@@ -271,11 +271,11 @@ export default function BankReconciliation() {
                     <TableCell className="text-sm">{format(new Date(e.date), 'dd/MM', { locale: ptBR })}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1.5">
-                        {e.type === 'income' ? <ArrowUpRight className="h-3 w-3 text-success" /> : <ArrowDownRight className="h-3 w-3 text-destructive" />}
+                        {e.type === 'income' ? <ArrowUpRight className="h-3 w-3 text-success-text" /> : <ArrowDownRight className="h-3 w-3 text-destructive-text" />}
                         <span className="text-sm truncate max-w-[180px]">{e.description}</span>
                       </div>
                     </TableCell>
-                    <TableCell className={`text-right text-sm font-medium ${e.type === 'income' ? 'text-success' : 'text-destructive'}`}>
+                    <TableCell className={`text-right text-sm font-medium ${e.type === 'income' ? 'text-success-text' : 'text-destructive-text'}`}>
                       {e.type === 'income' ? '+' : '-'}{formatCurrency(e.amount)}
                     </TableCell>
                     <TableCell>{getStatusBadge(e.status)}</TableCell>
@@ -304,7 +304,7 @@ export default function BankReconciliation() {
                 <p className="font-medium text-sm">{bankTransactions.find(t => t.id === selectedBank[0])?.description}</p>
                 <p className="text-sm text-muted-foreground">{formatCurrency(bankTransactions.find(t => t.id === selectedBank[0])?.amount || 0)}</p>
               </div>
-              <div className="flex justify-center"><Link2 className="h-5 w-5 text-primary" /></div>
+              <div className="flex justify-center"><Link2 className="h-5 w-5 text-primary-text" /></div>
               <div className="rounded-lg border p-3">
                 <p className="text-xs text-muted-foreground mb-1">Sistema</p>
                 <p className="font-medium text-sm">{systemEntries.find(e => e.id === selectedSystem[0])?.description}</p>

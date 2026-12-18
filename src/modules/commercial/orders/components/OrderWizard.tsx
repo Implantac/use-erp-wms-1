@@ -1,10 +1,10 @@
 import { useState, useMemo } from 'react';
-import { 
-  User, 
-  Package, 
-  CreditCard, 
-  CheckCircle2, 
-  ArrowRight, 
+import {
+  User,
+  Package,
+  CreditCard,
+  CheckCircle2,
+  ArrowRight,
   ArrowLeft,
   Info,
   Truck,
@@ -55,7 +55,7 @@ export function OrderWizard({ onSuccess, onCancel }: OrderWizardProps) {
 
   const createOrder = useCreateOrder();
 
-  const orderTotal = useMemo(() => 
+  const orderTotal = useMemo(() =>
     formItems.reduce((s, i) => s + (i.quantity * i.unit_price - i.discount), 0) + (Number(formShipping) || 0)
   , [formItems, formShipping]);
 
@@ -133,12 +133,12 @@ export function OrderWizard({ onSuccess, onCancel }: OrderWizardProps) {
           const isActive = idx === currentStep;
           const isDone = idx < currentStep;
           return (
-            <div 
-              key={step.id} 
+            <div
+              key={step.id}
               className={cn(
                 "flex items-center gap-3 p-3 rounded-xl border transition-all",
-                isActive ? "bg-primary/10 border-primary text-primary shadow-sm" : 
-                isDone ? "bg-muted/50 border-muted text-muted-foreground" : 
+                isActive ? "bg-primary/10 border-primary text-primary-text shadow-sm" :
+                isDone ? "bg-muted/50 border-muted text-muted-foreground" :
                 "bg-background border-border text-muted-foreground opacity-50"
               )}
             >
@@ -166,14 +166,14 @@ export function OrderWizard({ onSuccess, onCancel }: OrderWizardProps) {
               <CardDescription>Identifique o cliente e a unidade operacional de origem.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <ClientSelector 
-                clientId={formClient.id} 
-                clientName={formClient.name} 
-                onSelect={setFormClient} 
+              <ClientSelector
+                clientId={formClient.id}
+                clientName={formClient.name}
+                onSelect={setFormClient}
               />
-              
+
               <div className="p-4 rounded-lg bg-background border border-border space-y-3">
-                <div className="flex items-center gap-2 text-sm font-bold text-primary uppercase tracking-tight">
+                <div className="flex items-center gap-2 text-sm font-bold text-primary-text uppercase tracking-tight">
                   <ShieldCheck className="h-4 w-4" /> Inteligência de Sourcing
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -183,10 +183,10 @@ export function OrderWizard({ onSuccess, onCancel }: OrderWizardProps) {
               </div>
 
               {formClient.id && (
-                <OperationalFeedback 
-                  type="info" 
-                  title="Cliente Identificado" 
-                  message={`Operação configurada para ${formClient.name}. Prossiga para adicionar itens.`} 
+                <OperationalFeedback
+                  type="info"
+                  title="Cliente Identificado"
+                  message={`Operação configurada para ${formClient.name}. Prossiga para adicionar itens.`}
                 />
               )}
             </CardContent>
@@ -202,10 +202,10 @@ export function OrderWizard({ onSuccess, onCancel }: OrderWizardProps) {
               <CardDescription>Selecione os produtos e valide a disponibilidade imediata (ATP).</CardDescription>
             </CardHeader>
             <CardContent>
-              <OrderItemsEditor 
-                items={formItems} 
-                onChange={setFormItems} 
-                dueDate={formDelivery || null} 
+              <OrderItemsEditor
+                items={formItems}
+                onChange={setFormItems}
+                dueDate={formDelivery || null}
               />
             </CardContent>
           </Card>
@@ -264,21 +264,21 @@ export function OrderWizard({ onSuccess, onCancel }: OrderWizardProps) {
                 </div>
                 <div className="space-y-2">
                   <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Data de Entrega</Label>
-                  <Input 
-                    type="date" 
+                  <Input
+                    type="date"
                     className="bg-background"
-                    value={formDelivery} 
-                    onChange={(e) => setFormDelivery(e.target.value)} 
+                    value={formDelivery}
+                    onChange={(e) => setFormDelivery(e.target.value)}
                   />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Frete (R$)</Label>
-                  <Input 
-                    type="number" 
-                    step="0.01" 
+                  <Input
+                    type="number"
+                    step="0.01"
                     className="bg-background"
-                    value={formShipping} 
-                    onChange={(e) => setFormShipping(e.target.value)} 
+                    value={formShipping}
+                    onChange={(e) => setFormShipping(e.target.value)}
                   />
                 </div>
               </div>
@@ -336,7 +336,7 @@ export function OrderWizard({ onSuccess, onCancel }: OrderWizardProps) {
             <Card className="border-primary/20 bg-background overflow-hidden">
               <div className="bg-primary/10 px-6 py-4 border-b border-primary/20 flex justify-between items-center">
                 <div className="flex items-center gap-2">
-                  <Truck className="h-5 w-5 text-primary" />
+                  <Truck className="h-5 w-5 text-primary-text" />
                   <span className="font-black uppercase tracking-wider text-sm">Resumo Operacional</span>
                 </div>
                 <Badge className="bg-primary">{formItems.length} Itens</Badge>
@@ -352,16 +352,16 @@ export function OrderWizard({ onSuccess, onCancel }: OrderWizardProps) {
                 </div>
                 <div className="space-y-1 text-right">
                   <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Total Líquido</p>
-                  <p className="text-2xl font-black text-primary">{formatBRL(orderTotal)}</p>
+                  <p className="text-2xl font-black text-primary-text">{formatBRL(orderTotal)}</p>
                 </div>
               </CardContent>
             </Card>
 
             {profitability.data && profitability.data.marginPct < 10 && (
-              <OperationalFeedback 
-                type="warning" 
-                title="Margem de Segurança" 
-                message="Este pedido possui margem líquida abaixo de 10%. A aprovação pode exigir autorização do gerente regional." 
+              <OperationalFeedback
+                type="warning"
+                title="Margem de Segurança"
+                message="Este pedido possui margem líquida abaixo de 10%. A aprovação pode exigir autorização do gerente regional."
               />
             )}
           </div>
@@ -369,22 +369,22 @@ export function OrderWizard({ onSuccess, onCancel }: OrderWizardProps) {
       </div>
 
       <div className="flex justify-between items-center pt-6 border-t border-border mt-8">
-        <Button 
-          variant="outline" 
+        <Button
+          variant="outline"
           onClick={currentStep === 0 ? onCancel : handleBack}
           className="gap-2"
         >
           <ArrowLeft className="h-4 w-4" />
           {currentStep === 0 ? 'Cancelar' : 'Voltar'}
         </Button>
-        
+
         <div className="flex items-center gap-3">
           {nextHint() && (
             <span role="status" className="max-w-[260px] text-right text-xs text-muted-foreground">
               {nextHint()}
             </span>
           )}
-          <Button 
+          <Button
             onClick={handleNext}
             disabled={!canGoNext() || createOrder.isPending}
             className="gap-2 min-w-[140px]"

@@ -96,7 +96,7 @@ export default function QuotationsPage() {
     { key: 'date', label: 'Data', sortable: true, render: (v) => v ? format(new Date(v as string), 'dd/MM/yyyy', { locale: ptBR }) : '—' },
     { key: 'valid_until', label: 'Validade', render: (v) => {
       const date = new Date(v as string);
-      return <span className={isPast(date) ? 'text-destructive' : ''}>{format(date, 'dd/MM/yyyy', { locale: ptBR })}</span>;
+      return <span className={isPast(date) ? 'text-destructive-text' : ''}>{format(date, 'dd/MM/yyyy', { locale: ptBR })}</span>;
     }},
     { key: 'items', label: 'Itens', render: (_, row) => row.items?.length || 0 },
     { key: 'total', label: 'Total', sortable: true, render: (v) => formatBRL(v as number) },
@@ -133,7 +133,7 @@ export default function QuotationsPage() {
           {canSend && (<><DropdownMenuSeparator /><DropdownMenuItem onClick={() => handleStatusChange(quotation, 'sent', 'Orçamento enviado')}><Send className="mr-2 h-4 w-4" />Enviar ao Cliente</DropdownMenuItem></>)}
           {canApprove && (<><DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => handleStatusChange(quotation, 'approved', 'Orçamento aprovado')}><CheckCircle className="mr-2 h-4 w-4" />Aprovar</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => handleStatusChange(quotation, 'rejected', 'Orçamento rejeitado')} className="text-destructive"><XCircle className="mr-2 h-4 w-4" />Rejeitar</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => handleStatusChange(quotation, 'rejected', 'Orçamento rejeitado')} className="text-destructive-text"><XCircle className="mr-2 h-4 w-4" />Rejeitar</DropdownMenuItem>
           </>)}
           {canConvert && (<><DropdownMenuSeparator /><DropdownMenuItem onClick={() => { setSelectedQuotation(quotation); setIsConvertOpen(true); }}><ArrowRightCircle className="mr-2 h-4 w-4" />Converter em Pedido</DropdownMenuItem></>)}
         </DropdownMenuContent>
@@ -230,7 +230,7 @@ export default function QuotationsPage() {
                 <div><span className="text-muted-foreground">Cliente</span><p className="font-medium">{selectedQuotation.client_name}</p></div>
                 <div><span className="text-muted-foreground">Vendedor</span><p className="font-medium">{selectedQuotation.sales_rep_name || '-'}</p></div>
                 <div><span className="text-muted-foreground">Validade</span>
-                  <p className={`font-medium ${isPast(new Date(selectedQuotation.valid_until)) ? 'text-destructive' : ''}`}>
+                  <p className={`font-medium ${isPast(new Date(selectedQuotation.valid_until)) ? 'text-destructive-text' : ''}`}>
                     {format(new Date(selectedQuotation.valid_until), 'dd/MM/yyyy', { locale: ptBR })}
                   </p>
                 </div>
@@ -258,7 +258,7 @@ export default function QuotationsPage() {
               <div className="flex justify-end border-t pt-4">
                 <div className="w-64 space-y-1 text-sm">
                   <div className="flex justify-between"><span className="text-muted-foreground">Subtotal</span><span>{formatBRL(selectedQuotation.subtotal)}</span></div>
-                  {selectedQuotation.discount > 0 && <div className="flex justify-between text-destructive"><span>Desconto</span><span>-{formatBRL(selectedQuotation.discount)}</span></div>}
+                  {selectedQuotation.discount > 0 && <div className="flex justify-between text-destructive-text"><span>Desconto</span><span>-{formatBRL(selectedQuotation.discount)}</span></div>}
                   <div className="flex justify-between border-t pt-1 text-base font-semibold"><span>Total</span><span>{formatBRL(selectedQuotation.total)}</span></div>
                 </div>
               </div>

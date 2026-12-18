@@ -28,7 +28,7 @@ export function DivergenceList({ notifs, isAdmin, userNameById, onAssign, onReso
         const assignedName = n.assigned_to ? userNameById.get(n.assigned_to) ?? 'Responsável' : null;
         return (
           <div key={n.id} className={`flex items-start gap-3 p-3 rounded-lg border transition-colors ${isOverdue ? 'border-destructive/50 bg-destructive/5' : 'bg-card hover:bg-accent/50'}`}>
-            <Icon className={`h-5 w-5 mt-0.5 shrink-0 ${n.read ? 'text-muted-foreground' : isOverdue ? 'text-destructive' : 'text-amber-500'}`} />
+            <Icon className={`h-5 w-5 mt-0.5 shrink-0 ${n.read ? 'text-muted-foreground' : isOverdue ? 'text-destructive-text' : 'text-amber-500'}`} />
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <p className="font-medium">{n.title}</p>

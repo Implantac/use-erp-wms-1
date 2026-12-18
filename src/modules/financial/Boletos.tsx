@@ -24,10 +24,10 @@ import { toastSuccess } from '@/lib/toastHelpers';
 
 const statusVariant: Record<string, string> = {
   pending: 'bg-warning/10 text-warning-text border-warning/30',
-  registered: 'bg-info/10 text-info border-info/30',
-  paid: 'bg-success/10 text-success border-success/30',
+  registered: 'bg-info/10 text-info-text border-info/30',
+  paid: 'bg-success/10 text-success-text border-success/30',
   cancelled: 'bg-muted text-muted-foreground',
-  expired: 'bg-destructive/10 text-destructive border-destructive/30',
+  expired: 'bg-destructive/10 text-destructive-text border-destructive/30',
 };
 
 export default function Boletos() {
@@ -148,8 +148,8 @@ export default function Boletos() {
                       <Button size="icon" variant="ghost" className="h-8 w-8" title="Copiar linha" onClick={() => copy(b.digitable_line)}><Copy className="h-4 w-4" /></Button>
                       {!['paid', 'cancelled'].includes(b.status) && (
                         <>
-                          <Button size="icon" variant="ghost" className="h-8 w-8 text-success" title="Marcar como pago" onClick={() => markPaid.mutate({ id: b.id })}><CheckCircle2 className="h-4 w-4" /></Button>
-                          <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive" title="Cancelar" onClick={() => cancel.mutate(b.id)}><XCircle className="h-4 w-4" /></Button>
+                          <Button size="icon" variant="ghost" className="h-8 w-8 text-success-text" title="Marcar como pago" onClick={() => markPaid.mutate({ id: b.id })}><CheckCircle2 className="h-4 w-4" /></Button>
+                          <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive-text" title="Cancelar" onClick={() => cancel.mutate(b.id)}><XCircle className="h-4 w-4" /></Button>
                         </>
                       )}
                     </div>

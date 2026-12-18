@@ -58,7 +58,7 @@ export default function BillingQueuePage() {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <Card><CardContent className="p-4 flex items-center gap-3">
-          <FileText className="h-8 w-8 text-primary" />
+          <FileText className="h-8 w-8 text-primary-text" />
           <div><p className="text-2xl font-bold">{items?.length || 0}</p><p className="text-xs text-muted-foreground">Total na Fila</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-3">
@@ -66,11 +66,11 @@ export default function BillingQueuePage() {
           <div><p className="text-2xl font-bold">{statusCounts['awaiting_billing'] || 0}</p><p className="text-xs text-muted-foreground">Aguardando</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-3">
-          <CheckCircle className="h-8 w-8 text-success" />
+          <CheckCircle className="h-8 w-8 text-success-text" />
           <div><p className="text-2xl font-bold">{(statusCounts['billed_full'] || 0) + (statusCounts['billed_partial'] || 0)}</p><p className="text-xs text-muted-foreground">Faturados</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-3">
-          <DollarSign className="h-8 w-8 text-primary" />
+          <DollarSign className="h-8 w-8 text-primary-text" />
           <div><p className="text-2xl font-bold">R$ {formatNumber(totalPending, 0)}</p><p className="text-xs text-muted-foreground">Valor Pendente</p></div>
         </CardContent></Card>
       </div>

@@ -12,7 +12,7 @@ export default function RetailDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Vendas Total (Dia)</CardTitle>
-            <TrendingUp className="h-4 w-4 text-success" />
+            <TrendingUp className="h-4 w-4 text-success-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">R$ 154.200</div>
@@ -23,7 +23,7 @@ export default function RetailDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Ticket Médio</CardTitle>
-            <ShoppingCart className="h-4 w-4 text-primary" />
+            <ShoppingCart className="h-4 w-4 text-primary-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">R$ 245,50</div>

@@ -96,11 +96,11 @@ export function FunnelKanban({
                             <DropdownMenuItem onClick={() => onAdvance(item)}><ArrowRight className="h-3.5 w-3.5 mr-2" />Avançar Etapa</DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={() => onWin(item)} className="text-emerald-600"><Trophy className="h-3.5 w-3.5 mr-2" />Marcar como Ganha</DropdownMenuItem>
-                            <DropdownMenuItem onClick={() => onLose(item)} className="text-destructive"><XCircle className="h-3.5 w-3.5 mr-2" />Marcar como Perdida</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => onLose(item)} className="text-destructive-text"><XCircle className="h-3.5 w-3.5 mr-2" />Marcar como Perdida</DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </div>
-                      <p className="text-xs text-primary font-semibold">{formatBRL(item.value)}</p>
+                      <p className="text-xs text-primary-text font-semibold">{formatBRL(item.value)}</p>
                       {item.contact_name && <p className="text-[11px] text-muted-foreground">{item.contact_name}</p>}
                       <div className="flex items-center justify-between pt-1">
                         <div className="flex items-center gap-1">

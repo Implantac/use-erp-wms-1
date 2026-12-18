@@ -48,7 +48,7 @@ export default function CashflowScenariosPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <p className="text-sm text-muted-foreground">Saldo realista em {days}d</p>
-              <TrendingUp className="h-4 w-4 text-primary" />
+              <TrendingUp className="h-4 w-4 text-primary-text" />
             </div>
             <p className="text-2xl font-bold">
               R$ {(last?.balance_real ?? formatNumber(0), 2)}
@@ -59,9 +59,9 @@ export default function CashflowScenariosPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <p className="text-sm text-muted-foreground">Cenário otimista</p>
-              <TrendingUp className="h-4 w-4 text-success" />
+              <TrendingUp className="h-4 w-4 text-success-text" />
             </div>
-            <p className="text-2xl font-bold text-success">
+            <p className="text-2xl font-bold text-success-text">
               R$ {(last?.balance_optimistic ?? formatNumber(0), 2)}
             </p>
           </CardContent>
@@ -70,9 +70,9 @@ export default function CashflowScenariosPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <p className="text-sm text-muted-foreground">Cenário pessimista</p>
-              <TrendingDown className="h-4 w-4 text-destructive" />
+              <TrendingDown className="h-4 w-4 text-destructive-text" />
             </div>
-            <p className="text-2xl font-bold text-destructive">
+            <p className="text-2xl font-bold text-destructive-text">
               R$ {(last?.balance_pessimistic ?? formatNumber(0), 2)}
             </p>
           </CardContent>
@@ -82,7 +82,7 @@ export default function CashflowScenariosPage() {
       {negativeDay && (
         <Card className="border-destructive">
           <CardContent className="pt-6 flex items-start gap-3">
-            <AlertTriangle className="h-5 w-5 text-destructive mt-0.5" />
+            <AlertTriangle className="h-5 w-5 text-destructive-text mt-0.5" />
             <div>
               <p className="font-semibold">Atenção: saldo negativo projetado</p>
               <p className="text-sm text-muted-foreground">

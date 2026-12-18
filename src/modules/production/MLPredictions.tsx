@@ -29,7 +29,7 @@ export default function MLPredictions() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card className="border-l-4 border-l-primary">
           <CardContent className="p-4 flex items-center gap-3">
-            <TrendingUp className="h-8 w-8 text-primary" />
+            <TrendingUp className="h-8 w-8 text-primary-text" />
             <div>
               <p className="text-xs text-muted-foreground">Previsão Próximas 6 Semanas</p>
               <p className="text-xl font-bold">{formatNumber(forecastTotal)} un</p>
@@ -38,7 +38,7 @@ export default function MLPredictions() {
         </Card>
         <Card className={cn('border-l-4', criticalCount > 0 ? 'border-l-destructive' : 'border-l-success')}>
           <CardContent className="p-4 flex items-center gap-3">
-            <ShieldAlert className={cn('h-8 w-8', criticalCount > 0 ? 'text-destructive' : 'text-success')} />
+            <ShieldAlert className={cn('h-8 w-8', criticalCount > 0 ? 'text-destructive-text' : 'text-success-text')} />
             <div>
               <p className="text-xs text-muted-foreground">Risco Crítico</p>
               <p className="text-xl font-bold">{criticalCount} OPs</p>
@@ -47,7 +47,7 @@ export default function MLPredictions() {
         </Card>
         <Card className={cn('border-l-4', anomalyCount > 0 ? 'border-l-warning' : 'border-l-success')}>
           <CardContent className="p-4 flex items-center gap-3">
-            <BarChart3 className={cn('h-8 w-8', anomalyCount > 0 ? 'text-warning-text' : 'text-success')} />
+            <BarChart3 className={cn('h-8 w-8', anomalyCount > 0 ? 'text-warning-text' : 'text-success-text')} />
             <div>
               <p className="text-xs text-muted-foreground">Anomalias Detectadas</p>
               <p className="text-xl font-bold">{anomalyCount}</p>

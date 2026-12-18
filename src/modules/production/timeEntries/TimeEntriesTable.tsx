@@ -66,7 +66,7 @@ export function TimeEntriesTable({ entries, filteredEntries, onView, onPause, on
                     </TableCell>
                     <TableCell>
                       <span className="text-green-600 dark:text-green-400">{entry.produced_quantity}</span>
-                      {entry.rejected_quantity > 0 && (<span className="text-destructive ml-1">/ -{entry.rejected_quantity}</span>)}
+                      {entry.rejected_quantity > 0 && (<span className="text-destructive-text ml-1">/ -{entry.rejected_quantity}</span>)}
                     </TableCell>
                     <TableCell>
                       <Badge variant={sc.variant} className="gap-1">{sc.icon}{sc.label}</Badge>

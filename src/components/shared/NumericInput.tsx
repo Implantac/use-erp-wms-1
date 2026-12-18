@@ -114,7 +114,7 @@ export const NumericInput = forwardRef<HTMLInputElement, NumericInputProps>(
           aria-invalid={!!error}
           {...rest}
         />
-        {error && <p className="mt-1 text-xs text-destructive">{error}</p>}
+        {error && <p className="mt-1 text-xs text-destructive-text">{error}</p>}
       </div>
     );
   },

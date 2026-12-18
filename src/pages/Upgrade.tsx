@@ -65,7 +65,7 @@ export default function Upgrade() {
             <ArrowLeft className="h-4 w-4" /> Voltar
           </Link>
           <h1 className="flex items-center gap-2 text-3xl font-bold">
-            <Sparkles className="h-7 w-7 text-primary" />
+            <Sparkles className="h-7 w-7 text-primary-text" />
             {headline}
           </h1>
           {subtext && <p className="mt-1 text-muted-foreground">{subtext}</p>}
@@ -123,21 +123,21 @@ export default function Upgrade() {
                 <CardContent className="space-y-3">
                   <ul className="space-y-1.5 text-sm">
                     <li className="flex items-center gap-2">
-                      <Check className="h-4 w-4 text-primary" /> {p.max_users} usuários
+                      <Check className="h-4 w-4 text-primary-text" /> {p.max_users} usuários
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="h-4 w-4 text-primary" />{' '}
+                      <Check className="h-4 w-4 text-primary-text" />{' '}
                       {p.max_orders_month.toLocaleString('pt-BR')} pedidos/mês
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="h-4 w-4 text-primary" />{' '}
+                      <Check className="h-4 w-4 text-primary-text" />{' '}
                       {(p.allowed_modules?.length ?? 0)} módulos inclusos
                     </li>
                     {requested && (
                       <li className="flex items-center gap-2">
                         {includes ? (
                           <>
-                            <Check className="h-4 w-4 text-primary" /> Inclui {label}
+                            <Check className="h-4 w-4 text-primary-text" /> Inclui {label}
                           </>
                         ) : (
                           <>

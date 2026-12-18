@@ -28,7 +28,7 @@ export default function Observability() {
       { label: "Críticos (24h)", value: ev.critical, accent: "text-red-500" },
       { label: "Erros (24h)", value: ev.error, accent: "text-orange-500" },
       { label: "Avisos (24h)", value: ev.warning, accent: "text-yellow-500" },
-      { label: "Incidentes abertos", value: inc.open + inc.mitigating, accent: "text-primary" },
+      { label: "Incidentes abertos", value: inc.open + inc.mitigating, accent: "text-primary-text" },
     ];
   }, [health.data]);
 

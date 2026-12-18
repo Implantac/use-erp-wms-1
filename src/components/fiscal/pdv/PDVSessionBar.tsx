@@ -56,7 +56,7 @@ export function PDVSessionBar({
             <div className="text-xs font-semibold leading-tight flex items-center gap-2">
               {hasSession ? (
                 <>
-                  <span className="tabular-nums font-black text-primary">{formatBRL(cashBalance)}</span>
+                  <span className="tabular-nums font-black text-primary-text">{formatBRL(cashBalance)}</span>
                   <span className="text-muted-foreground font-normal">|</span>
                   <span className="flex items-center gap-1 text-muted-foreground">
                     <Clock className="h-3 w-3" /> {sessionElapsed}m
@@ -105,7 +105,7 @@ export function PDVSessionBar({
                 <TooltipContent><p className="text-[10px] font-bold">Bloquear Terminal (Ctrl+L)</p></TooltipContent>
               </Tooltip>
             </TooltipProvider>
-            <Button size="sm" variant="ghost" className="h-9 px-4 text-destructive hover:bg-destructive/10 font-bold text-xs uppercase tracking-widest" onClick={onCloseSession}>
+            <Button size="sm" variant="ghost" className="h-9 px-4 text-destructive-text hover:bg-destructive/10 font-bold text-xs uppercase tracking-widest" onClick={onCloseSession}>
               Fechar Caixa
             </Button>
           </div>
@@ -127,7 +127,7 @@ export function PDVSessionBar({
         
         {!asPage && (
           <DialogClose asChild>
-            <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full hover:bg-destructive/10 hover:text-destructive transition-colors">
+            <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full hover:bg-destructive/10 hover:text-destructive-text transition-colors">
               <X className="h-5 w-5" />
             </Button>
           </DialogClose>

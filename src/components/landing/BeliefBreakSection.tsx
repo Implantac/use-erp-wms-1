@@ -29,9 +29,9 @@ export default function BeliefBreakSection() {
         <div className="text-center mb-12">
           <Badge variant="outline" className="mb-5 font-medium px-4 py-1.5 text-xs">Quebra de crença</Badge>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-5 tracking-tight text-foreground">
-            O problema <span className="text-destructive">não</span> é sua equipe.
+            O problema <span className="text-destructive-text">não</span> é sua equipe.
             <br className="hidden sm:block" />
-            É a falta de <span className="text-primary">integração.</span>
+            É a falta de <span className="text-primary-text">integração.</span>
           </h2>
           <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             Quando vendas, produção, estoque e financeiro não conversam entre si, o retrabalho é inevitável — independente de quão boa seja sua equipe.
@@ -52,11 +52,11 @@ export default function BeliefBreakSection() {
 
         <div className="mt-10 p-5 md:p-6 rounded-2xl bg-primary/5 border border-primary/15 text-center">
           <div className="flex items-center justify-center gap-2 mb-2">
-            <Lightbulb className="h-5 w-5 text-primary" />
+            <Lightbulb className="h-5 w-5 text-primary-text" />
             <p className="text-base md:text-lg font-bold text-foreground">A solução não é contratar mais gente.</p>
           </div>
           <p className="text-sm text-muted-foreground">
-            É ter uma <span className="text-primary font-semibold">plataforma que integre tudo</span> — do pedido à entrega, do estoque ao financeiro.
+            É ter uma <span className="text-primary-text font-semibold">plataforma que integre tudo</span> — do pedido à entrega, do estoque ao financeiro.
           </p>
         </div>
       </div>

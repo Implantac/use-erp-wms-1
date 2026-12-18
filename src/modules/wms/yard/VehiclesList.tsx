@@ -32,7 +32,7 @@ export function VehiclesList({ vehicles, loading, docks, dockLabel, onUpdate }: 
           <div className="space-y-2">
             {vehicles.map((v) => (
               <div key={v.id} className="flex flex-wrap items-center gap-3 border rounded-lg p-3">
-                <Truck className="h-4 w-4 text-primary" />
+                <Truck className="h-4 w-4 text-primary-text" />
                 <span className="font-mono font-semibold">{v.plate}</span>
                 <Badge variant="outline" className="text-[10px] uppercase">{v.operation_type}</Badge>
                 <Badge variant="outline" className={`text-[10px] uppercase ${statusBadge[v.status] || ''}`}>{v.status}</Badge>

@@ -93,7 +93,7 @@ export default function RFIDReadersPage() {
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card><CardContent className="pt-6 flex items-center gap-3">
-          <Radio className="h-8 w-8 text-primary" />
+          <Radio className="h-8 w-8 text-primary-text" />
           <div><p className="text-2xl font-bold">{readers.length}</p><p className="text-xs text-muted-foreground">Total Leitores</p></div>
         </CardContent></Card>
         <Card><CardContent className="pt-6 flex items-center gap-3">
@@ -105,7 +105,7 @@ export default function RFIDReadersPage() {
           <div><p className="text-2xl font-bold">{readers.filter(r => r.status === 'maintenance').length}</p><p className="text-xs text-muted-foreground">Manutenção</p></div>
         </CardContent></Card>
         <Card><CardContent className="pt-6 flex items-center gap-3">
-          <WifiOff className="h-8 w-8 text-destructive" />
+          <WifiOff className="h-8 w-8 text-destructive-text" />
           <div><p className="text-2xl font-bold">{readers.filter(r => r.status === 'error').length}</p><p className="text-xs text-muted-foreground">Com Erro</p></div>
         </CardContent></Card>
       </div>
@@ -153,7 +153,7 @@ export default function RFIDReadersPage() {
                           const approved = await confirm({ title: 'Excluir leitor RFID?', description: `O leitor ${reader.name} será removido.`, confirmLabel: 'Excluir', variant: 'destructive' });
                           if (approved) await remove(reader.id);
                         }}>
-                          <Trash2 className="h-4 w-4 text-destructive" />
+                          <Trash2 className="h-4 w-4 text-destructive-text" />
                         </Button>
                       </TableCell>
                     </TableRow>

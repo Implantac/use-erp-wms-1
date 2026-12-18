@@ -209,7 +209,7 @@ export function FiberReceiptDialog({
                 {/* QA-UX r15: o toast continua, mas o erro tambem fica junto
                     ao campo, com papel vivo e ligacao programatica. */}
                 {invalidField === "product_id" && (
-                  <p id="fiber-receipt-product-error" role="alert" className="text-xs text-destructive">
+                  <p id="fiber-receipt-product-error" role="alert" className="text-xs text-destructive-text">
                     Selecione o produto de fibra/pluma recebido.
                   </p>
                 )}

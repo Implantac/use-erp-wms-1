@@ -149,7 +149,7 @@ export default function DREPage() {
           <CardContent className="p-4">
             <p className="text-sm text-muted-foreground">Receita Bruta</p>
             <p className="text-2xl font-bold">{formatBRL(current.revenue)}</p>
-            <div className={cn('flex items-center gap-1 text-xs mt-1', revenueVar >= 0 ? 'text-success' : 'text-destructive')}>
+            <div className={cn('flex items-center gap-1 text-xs mt-1', revenueVar >= 0 ? 'text-success-text' : 'text-destructive-text')}>
               {revenueVar >= 0 ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
               {Math.abs(revenueVar).toFixed(1)}% vs anterior
             </div>
@@ -165,14 +165,14 @@ export default function DREPage() {
         <Card>
           <CardContent className="p-4">
             <p className="text-sm text-muted-foreground">Lucro Líquido</p>
-            <p className={cn('text-2xl font-bold', current.netProfit >= 0 ? 'text-success' : 'text-destructive')}>{formatBRL(current.netProfit)}</p>
+            <p className={cn('text-2xl font-bold', current.netProfit >= 0 ? 'text-success-text' : 'text-destructive-text')}>{formatBRL(current.netProfit)}</p>
             <p className="text-xs text-muted-foreground mt-1">Margem: {netMargin}%</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
             <p className="text-sm text-muted-foreground">Variação Lucro</p>
-            <p className={cn('text-2xl font-bold', profitVar >= 0 ? 'text-success' : 'text-destructive')}>
+            <p className={cn('text-2xl font-bold', profitVar >= 0 ? 'text-success-text' : 'text-destructive-text')}>
               {profitVar >= 0 ? '+' : ''}{profitVar.toFixed(1)}%
             </p>
             <p className="text-xs text-muted-foreground mt-1">vs período anterior</p>
@@ -200,10 +200,10 @@ export default function DREPage() {
                   return (
                     <TableRow key={item.id} className={cn(item.isTotal && 'bg-muted/50 font-bold')}>
                       <TableCell style={{ paddingLeft: `${item.level * 24 + 16}px` }}>{item.description}</TableCell>
-                      <TableCell className={cn('text-right', item.current < 0 && 'text-destructive')}>{formatBRL(item.current)}</TableCell>
-                      <TableCell className={cn('text-right', item.previous < 0 && 'text-destructive')}>{formatBRL(item.previous)}</TableCell>
+                      <TableCell className={cn('text-right', item.current < 0 && 'text-destructive-text')}>{formatBRL(item.current)}</TableCell>
+                      <TableCell className={cn('text-right', item.previous < 0 && 'text-destructive-text')}>{formatBRL(item.previous)}</TableCell>
                       <TableCell className="text-right">
-                        <span className={cn('text-xs', var_ > 0 ? 'text-success' : var_ < 0 ? 'text-destructive' : 'text-muted-foreground')}>
+                        <span className={cn('text-xs', var_ > 0 ? 'text-success-text' : var_ < 0 ? 'text-destructive-text' : 'text-muted-foreground')}>
                           {var_ > 0 ? '+' : ''}{var_.toFixed(1)}%
                         </span>
                       </TableCell>

@@ -112,7 +112,7 @@ export function RomaneioReceivePanel({ branchId, onReceived }: RomaneioReceivePa
             <>
               {pending.map((r: any) => (
                 <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-lg border bg-accent/30 p-3">
-                  <FileText className="h-5 w-5 text-primary" />
+                  <FileText className="h-5 w-5 text-primary-text" />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold">{r.numero} — de {r.origin_name || 'origem'}</p>
                     <p className="text-[10px] text-muted-foreground">
@@ -192,7 +192,7 @@ export function RomaneioReceivePanel({ branchId, onReceived }: RomaneioReceivePa
                             <p className="text-[10px] text-muted-foreground">
                               {item.product_code || ''} · expedido: {fmt(shipped)}
                               {missing > 0 && (
-                                <span className="text-destructive font-bold"> · faltam {fmt(missing)}</span>
+                                <span className="text-destructive-text font-bold"> · faltam {fmt(missing)}</span>
                               )}
                             </p>
                           </div>

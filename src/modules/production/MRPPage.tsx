@@ -61,7 +61,7 @@ export default function MRPPage() {
         </Button>
       </PageHeader>
 
-      {(refreshFailed || netError) && <p role="alert" className="text-sm text-destructive">Falha ao atualizar o MRP líquido{netError ? `: ${netError}` : ''}. Não use os números para compra até recarregar.</p>}
+      {(refreshFailed || netError) && <p role="alert" className="text-sm text-destructive-text">Falha ao atualizar o MRP líquido{netError ? `: ${netError}` : ''}. Não use os números para compra até recarregar.</p>}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
         <KPICard title="OPs Ativas" value={activeOrders.length} icon={<Layers className="h-5 w-5" />} accentColor="primary" index={0} />
         <KPICard title="Materiais" value={totalMaterials} icon={<Package className="h-5 w-5" />} accentColor="info" index={1} />

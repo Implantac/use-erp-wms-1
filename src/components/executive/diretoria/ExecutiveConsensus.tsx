@@ -16,14 +16,14 @@ export function ExecutiveConsensus() {
       <CardHeader className="flex flex-row items-center justify-between pb-2 border-b border-sidebar-border/50">
         <div className="flex items-center gap-2">
           <div className="p-2 bg-primary/10 rounded-lg">
-            <Brain className="h-5 w-5 text-primary" />
+            <Brain className="h-5 w-5 text-primary-text" />
           </div>
           <div>
             <CardTitle className="text-lg font-bold">Consenso do Conselho Executivo</CardTitle>
             <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Inteligência Coletiva EEE</p>
           </div>
         </div>
-        <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 animate-pulse">
+        <Badge variant="outline" className="bg-primary/5 text-primary-text border-primary/20 animate-pulse">
           Síncronização Ativa
         </Badge>
       </CardHeader>
@@ -44,7 +44,7 @@ export function ExecutiveConsensus() {
                 <div className="flex items-center justify-between mb-0.5">
                   <h4 className="text-sm font-bold text-sidebar-foreground truncate">{member.role}</h4>
                   {member.sentiment === 'positive' ? (
-                    <TrendingUp className="h-3.5 w-3.5 text-success" />
+                    <TrendingUp className="h-3.5 w-3.5 text-success-text" />
                   ) : (
                     <ShieldAlert className="h-3.5 w-3.5 text-warning-text animate-bounce" />
                   )}
@@ -57,7 +57,7 @@ export function ExecutiveConsensus() {
           ))}
         </div>
         <div className="p-4 bg-sidebar-accent/30 text-center">
-          <button className="text-[11px] font-bold text-primary hover:underline uppercase tracking-wider">
+          <button className="text-[11px] font-bold text-primary-text hover:underline uppercase tracking-wider">
             Convocar Conselho para Reunião IA
           </button>
         </div>

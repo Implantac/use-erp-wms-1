@@ -20,7 +20,7 @@ const blockTypeLabels: Record<string, string> = {
   financial: 'Financeiro', commercial: 'Comercial', credit: 'Crédito', compliance: 'Compliance',
 };
 const statusColors: Record<string, string> = {
-  active: 'bg-destructive/10 text-destructive', released: 'bg-emerald-500/10 text-emerald-700', expired: 'bg-muted text-muted-foreground',
+  active: 'bg-destructive/10 text-destructive-text', released: 'bg-emerald-500/10 text-emerald-700', expired: 'bg-muted text-muted-foreground',
 };
 
 export default function OrderBlocks() {

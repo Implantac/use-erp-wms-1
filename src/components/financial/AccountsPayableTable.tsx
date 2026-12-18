@@ -38,7 +38,7 @@ export function AccountsPayableTable({
     if (days <= 0) return null;
     if (days <= 7) return <Badge variant="outline" className="text-warning-text border-warning/30 bg-warning/10 text-xs">{days}d</Badge>;
     if (days <= 30) return <Badge variant="outline" className="text-warning-text border-warning/50 bg-warning/20 text-xs">{days}d</Badge>;
-    return <Badge variant="outline" className="text-destructive border-destructive/30 bg-destructive/5 text-xs">{days}d</Badge>;
+    return <Badge variant="outline" className="text-destructive-text border-destructive/30 bg-destructive/5 text-xs">{days}d</Badge>;
   };
 
   return (
@@ -87,7 +87,7 @@ export function AccountsPayableTable({
               </TableCell>
               <TableCell><Badge variant="outline" className="font-normal">{account.category}</Badge></TableCell>
               <TableCell className="text-right">{formatBRL(account.amount)}</TableCell>
-              <TableCell className="text-right font-medium text-destructive">
+              <TableCell className="text-right font-medium text-destructive-text">
                 {formatBRL(account.open_amount ?? account.amount)}
               </TableCell>
               <TableCell><StatusBadge type="payment" status={account.status} /></TableCell>
@@ -95,9 +95,9 @@ export function AccountsPayableTable({
                 <div className="flex justify-end gap-2">
                   <Button variant="ghost" size="icon" onClick={() => onView(account)}><Eye className="h-4 w-4" /></Button>
                   {(account.status !== 'paid' && account.status !== 'cancelled') && (
-                    <Button variant="ghost" size="icon" className="text-success" onClick={() => onPay(account)}><DollarSign className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon" className="text-success-text" onClick={() => onPay(account)}><DollarSign className="h-4 w-4" /></Button>
                   )}
-                  <Button variant="ghost" size="icon" className="text-destructive" onClick={() => onDelete(account.id)}><Trash2 className="h-4 w-4" /></Button>
+                  <Button variant="ghost" size="icon" className="text-destructive-text" onClick={() => onDelete(account.id)}><Trash2 className="h-4 w-4" /></Button>
                 </div>
               </TableCell>
             </TableRow>

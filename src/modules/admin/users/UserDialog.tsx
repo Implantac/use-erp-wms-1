@@ -62,7 +62,7 @@ export const UserDialog = ({ open, onOpenChange, editingUser }: UserDialogProps)
       <DialogContent className="max-w-xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            {editingUser ? <Edit2 className="h-5 w-5 text-primary" /> : <UserPlus className="h-5 w-5 text-primary" />}
+            {editingUser ? <Edit2 className="h-5 w-5 text-primary-text" /> : <UserPlus className="h-5 w-5 text-primary-text" />}
             {editingUser ? 'Editar Perfil' : 'Convidar Novo Usuário'}
           </DialogTitle>
         </DialogHeader>

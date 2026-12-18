@@ -119,10 +119,10 @@ export default function BrainPage() {
         <Card className="border-l-4 border-l-primary bg-card/60 backdrop-blur">
           <CardContent className="p-4 flex gap-3">
             <div className="shrink-0 h-9 w-9 rounded-full bg-primary/15 flex items-center justify-center">
-              <Sparkles className="h-4 w-4 text-primary" />
+              <Sparkles className="h-4 w-4 text-primary-text" />
             </div>
             <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">Veredicto do Cérebro</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-primary-text">Veredicto do Cérebro</p>
               <p className="text-sm leading-relaxed">{veredicto}</p>
               {lastRun && (
                 <p className="text-[11px] text-muted-foreground">

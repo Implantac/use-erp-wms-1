@@ -92,7 +92,7 @@ export function SefazPlaybookDialog({ code, open, onOpenChange }: Props) {
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <AlertCircle className="h-5 w-5 text-destructive" />
+            <AlertCircle className="h-5 w-5 text-destructive-text" />
             Playbook SEFAZ {code}
           </DialogTitle>
           <DialogDescription>
@@ -108,8 +108,8 @@ export function SefazPlaybookDialog({ code, open, onOpenChange }: Props) {
                 pb.severity === 'transient'
                   ? 'border-orange-500/50 text-orange-500'
                   : pb.severity === 'config'
-                    ? 'border-primary/50 text-primary'
-                    : 'border-destructive/50 text-destructive'
+                    ? 'border-primary/50 text-primary-text'
+                    : 'border-destructive/50 text-destructive-text'
               }
             >
               {pb.severity === 'transient' ? 'Transitório' : pb.severity === 'config' ? 'Configuração' : 'Dados do pedido'}

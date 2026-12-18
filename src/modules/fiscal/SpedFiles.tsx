@@ -35,7 +35,7 @@ export default function SpedFiles() {
         <Card className="lg:col-span-1 shadow-lg border-primary/10">
           <CardHeader className="bg-primary/5 border-b">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <FileText className="h-5 w-5 text-primary" />
+              <FileText className="h-5 w-5 text-primary-text" />
               Parâmetros de Geração
             </CardTitle>
             <CardDescription>Defina o período e o tipo de arquivo</CardDescription>
@@ -69,7 +69,7 @@ export default function SpedFiles() {
               </div>
 
               <div className="bg-primary/5 rounded-xl p-4 border border-primary/10 space-y-2">
-                <div className="flex items-center gap-2 text-primary">
+                <div className="flex items-center gap-2 text-primary-text">
                   <Sparkles className="h-4 w-4" />
                   <span className="text-[10px] font-black uppercase tracking-widest">Automação Ativa</span>
                 </div>
@@ -92,7 +92,7 @@ export default function SpedFiles() {
         <Card className="lg:col-span-2 shadow-sm">
           <CardHeader className="border-b py-4">
             <CardTitle className="text-sm font-bold uppercase tracking-widest flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-success" /> Histórico de Arquivos Gerados
+              <CheckCircle2 className="h-4 w-4 text-success-text" /> Histórico de Arquivos Gerados
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0">
@@ -125,7 +125,7 @@ export default function SpedFiles() {
                         <div className="flex items-center gap-3">
                           <div className={cn(
                             "p-2 rounded-lg",
-                            f.type === 'sped_fiscal' ? "bg-primary/10 text-primary" : "bg-indigo-500/10 text-indigo-500"
+                            f.type === 'sped_fiscal' ? "bg-primary/10 text-primary-text" : "bg-indigo-500/10 text-indigo-500"
                           )}>
                             <FileText className="h-4 w-4" />
                           </div>
@@ -145,13 +145,13 @@ export default function SpedFiles() {
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right font-mono font-bold">{f.totalRecords.toLocaleString()}</TableCell>
-                      <TableCell className="text-right font-black tabular-nums text-primary">{formatBRL(f.totalValue)}</TableCell>
+                      <TableCell className="text-right font-black tabular-nums text-primary-text">{formatBRL(f.totalValue)}</TableCell>
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <Button variant="ghost" size="icon" onClick={() => download(f.id)} className="h-8 w-8 text-primary hover:bg-primary/10">
+                          <Button variant="ghost" size="icon" onClick={() => download(f.id)} className="h-8 w-8 text-primary-text hover:bg-primary/10">
                             <Download className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => remove(f.id)} className="h-8 w-8 text-destructive hover:bg-destructive/10">
+                          <Button variant="ghost" size="icon" onClick={() => remove(f.id)} className="h-8 w-8 text-destructive-text hover:bg-destructive/10">
                             <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>

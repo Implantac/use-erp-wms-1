@@ -91,7 +91,7 @@ export function OrdersTab(p: Props) {
                       <TableCell>
                         <div className="flex items-center gap-1">
                           {o.expected_return_date ? format(new Date(o.expected_return_date), 'dd/MM/yyyy') : '-'}
-                          {isLate && <AlertTriangle className="h-3 w-3 text-destructive" />}
+                          {isLate && <AlertTriangle className="h-3 w-3 text-destructive-text" />}
                         </div>
                       </TableCell>
                       <TableCell><Badge className={cn('text-xs', sc.color)}>{sc.label}</Badge></TableCell>

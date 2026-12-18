@@ -8,9 +8,9 @@ import type { ActionSuggestion } from '@/lib/pcpServices';
 import { useNavigate } from 'react-router-dom';
 
 const severityConfig = {
-  critical: { bg: 'bg-destructive/10 border-destructive/30', icon: AlertTriangle, color: 'text-destructive', badge: 'bg-destructive text-destructive-foreground' },
+  critical: { bg: 'bg-destructive/10 border-destructive/30', icon: AlertTriangle, color: 'text-destructive-text', badge: 'bg-destructive text-destructive-foreground' },
   warning: { bg: 'bg-warning/10 border-warning/30', icon: Clock, color: 'text-warning-text', badge: 'bg-warning/20 text-warning-text' },
-  info: { bg: 'bg-primary/10 border-primary/30', icon: Lightbulb, color: 'text-primary', badge: 'bg-primary/20 text-primary' },
+  info: { bg: 'bg-primary/10 border-primary/30', icon: Lightbulb, color: 'text-primary-text', badge: 'bg-primary/20 text-primary-text' },
 };
 
 const typeConfig: Record<string, { icon: any; label: string; route: string }> = {
@@ -43,7 +43,7 @@ export default function PCPIntelligencePanel({ suggestions, summary, compact = f
       <Card>
         <CardContent className="py-8 text-center">
           <Brain className="h-10 w-10 mx-auto text-success/40 mb-3" />
-          <p className="text-sm font-medium text-success">Nenhum alerta calculado</p>
+          <p className="text-sm font-medium text-success-text">Nenhum alerta calculado</p>
           <p className="text-xs text-muted-foreground mt-1">Ausência de alertas não comprova disponibilidade de materiais, capacidade ou qualidade.</p>
         </CardContent>
       </Card>
@@ -57,7 +57,7 @@ export default function PCPIntelligencePanel({ suggestions, summary, compact = f
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-base flex items-center gap-2">
-            <Brain className="h-5 w-5 text-primary" />
+            <Brain className="h-5 w-5 text-primary-text" />
             Inteligência PCP
             <Badge variant="outline" className="ml-1 text-xs">
               {totalAlerts} {totalAlerts === 1 ? 'alerta' : 'alertas'}

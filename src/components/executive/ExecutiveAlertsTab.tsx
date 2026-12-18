@@ -46,7 +46,7 @@ export function ExecutiveAlertsTab({ kpis, alerts }: Props) {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2"><ShieldAlert className="h-4 w-4 text-destructive" />Painel de Riscos</CardTitle>
+            <CardTitle className="text-sm flex items-center gap-2"><ShieldAlert className="h-4 w-4 text-destructive-text" />Painel de Riscos</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <RiskItem label="Inadimplência" value={`${kpis?.defaultRate || 0}%`} threshold={10} current={kpis?.defaultRate || 0} />
@@ -59,7 +59,7 @@ export function ExecutiveAlertsTab({ kpis, alerts }: Props) {
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2"><Activity className="h-4 w-4 text-primary" />Fluxo de Caixa Projetado (30d)</CardTitle>
+            <CardTitle className="text-sm flex items-center gap-2"><Activity className="h-4 w-4 text-primary-text" />Fluxo de Caixa Projetado (30d)</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
@@ -69,7 +69,7 @@ export function ExecutiveAlertsTab({ kpis, alerts }: Props) {
                 <p className="text-lg font-bold">{fmt(kpis?.futureReceivables || 0)}</p>
               </div>
               <div className="rounded-lg bg-destructive/10 p-4 text-center">
-                <ArrowUpRight className="h-5 w-5 text-destructive mx-auto mb-1" />
+                <ArrowUpRight className="h-5 w-5 text-destructive-text mx-auto mb-1" />
                 <p className="text-xs text-muted-foreground">Saídas</p>
                 <p className="text-lg font-bold">{fmt(kpis?.futurePayables || 0)}</p>
               </div>

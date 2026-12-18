@@ -86,7 +86,7 @@ export default function PutawayPage() {
                     {task.suggestedLocationCode && (
                       <div className="bg-primary/10 rounded-md p-2 mt-2">
                         <p className="text-xs text-muted-foreground">Endereço sugerido</p>
-                        <p className="font-semibold text-primary font-mono">{task.suggestedLocationCode}</p>
+                        <p className="font-semibold text-primary-text font-mono">{task.suggestedLocationCode}</p>
                         {task.suggestionReason && <p className="text-xs text-muted-foreground italic mt-1">{task.suggestionReason}</p>}
                       </div>
                     )}

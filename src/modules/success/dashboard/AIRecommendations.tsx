@@ -11,7 +11,7 @@ export function AIRecommendations({ recommendations }: { recommendations: Succes
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <div className="p-1.5 rounded-md bg-primary/15">
-            <Zap className="h-4 w-4 text-primary" />
+            <Zap className="h-4 w-4 text-primary-text" />
           </div>
           Recomendações da IA
           <Badge variant="outline" className="ml-2 text-[10px]">{recommendations.length} ações</Badge>
@@ -38,7 +38,7 @@ export function AIRecommendations({ recommendations }: { recommendations: Succes
                   </div>
                   <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">{r.detail}</p>
                   {r.impact && (
-                    <p className="text-[11px] text-primary/80 mt-2 font-medium font-mono">{r.impact}</p>
+                    <p className="text-[11px] text-primary-text mt-2 font-medium font-mono">{r.impact}</p>
                   )}
                 </div>
               </div>

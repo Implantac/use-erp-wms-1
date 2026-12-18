@@ -98,7 +98,7 @@ export default function BrainCommandCenter() {
       {veredicto && (
         <Card className="border-l-4 border-l-primary">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /> Veredicto</CardTitle>
+            <CardTitle className="text-base flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary-text" /> Veredicto</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <p className="text-sm leading-relaxed">{veredicto}</p>

@@ -46,7 +46,7 @@ export function BottleneckDialog({ open, onOpenChange, data }: BottleneckDialogP
       <DialogContent className="max-w-2xl max-h-[80vh]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Activity className="h-5 w-5 text-destructive" /> Gargalos da Produção
+            <Activity className="h-5 w-5 text-destructive-text" /> Gargalos da Produção
           </DialogTitle>
           <DialogDescription>
             Análise automática baseada em tempo real, etapas e filas de produção.
@@ -60,7 +60,7 @@ export function BottleneckDialog({ open, onOpenChange, data }: BottleneckDialogP
               <div className="grid grid-cols-3 gap-3 text-center">
                 <Card className="border-primary/30 bg-primary/5">
                   <CardContent className="py-3 px-2">
-                    <p className="text-2xl font-bold text-primary">{data.totalEntriesAnalyzed}</p>
+                    <p className="text-2xl font-bold text-primary-text">{data.totalEntriesAnalyzed}</p>
                     <p className="text-[10px] text-muted-foreground uppercase">Apontamentos</p>
                   </CardContent>
                 </Card>
@@ -72,7 +72,7 @@ export function BottleneckDialog({ open, onOpenChange, data }: BottleneckDialogP
                 </Card>
                 <Card className="border-destructive/30 bg-destructive/5">
                   <CardContent className="py-3 px-2">
-                    <p className="text-2xl font-bold text-destructive">{data.totalOrdersActive}</p>
+                    <p className="text-2xl font-bold text-destructive-text">{data.totalOrdersActive}</p>
                     <p className="text-[10px] text-muted-foreground uppercase">OPs Ativas</p>
                   </CardContent>
                 </Card>
@@ -81,7 +81,7 @@ export function BottleneckDialog({ open, onOpenChange, data }: BottleneckDialogP
               {(data.workCenterBottlenecks?.length ?? 0) > 0 && (
                 <div>
                   <h4 className="text-sm font-semibold mb-2 flex items-center gap-1">
-                    <Factory className="h-4 w-4 text-destructive" /> Centros com Maior Tempo Médio
+                    <Factory className="h-4 w-4 text-destructive-text" /> Centros com Maior Tempo Médio
                   </h4>
                   <div className="space-y-1.5">
                     {data.workCenterBottlenecks?.map((b, i) => (
@@ -136,7 +136,7 @@ export function BottleneckDialog({ open, onOpenChange, data }: BottleneckDialogP
               {(data.queueBottlenecks?.length ?? 0) > 0 && (
                 <div>
                   <h4 className="text-sm font-semibold mb-2 flex items-center gap-1">
-                    <PackageX className="h-4 w-4 text-primary" /> Filas por Setor/Status
+                    <PackageX className="h-4 w-4 text-primary-text" /> Filas por Setor/Status
                   </h4>
                   <div className="space-y-1.5">
                     {data.queueBottlenecks?.map((q, i) => (

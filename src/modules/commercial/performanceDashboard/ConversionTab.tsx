@@ -11,7 +11,7 @@ export function ConversionTab({ funnelConversion }: { funnelConversion: FunnelSt
       <Card>
         <CardHeader>
           <CardTitle className="text-sm font-medium flex items-center gap-2">
-            <BarChart3 className="h-4 w-4 text-primary" /> Taxa de Conversão por Etapa do Funil
+            <BarChart3 className="h-4 w-4 text-primary-text" /> Taxa de Conversão por Etapa do Funil
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -24,7 +24,7 @@ export function ConversionTab({ funnelConversion }: { funnelConversion: FunnelSt
                     <Badge variant="outline" className="text-[10px]">{stage.total} entradas</Badge>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={`text-sm font-bold ${stage.rate >= 70 ? 'text-emerald-600' : stage.rate >= 40 ? 'text-amber-600' : 'text-destructive'}`}>
+                    <span className={`text-sm font-bold ${stage.rate >= 70 ? 'text-emerald-600' : stage.rate >= 40 ? 'text-amber-600' : 'text-destructive-text'}`}>
                       {stage.rate}% avançam
                     </span>
                     {stage.dropoff > 30 && (
@@ -39,7 +39,7 @@ export function ConversionTab({ funnelConversion }: { funnelConversion: FunnelSt
                   <div className="h-3 bg-destructive/30 rounded-r flex-1" />
                 </div>
                 {stage.dropoff > 50 && (
-                  <p className="text-[11px] text-destructive">
+                  <p className="text-[11px] text-destructive-text">
                     ⚠️ Gargalo: você perde {stage.dropoff}% nesta etapa. Revise abordagem e scripts.
                   </p>
                 )}

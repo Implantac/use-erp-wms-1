@@ -190,7 +190,7 @@ export function NFCeReturnDialog({ nfce, open, onOpenChange, onConfirm }: Props)
               </div>
               <div className="space-y-2">
                 <Label>Total a reembolsar</Label>
-                <div className="rounded-md border bg-muted/40 px-3 py-2 text-lg font-bold text-primary">
+                <div className="rounded-md border bg-muted/40 px-3 py-2 text-lg font-bold text-primary-text">
                   {formatBRL(total)}
                 </div>
               </div>

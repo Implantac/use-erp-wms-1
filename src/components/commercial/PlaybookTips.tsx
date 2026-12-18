@@ -30,7 +30,7 @@ export function PlaybookTips({ stage, compact = false }: PlaybookTipsProps) {
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="ghost" size="sm" className="h-6 w-6 p-0">
-            <BookOpen className="h-3 w-3 text-primary" />
+            <BookOpen className="h-3 w-3 text-primary-text" />
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-80 p-0" align="start">
@@ -79,7 +79,7 @@ export function PlaybookTips({ stage, compact = false }: PlaybookTipsProps) {
                   <p className="text-[10px] font-semibold text-muted-foreground mb-1">OBJEÇÕES COMUNS</p>
                   {objections.slice(0, 2).map(obj => (
                     <div key={obj.id} className="border rounded p-2 mb-1">
-                      <p className="text-[10px] text-destructive font-medium">"{obj.objection}"</p>
+                      <p className="text-[10px] text-destructive-text font-medium">"{obj.objection}"</p>
                       <p className="text-[10px] text-emerald-600 mt-0.5">→ {obj.response.slice(0, 100)}...</p>
                     </div>
                   ))}
@@ -94,7 +94,7 @@ export function PlaybookTips({ stage, compact = false }: PlaybookTipsProps) {
 
   return (
     <div className="border rounded-lg p-3 bg-primary/5 space-y-2">
-      <p className="text-xs font-semibold flex items-center gap-1"><BookOpen className="h-3.5 w-3.5 text-primary" /> {pb.title}</p>
+      <p className="text-xs font-semibold flex items-center gap-1"><BookOpen className="h-3.5 w-3.5 text-primary-text" /> {pb.title}</p>
       {pb.scripts[0] && (
         <div className="bg-background rounded p-2 text-xs group relative cursor-pointer" onClick={() => copy(pb.scripts[0])}>
           <p className="italic pr-6">"{pb.scripts[0]}"</p>

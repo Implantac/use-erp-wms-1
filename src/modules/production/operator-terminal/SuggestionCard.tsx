@@ -38,7 +38,7 @@ export function SuggestionCard({
     <Card className="border-l-4 border-l-primary bg-primary/5">
       <CardContent className="p-4">
         <p className="text-sm font-semibold flex items-center gap-2 mb-2">
-          <AlertTriangle className="h-4 w-4 text-primary" /> 🧠 Sugestão Inteligente
+          <AlertTriangle className="h-4 w-4 text-primary-text" /> 🧠 Sugestão Inteligente
         </p>
         <div className="space-y-1">
           <p className="text-sm">

@@ -43,5 +43,5 @@ export const statusBadge: Record<string, string> = {
   confirmed: 'bg-blue-500/15 text-blue-600 border-blue-500/30',
   in_progress: 'bg-amber-500/15 text-amber-600 border-amber-500/30',
   done: 'bg-green-500/15 text-green-600 border-green-500/30',
-  no_show: 'bg-destructive/15 text-destructive border-destructive/30',
+  no_show: 'bg-destructive/15 text-destructive-text border-destructive/30',
 };

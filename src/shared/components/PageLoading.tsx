@@ -19,7 +19,7 @@ export function PageLoading({ message = 'Carregando...', retrying = false }: Pag
       className="flex h-64 items-center justify-center gap-3 animate-fade-in"
     >
       <div className="relative">
-        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+        <Loader2 className="h-6 w-6 animate-spin text-primary-text" />
         <div className="absolute inset-0 h-6 w-6 animate-ping rounded-full bg-primary/20" />
       </div>
       <span className="text-sm text-muted-foreground">

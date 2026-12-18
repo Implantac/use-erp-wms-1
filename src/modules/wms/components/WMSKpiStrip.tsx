@@ -75,7 +75,7 @@ export default function WMSKpiStrip({ days = 7 }: { days?: number }) {
         );
       })}
       {error && (
-        <div role="alert" className="col-span-full text-xs text-destructive">
+        <div role="alert" className="col-span-full text-xs text-destructive-text">
           Falha ao carregar KPIs: {error}
         </div>
       )}

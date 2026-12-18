@@ -116,7 +116,7 @@ export function PaymentEventsPanel({ storefrontId, orders, projectRef }: Props) 
         <CardContent className="p-4">
           <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
             <h3 className="font-medium text-sm flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-primary" />
+              <CheckCircle2 className="h-4 w-4 text-primary-text" />
               Eventos de pagamento
               <Badge variant="outline" className="text-xs">
                 {sorted.length}{sorted.length !== events.length && ` / ${events.length}`}

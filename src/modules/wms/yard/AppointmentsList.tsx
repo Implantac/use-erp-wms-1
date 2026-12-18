@@ -28,7 +28,7 @@ export function AppointmentsList({ appts, loading, dockLabel }: Props) {
           <div className="space-y-2">
             {appts.map((a) => (
               <div key={a.id} className="flex flex-wrap items-center gap-3 border rounded-lg p-3">
-                <CalendarClock className="h-4 w-4 text-primary" />
+                <CalendarClock className="h-4 w-4 text-primary-text" />
                 <span className="text-sm font-semibold">
                   {format(new Date(a.scheduled_start), 'dd/MM HH:mm', { locale: ptBR })} → {format(new Date(a.scheduled_end), 'HH:mm', { locale: ptBR })}
                 </span>

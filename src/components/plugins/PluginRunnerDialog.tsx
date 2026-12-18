@@ -130,7 +130,7 @@ export function PluginRunnerDialog({ open, onOpenChange, pluginId, pluginKey, pl
                   className="font-mono text-xs"
                 />
                 {parsedError && (
-                  <p className="text-xs text-destructive">JSON inválido: {parsedError}</p>
+                  <p className="text-xs text-destructive-text">JSON inválido: {parsedError}</p>
                 )}
               </div>
               <Button
@@ -156,7 +156,7 @@ export function PluginRunnerDialog({ open, onOpenChange, pluginId, pluginKey, pl
                     </Badge>
                   </div>
                   {execute.data.error && (
-                    <p className="text-xs text-destructive break-words">{execute.data.error}</p>
+                    <p className="text-xs text-destructive-text break-words">{execute.data.error}</p>
                   )}
                   <pre className="text-[10px] bg-muted/40 rounded p-2 max-h-32 overflow-auto font-mono">
                     {JSON.stringify(execute.data.result ?? null, null, 2)}
@@ -209,7 +209,7 @@ export function PluginRunnerDialog({ open, onOpenChange, pluginId, pluginKey, pl
                       {h.duration_ms ?? 0}ms
                     </div>
                     {h.error_message && (
-                      <div className="text-destructive">{h.error_message}</div>
+                      <div className="text-destructive-text">{h.error_message}</div>
                     )}
                   </div>
                 ))

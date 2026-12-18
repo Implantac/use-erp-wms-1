@@ -90,7 +90,7 @@ export default function ProductionQueuePage() {
                       <TableCell>{o.produced_quantity}/{o.quantity} {o.unit}</TableCell>
                       <TableCell><div className="flex items-center gap-2"><Progress value={pct} className="h-2 w-16" /><span className="text-xs">{pct.toFixed(0)}%</span></div></TableCell>
                       <TableCell><StatusBadge status={o.priority} type="priority" /></TableCell>
-                      <TableCell><div className="flex items-center gap-1">{o.due_date ? format(new Date(o.due_date), 'dd/MM/yyyy') : '-'}{isDelayed && <AlertTriangle className="h-3 w-3 text-destructive" />}</div></TableCell>
+                      <TableCell><div className="flex items-center gap-1">{o.due_date ? format(new Date(o.due_date), 'dd/MM/yyyy') : '-'}{isDelayed && <AlertTriangle className="h-3 w-3 text-destructive-text" />}</div></TableCell>
                       <TableCell>{o.work_center || o.sector || '-'}</TableCell>
                       <TableCell><StatusBadge status={o.status} type="production" /></TableCell>
                       <TableCell className="text-right">

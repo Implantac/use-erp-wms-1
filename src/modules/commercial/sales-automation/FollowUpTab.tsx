@@ -56,11 +56,11 @@ export function FollowUpTab() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card><CardContent className="p-4 text-center">
-          <div className="text-2xl font-bold text-destructive">{overdueTasks.length}</div>
+          <div className="text-2xl font-bold text-destructive-text">{overdueTasks.length}</div>
           <div className="text-xs text-muted-foreground">Atrasados</div>
         </CardContent></Card>
         <Card><CardContent className="p-4 text-center">
-          <div className="text-2xl font-bold text-primary">{todayTasks.length}</div>
+          <div className="text-2xl font-bold text-primary-text">{todayTasks.length}</div>
           <div className="text-xs text-muted-foreground">Hoje</div>
         </CardContent></Card>
         <Card><CardContent className="p-4 text-center">
@@ -109,7 +109,7 @@ export function FollowUpTab() {
 
       {overdueTasks.length > 0 && (
         <Card className="border-destructive/50">
-          <CardHeader className="pb-2"><CardTitle className="text-sm text-destructive flex items-center gap-2"><AlertTriangle className="h-4 w-4" />Atrasados ({overdueTasks.length})</CardTitle></CardHeader>
+          <CardHeader className="pb-2"><CardTitle className="text-sm text-destructive-text flex items-center gap-2"><AlertTriangle className="h-4 w-4" />Atrasados ({overdueTasks.length})</CardTitle></CardHeader>
           <CardContent className="space-y-2">
             {overdueTasks.map(t => <FollowUpItem key={t.id} task={t} onComplete={completeFollowUp.mutate} />)}
           </CardContent>

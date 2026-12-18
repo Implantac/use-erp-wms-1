@@ -90,7 +90,7 @@ export default function Collections() {
               { label: '8-15 dias', value: aging.d8_15, color: 'text-orange-600' },
               { label: '16-30 dias', value: aging.d16_30, color: 'text-orange-700' },
               { label: '31-60 dias', value: aging.d31_60, color: 'text-red-600' },
-              { label: '>60 dias', value: aging.d60plus, color: 'text-destructive' },
+              { label: '>60 dias', value: aging.d60plus, color: 'text-destructive-text' },
             ].map(a => (
               <div key={a.label} className="text-center p-3 rounded-lg bg-muted/50">
                 <p className="text-xs text-muted-foreground">{a.label}</p>

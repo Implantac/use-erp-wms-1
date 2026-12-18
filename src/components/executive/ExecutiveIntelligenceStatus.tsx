@@ -16,20 +16,20 @@ export function ExecutiveIntelligenceStatus({ qualityScore, lastAnalysis }: Prop
       <div className="flex items-center gap-1.5 px-1.5 border-r border-border/50">
         <Database className={cn(
           "h-3.5 w-3.5",
-          isHealthy ? "text-success" : isWarning ? "text-warning-text" : "text-destructive"
+          isHealthy ? "text-success-text" : isWarning ? "text-warning-text" : "text-destructive-text"
         )} />
         <span className="text-[10px] font-bold text-muted-foreground">
           DADOS: <span className="text-foreground">{qualityScore}%</span>
         </span>
       </div>
       <div className="flex items-center gap-1.5 px-1.5 border-r border-border/50">
-        <Brain className="h-3.5 w-3.5 text-primary" />
+        <Brain className="h-3.5 w-3.5 text-primary-text" />
         <span className="text-[10px] font-bold text-muted-foreground">
           IA: <span className="text-foreground uppercase">Ativa</span>
         </span>
       </div>
       <div className="flex items-center gap-1.5 px-1.5">
-        <ShieldCheck className="h-3.5 w-3.5 text-success" />
+        <ShieldCheck className="h-3.5 w-3.5 text-success-text" />
         <span className="text-[10px] font-bold text-muted-foreground whitespace-nowrap">
           VERIFICADO
         </span>

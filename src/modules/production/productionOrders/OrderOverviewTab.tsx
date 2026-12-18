@@ -30,7 +30,7 @@ export function OrderOverviewTab({ order }: { order: ProductionOrderRow }) {
           </div>
           <Progress value={progress} className="h-3" />
           {order.rejected_quantity > 0 && (
-            <p className="text-xs text-destructive">⚠ {order.rejected_quantity} rejeitadas — {order.defect_notes || 'sem detalhes'}</p>
+            <p className="text-xs text-destructive-text">⚠ {order.rejected_quantity} rejeitadas — {order.defect_notes || 'sem detalhes'}</p>
           )}
         </CardContent>
       </Card>

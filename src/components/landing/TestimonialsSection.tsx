@@ -50,7 +50,7 @@ export default function TestimonialsSection() {
             <CardContent className="p-6 sm:p-7">
               <div className="flex items-center justify-between mb-5">
                 <div>
-                  <p className="text-3xl font-extrabold text-primary leading-none">{t.metric}</p>
+                  <p className="text-3xl font-extrabold text-primary-text leading-none">{t.metric}</p>
                   <p className="text-[11px] text-muted-foreground mt-1">{t.metricLabel}</p>
                 </div>
                 <Quote className="h-8 w-8 text-primary/8 group-hover:text-primary/15 transition-colors duration-300" />
@@ -58,7 +58,7 @@ export default function TestimonialsSection() {
 
               <div className="flex gap-0.5 mb-4">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} className="h-3.5 w-3.5 fill-primary text-primary" />
+                  <Star key={star} className="h-3.5 w-3.5 fill-primary text-primary-text" />
                 ))}
               </div>
 
@@ -66,7 +66,7 @@ export default function TestimonialsSection() {
 
               <div className="border-t border-border/50 pt-4">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary/25 to-primary/10 flex items-center justify-center text-primary font-bold text-xs ring-2 ring-primary/10">
+                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary/25 to-primary/10 flex items-center justify-center text-primary-text font-bold text-xs ring-2 ring-primary/10">
                     {t.avatar}
                   </div>
                   <div>

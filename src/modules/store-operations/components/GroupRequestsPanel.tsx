@@ -82,7 +82,7 @@ export function GroupRequestsPanel() {
       <CardHeader className="p-4 border-b bg-muted/10">
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm font-black uppercase flex items-center gap-2">
-            <Building2 className="h-4 w-4 text-primary" /> Reposição — Indústria do grupo
+            <Building2 className="h-4 w-4 text-primary-text" /> Reposição — Indústria do grupo
           </CardTitle>
           <Button size="sm" className="h-8 text-[11px] font-black" disabled={!contextReady} onClick={() => setOpen(true)}>
             <Plus className="mr-1 h-3.5 w-3.5" /> SOLICITAR AO GRUPO
@@ -97,7 +97,7 @@ export function GroupRequestsPanel() {
         {!contextReady ? (
           <p role="status" className="p-4 text-xs text-muted-foreground">Aguarde a resolução do contexto da empresa/unidade.</p>
         ) : isError ? (
-          <p role="alert" className="p-4 text-xs text-destructive">Falha ao consultar solicitações: {error instanceof Error ? error.message : 'consulta indisponível'}. Não é um resultado vazio.</p>
+          <p role="alert" className="p-4 text-xs text-destructive-text">Falha ao consultar solicitações: {error instanceof Error ? error.message : 'consulta indisponível'}. Não é um resultado vazio.</p>
         ) : isLoading ? (
           <p className="p-4 text-xs text-muted-foreground">Carregando solicitações…</p>
         ) : requests.length === 0 ? (
@@ -143,7 +143,7 @@ export function GroupRequestsPanel() {
           </DialogHeader>
           <div className="space-y-3">
             {loadingProducts && <p role="status" className="text-xs">Consultando produtos da empresa ativa…</p>}
-            {productError && <p role="alert" className="text-xs text-destructive">Falha na consulta dos produtos; não é confirmação de cadastro vazio.</p>}
+            {productError && <p role="alert" className="text-xs text-destructive-text">Falha na consulta dos produtos; não é confirmação de cadastro vazio.</p>}
             <div className="space-y-1">
               <Label htmlFor="group-request-product" className="text-[10px] font-black uppercase">Produto (do seu cadastro)</Label>
               <Select value={productId} onValueChange={setProductId}>

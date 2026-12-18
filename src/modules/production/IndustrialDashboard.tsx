@@ -86,7 +86,7 @@ export default function IndustrialDashboard() {
         <p role="alert" className="text-sm text-muted-foreground">Selecione uma empresa para consultar os indicadores.</p>
       )}
       {hasCompany && loadError && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-text">
           Falha ao carregar uma ou mais fontes. Não interprete cartões vazios como ausência de produção.
         </p>
       )}
@@ -113,7 +113,7 @@ export default function IndustrialDashboard() {
             <Card className="border-l-4 border-l-destructive">
               <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
                 <CardTitle className="text-sm font-medium">OPs Atrasadas</CardTitle>
-                <AlertTriangle className="h-4 w-4 text-destructive" />
+                <AlertTriangle className="h-4 w-4 text-destructive-text" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{metrics.overdueOrders}</div>
@@ -196,7 +196,7 @@ export default function IndustrialDashboard() {
                 <div className="space-y-4">
                   <div className="p-3 rounded-lg border bg-secondary/20">
                     <div className="flex items-center gap-2 mb-2">
-                      <Package className="h-4 w-4 text-primary" />
+                      <Package className="h-4 w-4 text-primary-text" />
                       <span className="text-sm font-semibold">Equipamentos cadastrados</span>
                     </div>
                     <p className="text-xs text-muted-foreground">

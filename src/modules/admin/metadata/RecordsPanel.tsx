@@ -92,7 +92,7 @@ function FieldInput({ field, value, onChange }: { field: CustomField; value: str
     <div>
       <Label>
         {field.label}
-        {field.is_required && <span className="text-destructive"> *</span>}
+        {field.is_required && <span className="text-destructive-text"> *</span>}
       </Label>
       {field.field_type === "boolean" ? (
         <input type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} className="ml-2" />

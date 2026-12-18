@@ -15,7 +15,7 @@ export function ProgressCard({ count, total, onReset }: { count: number; total: 
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-3 mb-1.5">
               <p className="text-sm font-semibold">Seu progresso no treinamento</p>
-              <span className="text-sm font-bold text-primary tabular-nums">
+              <span className="text-sm font-bold text-primary-text tabular-nums">
                 {count}/{total} <span className="text-muted-foreground font-normal">({pct}%)</span>
               </span>
             </div>

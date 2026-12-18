@@ -29,7 +29,7 @@ export function DFeMonitor() {
         </Button>
       </CardHeader>
       <CardContent>
-        {isError ? <p role="alert" className="text-sm text-destructive">Não foi possível carregar as notas. Tente atualizar.</p>
+        {isError ? <p role="alert" className="text-sm text-destructive-text">Não foi possível carregar as notas. Tente atualizar.</p>
           : isLoading ? <p role="status" className="text-sm text-muted-foreground">Carregando notas...</p>
           : data.length === 0 ? <p className="text-sm text-muted-foreground">Nenhuma nota fiscal registrada.</p>
           : <div className="space-y-2">{data.map((doc) => (

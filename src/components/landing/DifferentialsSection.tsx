@@ -34,7 +34,7 @@ export default function DifferentialsSection() {
               <CardContent className="p-6">
                 <div className="flex items-start justify-between mb-5">
                   <div className="h-12 w-12 rounded-2xl bg-primary/8 flex items-center justify-center group-hover:bg-primary/12 group-hover:scale-105 transition-all duration-300">
-                    <d.icon className="h-5 w-5 text-primary" />
+                    <d.icon className="h-5 w-5 text-primary-text" />
                   </div>
                   <span className="text-3xl font-extrabold text-muted-foreground/[0.06] group-hover:text-primary/[0.08] transition-colors duration-300">{d.num}</span>
                 </div>

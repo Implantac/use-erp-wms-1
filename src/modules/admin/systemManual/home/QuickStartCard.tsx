@@ -14,7 +14,7 @@ export function QuickStartCard() {
     <Card className="mt-8 border-primary/20 bg-gradient-to-br from-primary/5 via-transparent to-transparent">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Rocket className="h-5 w-5 text-primary" /> Início rápido — 5 passos para não travar no primeiro dia
+          <Rocket className="h-5 w-5 text-primary-text" /> Início rápido — 5 passos para não travar no primeiro dia
         </CardTitle>
         <CardDescription>
           Se você acabou de entrar no ERP, faça esta sequência antes de qualquer outra coisa.

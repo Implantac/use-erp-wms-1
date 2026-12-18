@@ -122,7 +122,7 @@ export default function PeriodClosing() {
                   <TableCell>
                     <StatusBadge status={row.status} type="accounting" />
                   </TableCell>
-                  <TableCell className={`text-right font-mono ${row.result >= 0 ? 'text-success' : 'text-destructive'}`}>
+                  <TableCell className={`text-right font-mono ${row.result >= 0 ? 'text-success-text' : 'text-destructive-text'}`}>
                     {formatBRL(row.result)}
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">

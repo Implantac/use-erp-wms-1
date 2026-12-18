@@ -134,7 +134,7 @@ export function CashFlowPanel({ currentBalance }: Props) {
                       <TableCell className="font-mono text-xs">{format(new Date(l.entry_date), 'dd/MM/yy')}</TableCell>
                       <TableCell className="text-sm">{l.description}</TableCell>
                       <TableCell><Badge variant="outline" className="text-[10px]">{l.source}</Badge></TableCell>
-                      <TableCell className={`text-right font-medium ${l.type === 'inflow' ? 'text-success' : 'text-destructive'}`}>
+                      <TableCell className={`text-right font-medium ${l.type === 'inflow' ? 'text-success-text' : 'text-destructive-text'}`}>
                         <span className="flex items-center justify-end gap-1">
                           {l.type === 'inflow' ? <ArrowUpCircle className="h-3 w-3" /> : <ArrowDownCircle className="h-3 w-3" />}
                           {formatBRL(Number(l.amount))}

@@ -147,7 +147,7 @@ export function PluginReviewsDialog({ open, onOpenChange, pluginId, pluginName }
             <div className="max-h-72 overflow-auto space-y-2">
               {isLoading ? (
                 <div className="p-6 flex justify-center">
-                  <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                  <Loader2 className="h-5 w-5 animate-spin text-primary-text" />
                 </div>
               ) : !reviews || reviews.length === 0 ? (
                 <p className="text-sm text-muted-foreground text-center py-6">

@@ -40,7 +40,7 @@ export function LearningCards({ learning }: { learning?: BrainLearning | null })
     <div className="grid gap-4 lg:grid-cols-2">
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-base flex items-center gap-2"><Target className="h-4 w-4 text-primary" /> Calibração da IA</CardTitle>
+          <CardTitle className="text-base flex items-center gap-2"><Target className="h-4 w-4 text-primary-text" /> Calibração da IA</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {learning.calibration.map((c) => (
@@ -60,7 +60,7 @@ export function LearningCards({ learning }: { learning?: BrainLearning | null })
       </Card>
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-base flex items-center gap-2"><Database className="h-4 w-4 text-primary" /> Top memórias do Cérebro</CardTitle>
+          <CardTitle className="text-base flex items-center gap-2"><Database className="h-4 w-4 text-primary-text" /> Top memórias do Cérebro</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {learning.topMemories.length === 0 && <p className="text-sm text-muted-foreground">Sem memórias ainda.</p>}

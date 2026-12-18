@@ -45,7 +45,7 @@ export default function FinancialAlertsPage() {
         <Card>
           <CardContent className="pt-6">
             <p className="text-sm text-muted-foreground">Críticos</p>
-            <p className="text-2xl font-bold text-destructive">{stats.critical}</p>
+            <p className="text-2xl font-bold text-destructive-text">{stats.critical}</p>
           </CardContent>
         </Card>
         <Card>
@@ -78,7 +78,7 @@ export default function FinancialAlertsPage() {
             const Icon = sev.icon;
             return (
               <div key={a.id} className="flex items-start gap-3 p-4 border rounded-lg bg-card">
-                <Icon className={`h-5 w-5 mt-0.5 ${a.severity === 'critical' ? 'text-destructive' : 'text-muted-foreground'}`} />
+                <Icon className={`h-5 w-5 mt-0.5 ${a.severity === 'critical' ? 'text-destructive-text' : 'text-muted-foreground'}`} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="font-semibold">{a.title}</p>

@@ -26,11 +26,11 @@ export function FinancialTab({ clientReceivables, totalReceivable, overdueReceiv
       <div className="grid grid-cols-3 gap-3">
         <div className="rounded-lg border p-3 text-center">
           <p className="text-[10px] text-muted-foreground uppercase">A Receber</p>
-          <p className="text-lg font-bold text-primary">{formatBRL(totalReceivable)}</p>
+          <p className="text-lg font-bold text-primary-text">{formatBRL(totalReceivable)}</p>
         </div>
         <div className="rounded-lg border p-3 text-center">
           <p className="text-[10px] text-muted-foreground uppercase">Vencido</p>
-          <p className={`text-lg font-bold ${overdueReceivable > 0 ? 'text-destructive' : ''}`}>{formatBRL(overdueReceivable)}</p>
+          <p className={`text-lg font-bold ${overdueReceivable > 0 ? 'text-destructive-text' : ''}`}>{formatBRL(overdueReceivable)}</p>
         </div>
         <div className="rounded-lg border p-3 text-center">
           <p className="text-[10px] text-muted-foreground uppercase">Total Títulos</p>
@@ -46,7 +46,7 @@ export function FinancialTab({ clientReceivables, totalReceivable, overdueReceiv
             return (
               <div key={r.id} className={`flex items-center justify-between border rounded-lg px-4 py-2.5 ${isOverdue ? 'border-destructive/30 bg-destructive/5' : ''}`}>
                 <div className="flex items-center gap-3">
-                  <DollarSign className={`h-4 w-4 ${isOverdue ? 'text-destructive' : 'text-muted-foreground'}`} />
+                  <DollarSign className={`h-4 w-4 ${isOverdue ? 'text-destructive-text' : 'text-muted-foreground'}`} />
                   <div>
                     <p className="text-sm font-medium">{r.description}</p>
                     <p className="text-xs text-muted-foreground">

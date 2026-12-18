@@ -101,15 +101,15 @@ export default function PricingSection({ onLogin }: Props) {
                   </Button>
                   <div className="space-y-2 text-sm text-left">
                     <div className="flex items-center gap-2">
-                      <Check className="h-4 w-4 text-success shrink-0" />
+                      <Check className="h-4 w-4 text-success-text shrink-0" />
                       <span className="text-xs">{plan.max_users >= 9999 ? 'Usuários ilimitados' : `Até ${plan.max_users} usuários`}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Check className="h-4 w-4 text-success shrink-0" />
+                      <Check className="h-4 w-4 text-success-text shrink-0" />
                       <span className="text-xs">{plan.max_orders_month >= 9999 ? 'Pedidos ilimitados' : `${plan.max_orders_month} pedidos/mês`}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Check className="h-4 w-4 text-success shrink-0" />
+                      <Check className="h-4 w-4 text-success-text shrink-0" />
                       <span className="text-xs">{plan.storage_mb >= 50000 ? '50 GB' : `${(plan.storage_mb / 1024).toFixed(0)} GB`} armazenamento</span>
                     </div>
                     <div className="border-t border-border/50 pt-2.5 mt-3">
@@ -118,7 +118,7 @@ export default function PricingSection({ onLogin }: Props) {
                         {allModules.map((mod) => (
                           <div key={mod} className="flex items-center gap-1.5 py-0.5">
                             {plan.allowed_modules.includes(mod)
-                              ? <Check className="h-3 w-3 text-success shrink-0" />
+                              ? <Check className="h-3 w-3 text-success-text shrink-0" />
                               : <X className="h-3 w-3 text-muted-foreground/20 shrink-0" />
                             }
                             <span className={cn(

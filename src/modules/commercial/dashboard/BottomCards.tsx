@@ -29,7 +29,7 @@ export function TopRepsCard({ topReps }: { topReps: TopRepItem[] }) {
                         <p className="text-[10px] text-muted-foreground">{rep.orders} pedidos</p>
                       </div>
                     </div>
-                    <span className="text-sm font-semibold text-primary">{formatBRL(rep.total)}</span>
+                    <span className="text-sm font-semibold text-primary-text">{formatBRL(rep.total)}</span>
                   </div>
                   {rep.target > 0 && (
                     <div className="flex items-center gap-2 pl-8">
@@ -63,7 +63,7 @@ export function TopRegionsCard({ regions }: { regions: TopRegionItem[] }) {
                     <p className="text-[10px] text-muted-foreground">{region.count} pedidos</p>
                   </div>
                 </div>
-                <span className="text-sm font-semibold text-primary">{formatBRL(region.total)}</span>
+                <span className="text-sm font-semibold text-primary-text">{formatBRL(region.total)}</span>
               </div>
             ))}
           </div>

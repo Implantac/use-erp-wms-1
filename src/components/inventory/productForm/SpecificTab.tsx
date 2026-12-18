@@ -91,7 +91,7 @@ export function SpecificTab({ form, update, isIndustry, isCommerce, isService }:
                       onClick={() =>
                         update({ multi_ean: form.multi_ean.filter((e) => e !== ean) })
                       }
-                      className="text-muted-foreground hover:text-destructive"
+                      className="text-muted-foreground hover:text-destructive-text"
                     >
                       ×
                     </button>

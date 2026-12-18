@@ -82,7 +82,7 @@ export function ConferenceDetailDialog({ open, onOpenChange, isBlind, items, onS
                 {!isBlind && (
                   <TableCell>
                     {item.status === 'checked' && (
-                      <span className={item.divergence !== 0 ? 'text-destructive font-bold' : 'text-green-600'}>
+                      <span className={item.divergence !== 0 ? 'text-destructive-text font-bold' : 'text-green-600'}>
                         {item.divergence > 0 ? '+' : ''}{item.divergence}
                       </span>
                     )}

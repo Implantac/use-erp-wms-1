@@ -156,7 +156,7 @@ export function BrainDrawer() {
           <div className="flex items-center justify-between gap-2">
             <SheetTitle className="flex items-center gap-2 text-base">
               <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 ring-1 ring-primary/30">
-                <Brain className="h-4 w-4 text-primary" />
+                <Brain className="h-4 w-4 text-primary-text" />
                 <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-background animate-pulse" />
               </span>
               <span>Cérebro Contextual</span>
@@ -184,7 +184,7 @@ export function BrainDrawer() {
                     onClick={() => handleSend(s)}
                     className="text-left text-sm p-3 rounded-lg border bg-card hover:bg-accent/40 hover:border-primary/40 transition-colors"
                   >
-                    <MessageSquare className="inline h-3.5 w-3.5 mr-2 text-primary" />
+                    <MessageSquare className="inline h-3.5 w-3.5 mr-2 text-primary-text" />
                     {s}
                   </button>
                 ))}

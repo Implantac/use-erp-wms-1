@@ -24,7 +24,7 @@ export default function SourcingSelector({ productId, quantity, targetBranchId, 
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 mb-2">
-        <Package className="h-4 w-4 text-primary" />
+        <Package className="h-4 w-4 text-primary-text" />
         <h3 className="text-sm font-bold">Origem do Estoque (Sourcing)</h3>
       </div>
 

@@ -26,7 +26,7 @@ export function DiagnosisSheet({ validationByStep, totalIssues, diagnosisSearch,
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline" size="sm" className={cn('gap-2', totalIssues > 0 ? 'border-warning text-warning-text hover:bg-warning/5' : 'border-success text-success hover:bg-success/5')}>
+        <Button variant="outline" size="sm" className={cn('gap-2', totalIssues > 0 ? 'border-warning text-warning-text hover:bg-warning/5' : 'border-success text-success-text hover:bg-success/5')}>
           <ListChecks className="h-4 w-4" />
           Inconsistências ({totalIssues})
         </Button>
@@ -60,7 +60,7 @@ export function DiagnosisSheet({ validationByStep, totalIssues, diagnosisSearch,
                     <Button variant="ghost" size="sm" onClick={() => setStep(idx)} className="ml-auto text-[10px] h-6">Corrigir</Button>
                   </div>
                   {filteredErrors.map((err, i) => (
-                    <div key={`err-${idx}-${i}`} className="flex gap-2 text-xs text-destructive bg-destructive/5 p-2 rounded-md">
+                    <div key={`err-${idx}-${i}`} className="flex gap-2 text-xs text-destructive-text bg-destructive/5 p-2 rounded-md">
                       <AlertCircle className="h-3 w-3 mt-0.5 shrink-0" />
                       <span><HighlightText text={err} search={diagnosisSearch} /></span>
                     </div>
@@ -83,7 +83,7 @@ export function DiagnosisSheet({ validationByStep, totalIssues, diagnosisSearch,
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 className="h-12 w-12 mx-auto text-success opacity-20" />
+                    <CheckCircle2 className="h-12 w-12 mx-auto text-success-text opacity-20" />
                     <p className="text-sm text-muted-foreground font-medium">Nenhuma inconsistência detectada!</p>
                   </>
                 )}

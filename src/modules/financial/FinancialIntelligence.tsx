@@ -97,7 +97,7 @@ export default function FinancialIntelligence() {
                     {a.predicted_amount != null && (
                       <div className="text-xs mt-2"><span className="text-muted-foreground">Valor projetado: </span><span className="font-mono font-medium">{formatBRL(Number(a.predicted_amount))}</span></div>
                     )}
-                    {a.recommended_action && <div className="text-xs text-primary mt-1">→ {a.recommended_action}</div>}
+                    {a.recommended_action && <div className="text-xs text-primary-text mt-1">→ {a.recommended_action}</div>}
                   </div>
                 </div>
               ))}

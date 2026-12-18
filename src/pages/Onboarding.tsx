@@ -341,7 +341,7 @@ export default function Onboarding() {
   if (checking) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-background">
-        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+        <Loader2 className="h-6 w-6 animate-spin text-primary-text" />
       </div>
     );
   }
@@ -352,7 +352,7 @@ export default function Onboarding() {
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10">
-              <AlertCircle className="h-6 w-6 text-destructive" />
+              <AlertCircle className="h-6 w-6 text-destructive-text" />
             </div>
             <CardTitle>Não foi possível abrir o cadastro</CardTitle>
             <CardDescription>{checkError}</CardDescription>
@@ -376,7 +376,7 @@ export default function Onboarding() {
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-              <CheckCircle2 className="h-6 w-6 text-primary" />
+              <CheckCircle2 className="h-6 w-6 text-primary-text" />
             </div>
             <CardTitle>Empresa criada</CardTitle>
             <CardDescription>{completionWarning}</CardDescription>
@@ -396,7 +396,7 @@ export default function Onboarding() {
       <div className="container mx-auto max-w-3xl px-4">
         <div className="mb-8 text-center">
           <div className="mb-3 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
-            <Rocket className="h-7 w-7 text-primary" />
+            <Rocket className="h-7 w-7 text-primary-text" />
           </div>
           <h1 className="text-3xl font-bold tracking-tight">Bem-vindo! Vamos configurar sua empresa</h1>
           <p className="mt-2 text-muted-foreground">
@@ -543,7 +543,7 @@ export default function Onboarding() {
 
               <div className="rounded-lg border border-primary/20 bg-primary/5 p-4">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary-text" />
                   <div className="text-sm">
                     <p className="font-medium">O que vamos preparar para você:</p>
                     <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted-foreground">

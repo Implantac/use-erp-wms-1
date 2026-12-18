@@ -77,7 +77,7 @@ export function PurchasingDailyQueue() {
         <CardTitle className="text-sm font-bold">Fila do dia — Compras</CardTitle>
         <CardDescription>
           Aprovações pendentes, atrasos e próximas chegadas dos pedidos reais.{' '}
-          <Link to="/compras/pedidos" className="font-bold text-primary underline">
+          <Link to="/compras/pedidos" className="font-bold text-primary-text underline">
             Abrir pedidos
           </Link>
         </CardDescription>
@@ -86,7 +86,7 @@ export function PurchasingDailyQueue() {
         {sections.map((s) => (
           <div key={s.title} className="space-y-2">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
-              <s.icon className="h-4 w-4 text-primary" /> {s.title}
+              <s.icon className="h-4 w-4 text-primary-text" /> {s.title}
             </p>
             {s.rows.length === 0 ? (
               <p className="text-sm text-muted-foreground">{s.empty}</p>

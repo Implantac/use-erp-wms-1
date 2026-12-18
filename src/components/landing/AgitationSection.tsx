@@ -25,7 +25,7 @@ export default function AgitationSection({ onWhatsApp }: Props) {
 
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 leading-tight text-background">
             Cada dia sem integração custa{' '}
-            <span className="text-primary">mais do que você imagina.</span>
+            <span className="text-primary-text">mais do que você imagina.</span>
           </h2>
           <p className="text-sm md:text-base text-background/60 mb-10 max-w-2xl">
             Esses números vêm de empresas reais que operavam com sistemas desconectados antes de adotar uma plataforma integrada.
@@ -35,16 +35,16 @@ export default function AgitationSection({ onWhatsApp }: Props) {
             {impacts.map((item) => (
               <div key={item.value} className="p-5 rounded-2xl bg-background/[0.04] border border-background/[0.08] hover:bg-background/[0.07] hover:border-background/[0.12] transition-all duration-300 group">
                 <div className="h-12 w-12 rounded-2xl bg-primary/15 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
-                  <item.icon className="h-5 w-5 text-primary" />
+                  <item.icon className="h-5 w-5 text-primary-text" />
                 </div>
-                <p className="text-primary font-extrabold text-2xl md:text-3xl mb-1">{item.value}</p>
+                <p className="text-primary-text font-extrabold text-2xl md:text-3xl mb-1">{item.value}</p>
                 <p className="text-sm text-background/70 leading-relaxed">{item.text}</p>
               </div>
             ))}
           </div>
 
           <div className="p-5 md:p-6 rounded-2xl bg-primary/10 border border-primary/20 mb-10">
-            <p className="text-base md:text-lg font-semibold text-primary text-center leading-relaxed">
+            <p className="text-base md:text-lg font-semibold text-primary-text text-center leading-relaxed">
               Empresas sem gestão integrada perdem em média <span className="text-3xl font-extrabold align-middle mx-1">12%</span> do faturamento com ineficiência operacional.
             </p>
           </div>

@@ -366,7 +366,7 @@ export function SectorProgrammingPanel({
                           <ArrowDown className="h-3.5 w-3.5" />
                         </Button>
                         {!slot.started && (
-                          <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive" disabled={busy} onClick={() => void cancelSlot(queue, slot.scheduleId, slot.order.order_number)} title="Cancelar janela">
+                          <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive-text" disabled={busy} onClick={() => void cancelSlot(queue, slot.scheduleId, slot.order.order_number)} title="Cancelar janela">
                             <X className="h-3.5 w-3.5" />
                           </Button>
                         )}

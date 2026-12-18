@@ -120,7 +120,7 @@ export function OrderMaterialReservationPanel({
       <CardContent className="space-y-4">
         {loading ? <p className="text-sm text-muted-foreground">Carregando BOM, lotes e reservas…</p> : null}
         {!loading && bomLines.length === 0 ? (
-          <div className="flex gap-2 rounded-md border border-destructive/40 p-3 text-sm text-destructive">
+          <div className="flex gap-2 rounded-md border border-destructive/40 p-3 text-sm text-destructive-text">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> Cadastre a BOM do produto antes de reservar ou concluir esta OP.
           </div>
         ) : null}
@@ -259,7 +259,7 @@ export function OrderStepProgressPanel({ order, steps, loading, onChanged }: Ste
           {operatorNames.map((name) => <option key={name} value={name} />)}
         </datalist>
         {loading ? <p className="text-sm text-muted-foreground">Carregando etapas…</p> : null}
-        {!loading && steps.length === 0 ? <p className="text-sm text-destructive">Nenhuma etapa foi gerada pelo roteiro. A conclusão permanecerá bloqueada.</p> : null}
+        {!loading && steps.length === 0 ? <p className="text-sm text-destructive-text">Nenhuma etapa foi gerada pelo roteiro. A conclusão permanecerá bloqueada.</p> : null}
         {steps.map((step, index) => {
           const draft = drafts[step.id] ?? { produced: '', rejected: '', operator: '' };
           const busy = submittingId === step.id;

@@ -16,7 +16,7 @@ export function ExecutiveTab({ metrics, period, periodDays }: ExecutiveTabProps)
         <Card>
           <CardContent className="pt-6 text-center space-y-2">
             <p className="text-sm text-muted-foreground">Receita por Hora Trabalhada</p>
-            <p className="text-4xl font-black text-primary">—</p>
+            <p className="text-4xl font-black text-primary-text">—</p>
             <p className="text-xs text-muted-foreground">Não apurada: preços cadastrados não são receita realizada</p>
           </CardContent>
         </Card>

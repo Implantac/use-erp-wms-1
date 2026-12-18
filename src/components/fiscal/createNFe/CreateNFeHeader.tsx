@@ -25,7 +25,7 @@ export function CreateNFeHeader(props: Props) {
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <DialogTitle className="flex items-center gap-2 text-xl font-bold">
-            <div className="bg-primary/10 p-2 rounded-lg text-primary">
+            <div className="bg-primary/10 p-2 rounded-lg text-primary-text">
               <Receipt className="h-5 w-5" />
             </div>
             Emissão de NF-e Profissional

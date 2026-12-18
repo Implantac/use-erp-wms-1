@@ -28,7 +28,7 @@ export function SalesScriptDialog({ open, onOpenChange, scriptClient, salesScrip
               <p className="text-xs font-medium text-muted-foreground mb-1">PONTOS-CHAVE</p>
               <ul className="space-y-1">
                 {salesScript.keyPoints.map((p, i) => (
-                  <li key={i} className="text-sm flex items-start gap-2"><span className="text-primary">•</span>{p}</li>
+                  <li key={i} className="text-sm flex items-start gap-2"><span className="text-primary-text">•</span>{p}</li>
                 ))}
               </ul>
             </div>

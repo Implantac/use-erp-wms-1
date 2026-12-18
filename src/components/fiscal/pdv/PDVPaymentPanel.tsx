@@ -66,7 +66,7 @@ export function PDVPaymentPanel({
           <div className="text-right">
             <span className={cn(
               'text-3xl font-black tabular-nums tracking-tighter transition-all',
-              remaining > 0.001 ? 'text-primary' : 'text-emerald-600 animate-pulse',
+              remaining > 0.001 ? 'text-primary-text' : 'text-emerald-600 animate-pulse',
             )}>
               {remaining > 0.001 ? formatBRL(remaining) : formatBRL(change)}
             </span>
@@ -194,7 +194,7 @@ export function PDVPaymentPanel({
                         <Hash className="h-3 w-3" />
                       </Button>
                     </div>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:bg-destructive/10 rounded-full" onClick={() => onRemoveSplit(s.id)} disabled={s.method === 'pix'} title={s.method === 'pix' ? 'PIX recebido não pode ser removido' : 'Remover pagamento'}>
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive-text hover:bg-destructive/10 rounded-full" onClick={() => onRemoveSplit(s.id)} disabled={s.method === 'pix'} title={s.method === 'pix' ? 'PIX recebido não pode ser removido' : 'Remover pagamento'}>
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>

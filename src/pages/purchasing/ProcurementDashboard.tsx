@@ -85,7 +85,7 @@ export default function ProcurementDashboard() {
         <Card className="lg:col-span-2 border-primary/20 bg-primary/5 shadow-lg overflow-hidden">
           <CardHeader className="bg-primary/10 border-b border-primary/20">
             <div className="flex items-center gap-2">
-              <Package className="h-6 w-6 text-primary" />
+              <Package className="h-6 w-6 text-primary-text" />
               <div>
                 <CardTitle>Sugestões de Ressuprimento</CardTitle>
                 <CardDescription>Produtos que atingiram o ponto de pedido (Reorder Point)</CardDescription>
@@ -122,7 +122,7 @@ export default function ProcurementDashboard() {
                       <div className="flex items-center gap-4">
                         <div className="text-right">
                           <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Sugestão</p>
-                          <p className="font-black text-primary text-lg">{item.suggested_quantity}</p>
+                          <p className="font-black text-primary-text text-lg">{item.suggested_quantity}</p>
                         </div>
                         <Button size="sm" onClick={() => handleCreatePO(item)} className="gap-2">
                           Gerar PO <ArrowRight className="h-3 w-3" />
@@ -139,7 +139,7 @@ export default function ProcurementDashboard() {
         <div className="space-y-6">
           <Card className="border-primary/20 bg-background shadow-md">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2 text-primary font-black uppercase">
+              <CardTitle className="text-lg flex items-center gap-2 text-primary-text font-black uppercase">
                 <CheckCircle2 className="h-5 w-5" /> Regras MRP
               </CardTitle>
             </CardHeader>
@@ -152,7 +152,7 @@ export default function ProcurementDashboard() {
               <div className="p-3 rounded-lg border bg-muted/50 space-y-2">
                 <p className="text-xs font-bold uppercase text-muted-foreground">Próxima Execução</p>
                 <p className="text-sm font-black flex items-center gap-2">
-                  <History className="h-4 w-4 text-primary" /> Hoje às 07:00 UTC
+                  <History className="h-4 w-4 text-primary-text" /> Hoje às 07:00 UTC
                 </p>
               </div>
             </CardContent>

@@ -73,7 +73,7 @@ export default function ClientsPage() {
         <DropdownMenuItem onClick={() => handleOpenForm(client)}>
           <Pencil className="mr-2 h-4 w-4" />Editar
         </DropdownMenuItem>
-        <DropdownMenuItem className="text-destructive" onClick={() => { setSelectedClient(client); setIsDeleteOpen(true); }}>
+        <DropdownMenuItem className="text-destructive-text" onClick={() => { setSelectedClient(client); setIsDeleteOpen(true); }}>
           <Trash2 className="mr-2 h-4 w-4" />Excluir
         </DropdownMenuItem>
       </DropdownMenuContent>

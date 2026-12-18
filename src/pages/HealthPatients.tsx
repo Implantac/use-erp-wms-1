@@ -157,7 +157,7 @@ export default function HealthPatients() {
                           <div className="flex justify-end gap-1">
                             <Button asChild variant="ghost" size="icon"><Link to={`/saude/pacientes/${p.id}`}><ChevronRight className="h-4 w-4" /></Link></Button>
                             <Button variant="ghost" size="icon" onClick={async () => { if (await confirm({ title: 'Excluir paciente?', description: `O paciente ${p.full_name} será excluído.`, confirmLabel: 'Excluir', variant: 'destructive' })) deletePatient.mutate(p.id); }}>
-                              <Trash2 className="h-4 w-4 text-destructive" />
+                              <Trash2 className="h-4 w-4 text-destructive-text" />
                             </Button>
                           </div>
                         </TableCell>

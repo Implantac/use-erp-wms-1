@@ -43,7 +43,7 @@ export function AgentChatCard({ messages, loading, input, setInput, agent, setAg
       <CardHeader className="pb-3 space-y-2">
         <div className="flex items-center justify-between">
           <CardTitle className="text-base flex items-center gap-2" id="agentes-titulo">
-            <Bot className="h-4 w-4 text-primary" aria-hidden="true" /> Agentes especializados
+            <Bot className="h-4 w-4 text-primary-text" aria-hidden="true" /> Agentes especializados
           </CardTitle>
           {messages.length > 0 && (
             <Button variant="ghost" size="sm" onClick={onClear} className="h-7 text-xs" aria-label="Limpar conversa (Ctrl+L)">

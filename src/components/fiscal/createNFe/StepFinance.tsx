@@ -18,7 +18,7 @@ export function StepFinance({ paymentMethod, setPaymentMethod, installments, set
     <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
       <div className="max-w-xl mx-auto space-y-6">
         <div className="text-center space-y-2">
-          <CreditCard className="h-12 w-12 mx-auto text-primary opacity-50" />
+          <CreditCard className="h-12 w-12 mx-auto text-primary-text opacity-50" />
           <h3 className="text-xl font-bold">Condições de Pagamento</h3>
         </div>
 

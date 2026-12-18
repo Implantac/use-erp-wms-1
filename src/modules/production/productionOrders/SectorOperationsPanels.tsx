@@ -503,7 +503,7 @@ export function DyeingProfilePanel({ order, profile, onChanged, bomLines = [] }:
           </div>
         </div>
         {labBlocked && (
-          <p className="text-[11px] font-medium text-destructive">
+          <p className="text-[11px] font-medium text-destructive-text">
             Conclusão da OP bloqueada: a empresa exige aprovação do laboratório e a decisão atual é {labDecisionLabels[profile?.lab_decision ?? 'pending']?.toLowerCase()}.
           </p>
         )}

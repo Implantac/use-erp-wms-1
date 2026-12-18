@@ -18,5 +18,5 @@ export const getAgingBadge = (dueDate: string, status: string, now: Date = new D
   if (days === 0) return null;
   if (days <= 7) return <Badge variant="outline" className="text-warning-text border-warning/30 bg-warning/10 text-xs">{days}d</Badge>;
   if (days <= 30) return <Badge variant="outline" className="text-warning-text border-warning/50 bg-warning/20 text-xs">{days}d</Badge>;
-  return <Badge variant="outline" className="text-destructive border-destructive/30 bg-destructive/5 text-xs">{days}d</Badge>;
+  return <Badge variant="outline" className="text-destructive-text border-destructive/30 bg-destructive/5 text-xs">{days}d</Badge>;
 };

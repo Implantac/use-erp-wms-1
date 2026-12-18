@@ -117,7 +117,7 @@ export function PluginForm({
             }}
             className="font-mono text-xs"
           />
-          {manifestError && <p className="text-xs text-destructive mt-1">{manifestError}</p>}
+          {manifestError && <p className="text-xs text-destructive-text mt-1">{manifestError}</p>}
         </div>
 
         <div>

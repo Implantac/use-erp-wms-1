@@ -67,7 +67,7 @@ export function EmptyState({
     >
       <div
         className={cn(
-          'flex items-center justify-center rounded-2xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-inset ring-primary/20 shadow-elevation-1',
+          'flex items-center justify-center rounded-2xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary-text ring-1 ring-inset ring-primary/20 shadow-elevation-1',
           compact ? 'h-11 w-11' : 'h-16 w-16',
         )}
       >

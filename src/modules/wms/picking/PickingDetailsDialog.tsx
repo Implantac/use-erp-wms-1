@@ -42,7 +42,7 @@ export function PickingDetailsDialog({
             <span className="text-xs text-muted-foreground font-mono">#{selectedOrder?.id?.slice(0, 8)}</span>
           </div>
           <DialogTitle className="text-2xl flex items-center gap-2">
-            <PackageSearch className="h-6 w-6 text-primary" />
+            <PackageSearch className="h-6 w-6 text-primary-text" />
             Picking: {selectedOrder?.orderNumber}
           </DialogTitle>
           <DialogDescription>
@@ -88,7 +88,7 @@ export function PickingDetailsDialog({
                     <div className="absolute top-1/2 left-0 w-full -translate-y-1/2 border-t-2 border-dashed border-primary/30" />
                   </div>
                   <div className="flex flex-col items-center gap-2">
-                    <div className="h-10 w-10 rounded-full bg-card border-2 border-primary/50 flex items-center justify-center text-primary shadow-md">
+                    <div className="h-10 w-10 rounded-full bg-card border-2 border-primary/50 flex items-center justify-center text-primary-text shadow-md">
                       <Box className="h-5 w-5" />
                     </div>
                     <span className="text-[10px] font-bold uppercase">Zona A (A-01-01)</span>
@@ -113,11 +113,11 @@ export function PickingDetailsDialog({
                 <div className="flex items-center justify-between">
                   <div>
                     <h4 className="text-sm font-bold flex items-center gap-2">
-                      <ScanBarcode className="h-4 w-4 text-primary" />
+                      <ScanBarcode className="h-4 w-4 text-primary-text" />
                       Confirmação de Picking
                     </h4>
                     <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-bold mt-0.5">
-                      Próximo: <span className="text-primary">A-01-01</span> • SKU-001
+                      Próximo: <span className="text-primary-text">A-01-01</span> • SKU-001
                     </p>
                   </div>
                   <Badge className="bg-primary hover:bg-primary font-mono">1/12</Badge>

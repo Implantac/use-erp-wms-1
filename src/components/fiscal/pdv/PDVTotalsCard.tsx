@@ -53,7 +53,7 @@ export function PDVTotalsCard({ subtotal, discount, discountType, discountValue,
       <Separator />
       <div className="space-y-0.5">
         <div className="text-muted-foreground font-black text-[10px] uppercase tracking-widest">Total a pagar</div>
-        <div className="text-4xl font-black text-primary tracking-tight tabular-nums leading-none">{formatBRL(total)}</div>
+        <div className="text-4xl font-black text-primary-text tracking-tight tabular-nums leading-none">{formatBRL(total)}</div>
       </div>
     </div>
   );

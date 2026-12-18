@@ -197,7 +197,7 @@ export default function LaborManagement() {
               <Trophy className="h-4 w-4" /> Tarefas/hora
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-3xl font-bold text-primary">
+          <CardContent className="text-3xl font-bold text-primary-text">
             {totals.tasksPerHour}
           </CardContent>
         </Card>
@@ -238,7 +238,7 @@ export default function LaborManagement() {
                     <TableCell className="text-right">
                       {Math.round((s.avgSeconds / 60) * 10) / 10} min
                     </TableCell>
-                    <TableCell className="text-right font-semibold text-primary">
+                    <TableCell className="text-right font-semibold text-primary-text">
                       {s.tasksPerHour}
                     </TableCell>
                     <TableCell>

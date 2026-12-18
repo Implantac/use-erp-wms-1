@@ -54,7 +54,7 @@ export function FiscalKPIs() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{!companyId ? '—' : isError ? '—' : isLoading ? '…' : value?.toLocaleString('pt-BR')}</div>
-            {isError && <p role="alert" className="text-xs text-destructive mt-1">Dados indisponíveis</p>}
+            {isError && <p role="alert" className="text-xs text-destructive-text mt-1">Dados indisponíveis</p>}
           </CardContent>
         </Card>
       ))}

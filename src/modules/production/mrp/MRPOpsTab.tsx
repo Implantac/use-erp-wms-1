@@ -48,7 +48,7 @@ export function MRPOpsTab({ activeOPs, bomLines, coverageByOrder }: Props) {
                       {coverage?.coveragePct !== null && coverage ? (
                         <div className="flex items-center gap-2">
                           <Progress value={coverage.coveragePct} className="h-2 w-16" />
-                          <span className={cn('text-xs font-bold', coverage.ready ? 'text-green-600' : 'text-destructive')}>{Math.round(coverage.coveragePct)}%</span>
+                          <span className={cn('text-xs font-bold', coverage.ready ? 'text-green-600' : 'text-destructive-text')}>{Math.round(coverage.coveragePct)}%</span>
                         </div>
                       ) : <span className="text-xs text-muted-foreground">Não calculável sem BOM</span>}
                     </TableCell>

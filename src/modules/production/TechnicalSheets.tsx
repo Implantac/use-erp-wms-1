@@ -96,7 +96,7 @@ export default function TechnicalSheetsPage() {
                   <TableCell><Badge variant={sh.is_active ? 'default' : 'secondary'}>{sh.is_active ? 'Ativa' : 'Inativa'}</Badge></TableCell>
                   <TableCell className="text-right space-x-1">
                     <Button size="icon" variant="ghost" onClick={() => openEdit(sh)}><Pencil className="h-4 w-4" /></Button>
-                    <Button size="icon" variant="ghost" onClick={() => remove(sh.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                    <Button size="icon" variant="ghost" onClick={() => remove(sh.id)}><Trash2 className="h-4 w-4 text-destructive-text" /></Button>
                   </TableCell>
                 </TableRow>
               ))}
@@ -124,7 +124,7 @@ export default function TechnicalSheetsPage() {
                 <Input placeholder="Nome" value={st.name} onChange={e => { const ns = [...steps]; ns[i].name = e.target.value; setSteps(ns); }} />
                 <Input type="number" placeholder="Tempo (min)" value={st.time_minutes} onChange={e => { const ns = [...steps]; ns[i].time_minutes = +e.target.value; setSteps(ns); }} />
                 <Input placeholder="Setor" value={st.sector} onChange={e => { const ns = [...steps]; ns[i].sector = e.target.value; setSteps(ns); }} />
-                <Button size="icon" variant="ghost" onClick={() => setSteps(s => s.filter((_, j) => j !== i))}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                <Button size="icon" variant="ghost" onClick={() => setSteps(s => s.filter((_, j) => j !== i))}><Trash2 className="h-4 w-4 text-destructive-text" /></Button>
               </div>
             ))}
             <p className="text-xs text-muted-foreground">Tempo total: {totalTime} min</p>
@@ -140,7 +140,7 @@ export default function TechnicalSheetsPage() {
                 <Input type="number" placeholder="Qtd" value={m.quantity} onChange={e => { const nm = [...materials]; nm[i].quantity = +e.target.value; setMaterials(nm); }} />
                 <Input placeholder="Unid" value={m.unit} onChange={e => { const nm = [...materials]; nm[i].unit = e.target.value; setMaterials(nm); }} />
                 <Input type="number" placeholder="Custo" value={m.unit_cost} onChange={e => { const nm = [...materials]; nm[i].unit_cost = +e.target.value; setMaterials(nm); }} />
-                <Button size="icon" variant="ghost" onClick={() => setMaterials(s => s.filter((_, j) => j !== i))}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                <Button size="icon" variant="ghost" onClick={() => setMaterials(s => s.filter((_, j) => j !== i))}><Trash2 className="h-4 w-4 text-destructive-text" /></Button>
               </div>
             ))}
             <p className="text-xs text-muted-foreground">Custo material total: R$ {totalMaterialCost.toFixed(2)}</p>

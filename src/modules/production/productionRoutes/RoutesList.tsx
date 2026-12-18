@@ -45,7 +45,7 @@ export function RoutesList({ loading, routes, search, selectedRoute, onSelect, o
             <div className="flex items-start justify-between">
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="font-mono text-sm font-bold text-primary">{r.code}</span>
+                  <span className="font-mono text-sm font-bold text-primary-text">{r.code}</span>
                   <Badge variant="outline" className="text-[10px] h-5">v{r.version}</Badge>
                   {!r.is_active && <Badge variant="destructive" className="text-[10px] h-5">Inativa</Badge>}
                 </div>
@@ -56,7 +56,7 @@ export function RoutesList({ loading, routes, search, selectedRoute, onSelect, o
               </div>
               <div className="flex gap-1 shrink-0 ml-2">
                 <Button variant="ghost" size="icon" className="h-7 w-7" onClick={e => { e.stopPropagation(); onEdit(r); }}><Pencil className="h-3.5 w-3.5" /></Button>
-                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={e => { e.stopPropagation(); onDelete(r.id); }}><Trash2 className="h-3.5 w-3.5 text-destructive" /></Button>
+                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={e => { e.stopPropagation(); onDelete(r.id); }}><Trash2 className="h-3.5 w-3.5 text-destructive-text" /></Button>
               </div>
             </div>
           </CardContent>

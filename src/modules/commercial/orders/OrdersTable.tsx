@@ -35,7 +35,7 @@ export function OrdersTable({
   const columns: Column<DbOrder>[] = [
     {
       key: 'number', label: 'Pedido', sortable: true,
-      render: (v) => <span className="font-mono font-semibold text-primary">{v as string}</span>,
+      render: (v) => <span className="font-mono font-semibold text-primary-text">{v as string}</span>,
     },
     {
       key: 'client_name', label: 'Cliente', sortable: true,
@@ -90,7 +90,7 @@ export function OrdersTable({
             disabled={isDeletePending}
           >
             {isDeletePending && selectedOrder?.id === order.id ? (
-              <Loader2 className="h-4 w-4 animate-spin text-primary" />
+              <Loader2 className="h-4 w-4 animate-spin text-primary-text" />
             ) : (
               <MoreHorizontal className="h-4 w-4" />
             )}
@@ -107,7 +107,7 @@ export function OrdersTable({
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => onAdvance(order)} disabled={isDeletePending || isAdvancePending}>
-                <ArrowRight className="mr-2 h-4 w-4 text-primary" />
+                <ArrowRight className="mr-2 h-4 w-4 text-primary-text" />
                 Avançar para {getOrderStatusLabel(nextStatus as OrderStatus)}
               </DropdownMenuItem>
             </>
@@ -115,10 +115,10 @@ export function OrdersTable({
           {order.status !== 'cancelled' && order.status !== 'delivered' && (
             <>
               <DropdownMenuSeparator />
-              <DropdownMenuItem className="text-destructive" onClick={() => onAskDelete(order)} disabled={isDeletePending}>
+              <DropdownMenuItem className="text-destructive-text" onClick={() => onAskDelete(order)} disabled={isDeletePending}>
                 <Trash2 className="mr-2 h-4 w-4" />Excluir Pedido
               </DropdownMenuItem>
-              <DropdownMenuItem className="text-destructive" onClick={() => onAskCancel(order)} disabled={isDeletePending}>
+              <DropdownMenuItem className="text-destructive-text" onClick={() => onAskCancel(order)} disabled={isDeletePending}>
                 <XCircle className="mr-2 h-4 w-4" />Cancelar Pedido
               </DropdownMenuItem>
             </>

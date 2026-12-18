@@ -65,7 +65,7 @@ export function WipPanel({
       </CardHeader>
       <CardContent className="space-y-4">
         {loadError ? (
-          <p role="alert" className="text-sm text-destructive">Falha ao carregar as etapas das OPs; o WIP por etapa não pôde ser montado.</p>
+          <p role="alert" className="text-sm text-destructive-text">Falha ao carregar as etapas das OPs; o WIP por etapa não pôde ser montado.</p>
         ) : panel.totalOpen === 0 ? (
           <p className="text-sm text-muted-foreground">Nenhuma OP aberta de {noun} neste momento.</p>
         ) : (

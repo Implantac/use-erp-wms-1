@@ -93,8 +93,8 @@ export default function ReplenishmentPage() {
                       <p className="text-sm font-medium">{task.productName}</p>
                       <div className="flex items-center gap-2 text-sm bg-muted/50 rounded-md p-2">
                         <span className="font-mono text-xs">{task.sourceLocationCode || '?'}</span>
-                        <ArrowRight className="h-3 w-3 text-primary" />
-                        <span className="text-primary font-medium font-mono text-xs">{task.targetLocationCode || '?'}</span>
+                        <ArrowRight className="h-3 w-3 text-primary-text" />
+                        <span className="text-primary-text font-medium font-mono text-xs">{task.targetLocationCode || '?'}</span>
                       </div>
                       <div>
                         <div className="flex justify-between text-sm mb-1">

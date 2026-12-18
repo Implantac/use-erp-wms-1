@@ -47,7 +47,7 @@ export default function MetadataConfigurator() {
                 key={e.id}
                 onClick={() => setSelectedId(e.id)}
                 className={`w-full rounded-md px-3 py-2 text-left text-sm transition ${
-                  selectedId === e.id ? "bg-primary/10 text-primary" : "hover:bg-muted"
+                  selectedId === e.id ? "bg-primary/10 text-primary-text" : "hover:bg-muted"
                 }`}
               >
                 <div className="font-medium">{e.label}</div>

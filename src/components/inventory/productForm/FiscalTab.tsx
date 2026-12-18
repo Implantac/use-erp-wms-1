@@ -26,7 +26,7 @@ export function FiscalTab({ form, update, isService, ncmError, gtinError }: Prop
             aria-invalid={!isService && !!ncmError}
           />
           {!isService && ncmError && (
-            <p className="text-xs text-destructive flex items-center gap-1">
+            <p className="text-xs text-destructive-text flex items-center gap-1">
               <AlertCircle className="h-3 w-3" /> {ncmError}
             </p>
           )}
@@ -43,7 +43,7 @@ export function FiscalTab({ form, update, isService, ncmError, gtinError }: Prop
           <Label>GTIN</Label>
           <Input value={form.gtin} onChange={(e) => update({ gtin: e.target.value })} aria-invalid={!!gtinError} />
           {gtinError && (
-            <p className="text-xs text-destructive flex items-center gap-1">
+            <p className="text-xs text-destructive-text flex items-center gap-1">
               <AlertCircle className="h-3 w-3" /> {gtinError}
             </p>
           )}

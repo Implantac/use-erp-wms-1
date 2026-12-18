@@ -9,7 +9,7 @@ export function RankingTab({ performances }: { performances: RepPerformance[] })
     <Card>
       <CardHeader>
         <CardTitle className="text-sm font-medium flex items-center gap-2">
-          <Trophy className="h-4 w-4 text-primary" /> Ranking de Vendedores
+          <Trophy className="h-4 w-4 text-primary-text" /> Ranking de Vendedores
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -25,7 +25,7 @@ export function RankingTab({ performances }: { performances: RepPerformance[] })
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium truncate">{p.repName}</span>
-                    <span className="text-sm font-bold text-primary">{formatBRL(p.totalSales)}</span>
+                    <span className="text-sm font-bold text-primary-text">{formatBRL(p.totalSales)}</span>
                   </div>
                   <div className="flex items-center gap-3 mt-1 text-[10px] text-muted-foreground">
                     <span>{p.ordersCount} pedidos</span>

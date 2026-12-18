@@ -88,7 +88,7 @@ export function AIInsightPanel({ entityKey, value, delta, goal, horizon = "month
     <div className="space-y-4 text-sm">
       <header className="flex items-start gap-3">
         <div className="mt-0.5 p-2 rounded-lg bg-primary/10">
-          <Brain className="h-4 w-4 text-primary" />
+          <Brain className="h-4 w-4 text-primary-text" />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
@@ -140,7 +140,7 @@ export function AIInsightPanel({ entityKey, value, delta, goal, horizon = "month
           <ul className="space-y-1.5">
             {insight.action_plan.map((step, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="mt-0.5 h-4 w-4 rounded-full bg-primary/10 text-primary text-[10px] font-semibold flex items-center justify-center">
+                <span className="mt-0.5 h-4 w-4 rounded-full bg-primary/10 text-primary-text text-[10px] font-semibold flex items-center justify-center">
                   {i + 1}
                 </span>
                 <div className="flex-1">

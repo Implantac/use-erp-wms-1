@@ -202,7 +202,7 @@ export default function ExecutiveDashboard() {
               <CardContent className="p-4">
                 <div className="flex items-start justify-between mb-1">
                   <div className="flex items-center gap-2">
-                    <Flame className="h-4 w-4 text-destructive" aria-hidden="true" />
+                    <Flame className="h-4 w-4 text-destructive-text" aria-hidden="true" />
                     <p className="text-sm font-medium">{alert.title}</p>
                   </div>
                   <Badge className={cn('text-[10px]', severityColor[alert.severity])} aria-label={`Severidade ${alert.severity}`}>{alert.severity}</Badge>
@@ -218,7 +218,7 @@ export default function ExecutiveDashboard() {
       <Card className="border-l-4 border-l-primary hover-lift">
         <CardContent className="p-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <ShieldAlert className="h-5 w-5 text-primary" />
+            <ShieldAlert className="h-5 w-5 text-primary-text" />
             <div>
               <p className="text-sm font-semibold">Auditoria de Segurança</p>
               <p className="text-xs text-muted-foreground">
@@ -281,7 +281,7 @@ export default function ExecutiveDashboard() {
                     <CardHeader className="pb-2">
                       <div className="flex items-start justify-between">
                         <div className="flex items-center gap-2">
-                          <Icon className="h-4 w-4 text-primary" />
+                          <Icon className="h-4 w-4 text-primary-text" />
                           <CardTitle className="text-sm">{ins.title}</CardTitle>
                         </div>
                         <Badge className={cn('text-[10px]', severityColor[ins.severity] || severityColor.medium)}>{ins.severity}</Badge>
@@ -294,7 +294,7 @@ export default function ExecutiveDashboard() {
                           <p className="text-xs font-medium text-foreground/80">💡 {ins.explanation}</p>
                         </div>
                       )}
-                      {ins.impact_estimate && <p className="text-xs text-primary font-medium">📊 Impacto: {ins.impact_estimate}</p>}
+                      {ins.impact_estimate && <p className="text-xs text-primary-text font-medium">📊 Impacto: {ins.impact_estimate}</p>}
                       {ins.recommended_actions?.length > 0 && (
                         <div className="space-y-1">
                           <p className="text-xs font-medium">Ações recomendadas:</p>

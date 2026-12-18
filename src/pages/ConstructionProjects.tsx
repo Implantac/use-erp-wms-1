@@ -129,7 +129,7 @@ export default function ConstructionProjects() {
     <div className="container mx-auto space-y-6 py-8">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <HardHat className="h-7 w-7 text-primary" />
+          <HardHat className="h-7 w-7 text-primary-text" />
           <div>
             <h1 className="text-2xl font-bold">Obras</h1>
             <p className="text-sm text-muted-foreground">Vertical Construção • Projetos, orçamentos e medições</p>

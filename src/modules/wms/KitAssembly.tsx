@@ -17,7 +17,7 @@ export default function KitAssembly() {
       <header className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            <Package className="h-6 w-6 text-primary" /> Montagem de Kits (VAS)
+            <Package className="h-6 w-6 text-primary-text" /> Montagem de Kits (VAS)
           </h1>
           <p className="text-muted-foreground">
             Cadastre kits com seus componentes e execute montagens consumindo estoque por tenant.

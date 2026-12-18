@@ -9,7 +9,7 @@ export function FaqTab({ manual }: { manual: ModuleManual }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <HelpCircle className="h-4 w-4 text-primary" /> Perguntas frequentes
+            <HelpCircle className="h-4 w-4 text-primary-text" /> Perguntas frequentes
           </CardTitle>
         </CardHeader>
         <CardContent>

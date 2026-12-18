@@ -52,7 +52,7 @@ export function PluginVersionDialog({
           <div className="border rounded divide-y max-h-80 overflow-auto">
             {isLoading ? (
               <div className="p-6 flex justify-center">
-                <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                <Loader2 className="h-5 w-5 animate-spin text-primary-text" />
               </div>
             ) : !versions || versions.length === 0 ? (
               <div className="p-6 text-center text-sm text-muted-foreground">

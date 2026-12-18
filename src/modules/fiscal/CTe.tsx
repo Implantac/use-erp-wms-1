@@ -83,7 +83,7 @@ export default function CTePage() {
               <DialogHeader className="border-b px-8 py-6 bg-muted/30">
                 <div className="space-y-1">
                   <DialogTitle className="flex items-center gap-2 text-xl font-bold">
-                    <div className="bg-primary/10 p-2 rounded-lg text-primary"><Truck className="h-5 w-5" /></div>
+                    <div className="bg-primary/10 p-2 rounded-lg text-primary-text"><Truck className="h-5 w-5" /></div>
                     Emissão de CT-e Rodoviário
                   </DialogTitle>
                   <DialogDescription>Conhecimento de Transporte Eletrônico guiado</DialogDescription>
@@ -151,7 +151,7 @@ export default function CTePage() {
 
       <div className="grid gap-4 md:grid-cols-3 mb-4">
         <Card><CardHeader><CardTitle className="text-sm text-muted-foreground">Total CT-e</CardTitle></CardHeader><CardContent className="text-2xl font-bold">{ctes.length}</CardContent></Card>
-        <Card><CardHeader><CardTitle className="text-sm text-muted-foreground">Autorizados</CardTitle></CardHeader><CardContent className="text-2xl font-bold text-success">{totals.authorized}</CardContent></Card>
+        <Card><CardHeader><CardTitle className="text-sm text-muted-foreground">Autorizados</CardTitle></CardHeader><CardContent className="text-2xl font-bold text-success-text">{totals.authorized}</CardContent></Card>
         <Card><CardHeader><CardTitle className="text-sm text-muted-foreground">Valor Total Frete</CardTitle></CardHeader><CardContent className="text-2xl font-bold">{formatBRL(totals.total)}</CardContent></Card>
       </div>
 

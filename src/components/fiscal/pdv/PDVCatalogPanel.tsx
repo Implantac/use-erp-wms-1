@@ -65,7 +65,7 @@ export const PDVCatalogPanel = forwardRef<HTMLDivElement, PDVCatalogPanelProps>(
               className={cn(
                 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-all',
                 inputMode === key
-                  ? 'bg-background shadow-lg shadow-primary/10 text-primary scale-105'
+                  ? 'bg-background shadow-lg shadow-primary/10 text-primary-text scale-105'
                   : 'text-muted-foreground hover:text-foreground hover:bg-background/40',
               )}
             >
@@ -83,7 +83,7 @@ export const PDVCatalogPanel = forwardRef<HTMLDivElement, PDVCatalogPanelProps>(
                       onClick={() => onChangeViewMode('grid')}
                       className={cn(
                         'p-2 rounded-lg transition-all',
-                        viewMode === 'grid' ? 'bg-background shadow-md text-primary' : 'text-muted-foreground hover:text-foreground'
+                        viewMode === 'grid' ? 'bg-background shadow-md text-primary-text' : 'text-muted-foreground hover:text-foreground'
                       )}
                     >
                       <Grid className="h-4 w-4" />
@@ -97,7 +97,7 @@ export const PDVCatalogPanel = forwardRef<HTMLDivElement, PDVCatalogPanelProps>(
                       onClick={() => onChangeViewMode('list')}
                       className={cn(
                         'p-2 rounded-lg transition-all',
-                        viewMode === 'list' ? 'bg-background shadow-md text-primary' : 'text-muted-foreground hover:text-foreground'
+                        viewMode === 'list' ? 'bg-background shadow-md text-primary-text' : 'text-muted-foreground hover:text-foreground'
                       )}
                     >
                       <List className="h-4 w-4" />
@@ -108,7 +108,7 @@ export const PDVCatalogPanel = forwardRef<HTMLDivElement, PDVCatalogPanelProps>(
               </TooltipProvider>
             </div>
           )}
-          <Badge variant="outline" className="gap-2 h-9 px-4 rounded-xl border-primary/20 bg-primary/5 text-primary font-black uppercase tracking-[0.15em] text-[10px]">
+          <Badge variant="outline" className="gap-2 h-9 px-4 rounded-xl border-primary/20 bg-primary/5 text-primary-text font-black uppercase tracking-[0.15em] text-[10px]">
             <Package className="h-3.5 w-3.5" /> {productsCount} itens ativos
           </Badge>
         </div>
@@ -120,7 +120,7 @@ export const PDVCatalogPanel = forwardRef<HTMLDivElement, PDVCatalogPanelProps>(
           <div className="relative group">
             <div className={cn(
               "absolute left-4 top-1/2 -translate-y-1/2 transition-all duration-300",
-              inputMode === 'search' ? "text-muted-foreground group-focus-within:text-primary group-focus-within:scale-110" : "text-primary animate-pulse"
+              inputMode === 'search' ? "text-muted-foreground group-focus-within:text-primary-text group-focus-within:scale-110" : "text-primary-text animate-pulse"
             )}>
               {inputMode === 'search' ? <Search className="h-6 w-6" /> : <ScanLine className="h-6 w-6" />}
             </div>
@@ -135,7 +135,7 @@ export const PDVCatalogPanel = forwardRef<HTMLDivElement, PDVCatalogPanelProps>(
               autoComplete="off"
             />
             {inputMode === 'scanner' && (
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] text-primary font-black uppercase tracking-[0.2em] bg-primary/10 px-3 py-1.5 rounded-lg border border-primary/20 animate-bounce">Aguardando Bip</div>
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] text-primary-text font-black uppercase tracking-[0.2em] bg-primary/10 px-3 py-1.5 rounded-lg border border-primary/20 animate-bounce">Aguardando Bip</div>
             )}
           </div>
         ) : (
@@ -204,7 +204,7 @@ export const PDVCatalogPanel = forwardRef<HTMLDivElement, PDVCatalogPanelProps>(
               <div className="w-8 h-px bg-muted-foreground/20" />
             </h3>
             {isLoading && (
-              <div className="flex items-center gap-2 text-[10px] text-primary font-black animate-pulse uppercase">
+              <div className="flex items-center gap-2 text-[10px] text-primary-text font-black animate-pulse uppercase">
                 <div className="h-1.5 w-1.5 rounded-full bg-primary" /> Sincronizando...
               </div>
             )}
@@ -246,7 +246,7 @@ export const PDVCatalogPanel = forwardRef<HTMLDivElement, PDVCatalogPanelProps>(
                     <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                   
-                  <div className="font-black text-xs line-clamp-2 leading-tight mb-1 min-h-[2.2rem] group-hover:text-primary transition-colors tracking-tight uppercase">
+                  <div className="font-black text-xs line-clamp-2 leading-tight mb-1 min-h-[2.2rem] group-hover:text-primary-text transition-colors tracking-tight uppercase">
                     {p.name}
                   </div>
                   
@@ -267,11 +267,11 @@ export const PDVCatalogPanel = forwardRef<HTMLDivElement, PDVCatalogPanelProps>(
                   <div className="mt-auto pt-3 border-t border-dashed border-primary/10 flex items-center justify-between">
                     <div className="flex flex-col">
                       <span className="text-[8px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1">Preço Unit.</span>
-                      <div className="text-base font-black text-primary tabular-nums leading-none tracking-tighter">
+                      <div className="text-base font-black text-primary-text tabular-nums leading-none tracking-tighter">
                         {formatBRL(p.sale_price)}
                       </div>
                     </div>
-                    <Badge className="bg-primary/5 hover:bg-primary/10 text-primary border-primary/20 text-[9px] font-black uppercase px-2 py-0.5 shadow-sm">
+                    <Badge className="bg-primary/5 hover:bg-primary/10 text-primary-text border-primary/20 text-[9px] font-black uppercase px-2 py-0.5 shadow-sm">
                       {p.unit}
                     </Badge>
                   </div>
@@ -296,7 +296,7 @@ export const PDVCatalogPanel = forwardRef<HTMLDivElement, PDVCatalogPanelProps>(
                     )}
                   </div>
                   <div className="flex-1 text-left min-w-0">
-                    <div className="font-black text-sm truncate uppercase tracking-tight group-hover:text-primary transition-colors">{p.name}</div>
+                    <div className="font-black text-sm truncate uppercase tracking-tight group-hover:text-primary-text transition-colors">{p.name}</div>
                     <div className="flex items-center gap-2 mt-0.5">
                       <span className="text-[10px] text-muted-foreground font-black tracking-widest bg-muted/50 px-1.5 rounded-md">{p.code}</span>
                       <span className="text-[9px] text-muted-foreground/60 font-bold uppercase">• Estoque Mínimo: {p.min_stock || 0}</span>
@@ -304,7 +304,7 @@ export const PDVCatalogPanel = forwardRef<HTMLDivElement, PDVCatalogPanelProps>(
                   </div>
                   <div className="text-right shrink-0 px-4 border-l border-primary/5">
                     <div className="text-[8px] font-black uppercase text-muted-foreground tracking-widest mb-1">Valor Venda</div>
-                    <div className="text-base font-black text-primary tabular-nums leading-none tracking-tight">{formatBRL(p.sale_price)}</div>
+                    <div className="text-base font-black text-primary-text tabular-nums leading-none tracking-tight">{formatBRL(p.sale_price)}</div>
                     <div className="text-[9px] font-black uppercase text-muted-foreground/60 mt-0.5">{p.unit}</div>
                   </div>
                   <div className="opacity-0 group-hover:opacity-100 transition-all transform translate-x-2 group-hover:translate-x-0 bg-primary p-2 rounded-xl text-primary-foreground shadow-lg shadow-primary/20">

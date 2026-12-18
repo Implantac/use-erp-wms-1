@@ -9,7 +9,7 @@ export function RisksList({ risks }: { risks: CEORisk[] }) {
   return (
     <div>
       <h4 className="text-sm font-semibold mb-2 flex items-center gap-2">
-        <AlertTriangle className="h-4 w-4 text-destructive" /> Riscos detectados ({risks.length})
+        <AlertTriangle className="h-4 w-4 text-destructive-text" /> Riscos detectados ({risks.length})
       </h4>
       <div className="space-y-2">
         {risks.map((r, i) => (
@@ -31,7 +31,7 @@ export function PlanList({ plan }: { plan: CEOPlanItem[] }) {
   return (
     <div>
       <h4 className="text-sm font-semibold mb-2 flex items-center gap-2">
-        <Target className="h-4 w-4 text-primary" /> Plano de crescimento
+        <Target className="h-4 w-4 text-primary-text" /> Plano de crescimento
       </h4>
       <ul className="space-y-1.5">
         {plan.map((p, i) => (

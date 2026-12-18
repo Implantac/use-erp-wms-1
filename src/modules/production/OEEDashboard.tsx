@@ -14,7 +14,7 @@ export default function OEEDashboard() {
       {!currentCompany ? <p role="alert">Selecione uma empresa para consultar OEE.</p> : isLoading ? (
         <p>Consultando registros...</p>
       ) : error ? (
-        <p role="alert" className="text-destructive">Falha ao consultar OEE. Nenhum índice pode ser confirmado. <Button variant="outline" onClick={() => void refetch()}>Tentar novamente</Button></p>
+        <p role="alert" className="text-destructive-text">Falha ao consultar OEE. Nenhum índice pode ser confirmado. <Button variant="outline" onClick={() => void refetch()}>Tentar novamente</Button></p>
       ) : (
         <Card><CardHeader><CardTitle>Últimos registros da empresa ({metrics?.length ?? 0})</CardTitle></CardHeader>
           <CardContent className="space-y-3 text-sm">

@@ -85,7 +85,7 @@ export default function NFeCertificate() {
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle className="flex items-center gap-2">
-                  <ShieldCheck className={cn("h-5 w-5", active ? "text-primary" : "text-muted-foreground")} />
+                  <ShieldCheck className={cn("h-5 w-5", active ? "text-primary-text" : "text-muted-foreground")} />
                   Certificado A1 Ativo
                 </CardTitle>
                 <CardDescription>Status de validade e criptografia do emissor</CardDescription>

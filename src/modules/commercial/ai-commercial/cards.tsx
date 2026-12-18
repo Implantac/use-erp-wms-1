@@ -15,7 +15,7 @@ export function DailyActionCard({ action, onComplete }: { action: AIDailyAction;
     <Card className={isDone ? 'opacity-60' : ''}>
       <CardContent className="p-4 flex items-start gap-3">
         <div className={`p-2 rounded-lg ${isDone ? 'bg-muted' : action.priority <= 2 ? 'bg-red-100 dark:bg-red-900/20' : 'bg-primary/10'}`}>
-          <Icon className={`h-4 w-4 ${isDone ? 'text-muted-foreground' : action.priority <= 2 ? 'text-red-500' : 'text-primary'}`} />
+          <Icon className={`h-4 w-4 ${isDone ? 'text-muted-foreground' : action.priority <= 2 ? 'text-red-500' : 'text-primary-text'}`} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
@@ -31,7 +31,7 @@ export function DailyActionCard({ action, onComplete }: { action: AIDailyAction;
             <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
               <Phone className="h-3 w-3" />
               <span>{action.clients.cellphone || action.clients.phone}</span>
-              {action.estimated_value > 0 && <span className="text-primary font-medium">{formatBRL(action.estimated_value)}</span>}
+              {action.estimated_value > 0 && <span className="text-primary-text font-medium">{formatBRL(action.estimated_value)}</span>}
             </div>
           )}
         </div>
@@ -89,7 +89,7 @@ export function RecommendationCard({ rec, onAct }: { rec: AIRecommendation; onAc
     <Card>
       <CardContent className="p-4">
         <div className="flex items-start gap-3">
-          <Sparkles className="h-4 w-4 text-primary mt-0.5" />
+          <Sparkles className="h-4 w-4 text-primary-text mt-0.5" />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1 flex-wrap">
               <span className="font-medium text-sm">{rec.title}</span>
@@ -125,7 +125,7 @@ export function PredictionCard({ prediction }: { prediction: AIPrediction }) {
     <Card>
       <CardContent className="p-4">
         <div className="flex items-start gap-3">
-          <Target className="h-4 w-4 text-primary mt-0.5" />
+          <Target className="h-4 w-4 text-primary-text mt-0.5" />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1 flex-wrap">
               <span className="font-medium text-sm">{prediction.sales_funnel?.title || prediction.clients?.name || 'Oportunidade'}</span>
@@ -147,7 +147,7 @@ export function PredictionCard({ prediction }: { prediction: AIPrediction }) {
               )}
             </div>
             {prediction.recommended_action && (
-              <p className="text-xs text-primary font-medium mt-1">→ {prediction.recommended_action}</p>
+              <p className="text-xs text-primary-text font-medium mt-1">→ {prediction.recommended_action}</p>
             )}
             {prediction.explanation && (
               <p className="text-xs text-muted-foreground/70 mt-1 italic border-l-2 border-primary/30 pl-2">💡 {prediction.explanation}</p>
@@ -181,7 +181,7 @@ export function InsightCard({ insight, onDismiss }: { insight: AIInsight; onDism
             {insight.suggested_actions?.length > 0 && (
               <div className="mt-2 space-y-1">
                 {insight.suggested_actions.map((action: string, i: number) => (
-                  <div key={i} className="flex items-center gap-1 text-xs text-primary">
+                  <div key={i} className="flex items-center gap-1 text-xs text-primary-text">
                     <ArrowRight className="h-3 w-3" />{action}
                   </div>
                 ))}

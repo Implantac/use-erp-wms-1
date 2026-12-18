@@ -18,19 +18,19 @@ export function IoTKPICards({ connectedCount, totalMachines, runningCount, alert
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
       <Card className="border-l-4 border-l-success">
         <CardContent className="p-3 flex items-center gap-2">
-          <Wifi className="h-5 w-5 text-success" />
+          <Wifi className="h-5 w-5 text-success-text" />
           <div><p className="text-xs text-muted-foreground">Conectadas</p><p className="text-lg font-bold">{connectedCount}/{totalMachines}</p></div>
         </CardContent>
       </Card>
       <Card className="border-l-4 border-l-primary">
         <CardContent className="p-3 flex items-center gap-2">
-          <Activity className="h-5 w-5 text-primary" />
+          <Activity className="h-5 w-5 text-primary-text" />
           <div><p className="text-xs text-muted-foreground">Operando</p><p className="text-lg font-bold">{runningCount}</p></div>
         </CardContent>
       </Card>
       <Card className={cn('border-l-4', alertCount > 0 ? 'border-l-warning' : 'border-l-success')}>
         <CardContent className="p-3 flex items-center gap-2">
-          <ShieldAlert className={cn('h-5 w-5', alertCount > 0 ? 'text-warning-text' : 'text-success')} />
+          <ShieldAlert className={cn('h-5 w-5', alertCount > 0 ? 'text-warning-text' : 'text-success-text')} />
           <div><p className="text-xs text-muted-foreground">Alertas Preditivos</p><p className="text-lg font-bold">{alertCount}</p></div>
         </CardContent>
       </Card>

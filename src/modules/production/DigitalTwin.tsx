@@ -184,11 +184,11 @@ export default function DigitalTwinPage() {
               <CardContent className="space-y-3">
                 <div className="flex justify-between"><span className="text-muted-foreground">Peças pendentes</span><span className="font-bold">{formatNumber(simTotalPendingQty)}</span></div>
                 <div className="flex justify-between"><span className="text-muted-foreground">Tempo estimado</span><span className="font-bold">{(simTotalPendingMinutes / 60).toFixed(0)}h</span></div>
-                <div className="flex justify-between"><span className="text-muted-foreground">Dias para concluir</span><span className={cn('font-bold', simDaysToComplete > daysToComplete + 5 ? 'text-destructive' : '')}>{simDaysToComplete} dias</span></div>
+                <div className="flex justify-between"><span className="text-muted-foreground">Dias para concluir</span><span className={cn('font-bold', simDaysToComplete > daysToComplete + 5 ? 'text-destructive-text' : '')}>{simDaysToComplete} dias</span></div>
                 <div className="flex justify-between"><span className="text-muted-foreground">Previsão</span><span className="font-bold">{format(simCompletionDate, 'dd/MM/yyyy')}</span></div>
                 {simNewOrders > 0 && (
                   <div className="pt-2 border-t space-y-2">
-                    <div className="flex justify-between"><span className="text-muted-foreground">Impacto</span><span className={cn('font-bold', simDaysToComplete - daysToComplete > 0 ? 'text-warning-text' : 'text-success')}>+{simDaysToComplete - daysToComplete} dias</span></div>
+                    <div className="flex justify-between"><span className="text-muted-foreground">Impacto</span><span className={cn('font-bold', simDaysToComplete - daysToComplete > 0 ? 'text-warning-text' : 'text-success-text')}>+{simDaysToComplete - daysToComplete} dias</span></div>
                     <div className="flex justify-between"><span className="text-muted-foreground">Utilização Mensal</span><span className="font-bold">{capacityUtilization.toFixed(0)}%</span></div>
                     <Progress value={capacityUtilization} className={cn('h-2', capacityUtilization > 90 && '[&>div]:bg-destructive')} />
                   </div>
@@ -264,7 +264,7 @@ export default function DigitalTwinPage() {
                   <div className="mt-4 space-y-2">
                     {bottleneckData.filter(b => b.isBottleneck).map((b, i) => (
                       <div key={i} className="p-3 rounded-lg bg-destructive/10 border border-destructive/20 flex items-center gap-3">
-                        <AlertTriangle className="h-5 w-5 text-destructive" />
+                        <AlertTriangle className="h-5 w-5 text-destructive-text" />
                         <div>
                           <p className="font-medium text-sm">{b.sector}: Gargalo detectado</p>
                           <p className="text-xs text-muted-foreground">Carga: {b.simLoad}% — Folga: {formatNumber(b.slack)} un/mês</p>
@@ -301,7 +301,7 @@ export default function DigitalTwinPage() {
                         <TableCell className="font-medium">{o.product_name}</TableCell>
                         <TableCell className="text-right">{remaining}</TableCell>
                         <TableCell>{o.due_date ? format(new Date(o.due_date), 'dd/MM') : '-'}</TableCell>
-                        <TableCell className={cn(isLate && 'text-destructive font-medium')}>{format(estDate, 'dd/MM')}</TableCell>
+                        <TableCell className={cn(isLate && 'text-destructive-text font-medium')}>{format(estDate, 'dd/MM')}</TableCell>
                         <TableCell>
                           <Badge variant={isLate ? 'destructive' : 'default'} className="text-xs">
                             {isLate ? '⚠ Atraso previsto' : '✓ No prazo'}

@@ -6,7 +6,7 @@ export function FiscalAIPanel() {
     <Card className="lg:col-span-3">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Zap className="h-4 w-4 text-primary" />
+          <Zap className="h-4 w-4 text-primary-text" />
           Automação Fiscal IA
         </CardTitle>
       </CardHeader>

@@ -53,7 +53,7 @@ function RecommendationRow({
               className={cn(
                 'text-[9px] h-4 py-0',
                 rec.urgency === 'critical'
-                  ? 'bg-destructive/10 text-destructive border-destructive/20'
+                  ? 'bg-destructive/10 text-destructive-text border-destructive/20'
                   : 'bg-warning/10 text-warning-text border-warning/20',
               )}
             >
@@ -137,7 +137,7 @@ export function ReplenishmentPanel() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <CardTitle className="text-lg flex items-center gap-2">
-              <RefreshCw className="h-5 w-5 text-primary" /> Reposição da Loja
+              <RefreshCw className="h-5 w-5 text-primary-text" /> Reposição da Loja
             </CardTitle>
             <CardDescription>
               Fluxo único da Loja: 1) confira o estoque 2) solicite o abastecimento 3) o almoxarifado decide a origem (outra Loja, CD ou fábrica) 4) acompanhe e receba
@@ -145,7 +145,7 @@ export function ReplenishmentPanel() {
           </div>
           <div className="flex items-center gap-2">
             {criticalCount > 0 && (
-              <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20">
+              <Badge variant="outline" className="bg-destructive/10 text-destructive-text border-destructive/20">
                 {criticalCount} em ruptura
               </Badge>
             )}

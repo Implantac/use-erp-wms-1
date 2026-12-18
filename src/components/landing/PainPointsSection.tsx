@@ -17,7 +17,7 @@ export default function PainPointsSection() {
       <div className="text-center mb-14">
         <Badge variant="destructive" className="mb-4 font-medium px-4 py-1">Diagnóstico</Badge>
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight">
-          Sua operação enfrenta <span className="text-destructive">algum desses cenários?</span>
+          Sua operação enfrenta <span className="text-destructive-text">algum desses cenários?</span>
         </h2>
         <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
           Se dois ou mais itens abaixo fazem parte da sua rotina, sua empresa está perdendo dinheiro todos os dias — mesmo sem perceber.
@@ -33,10 +33,10 @@ export default function PainPointsSection() {
             <CardContent className="p-6">
               <div className="flex items-start justify-between mb-5">
                 <div className="h-12 w-12 rounded-2xl bg-destructive/8 flex items-center justify-center group-hover:bg-destructive/12 group-hover:scale-105 transition-all duration-300">
-                  <pain.icon className="h-5 w-5 text-destructive" />
+                  <pain.icon className="h-5 w-5 text-destructive-text" />
                 </div>
                 <div className="text-right">
-                  <p className="text-2xl sm:text-3xl font-extrabold text-destructive leading-none">{pain.stat}</p>
+                  <p className="text-2xl sm:text-3xl font-extrabold text-destructive-text leading-none">{pain.stat}</p>
                   <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">{pain.statLabel}</p>
                 </div>
               </div>

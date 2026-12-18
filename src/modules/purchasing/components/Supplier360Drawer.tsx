@@ -47,7 +47,7 @@ export function Supplier360Drawer({ open, onOpenChange, supplier }: Props) {
       <SheetContent className="w-full sm:max-w-2xl overflow-y-auto">
         <SheetHeader>
           <div className="flex items-center gap-2">
-            <Building2 className="h-5 w-5 text-primary" />
+            <Building2 className="h-5 w-5 text-primary-text" />
             <SheetTitle className="truncate">{supplier?.name || 'Fornecedor'}</SheetTitle>
           </div>
           <SheetDescription>Visão consolidada 360° do Fornecedor</SheetDescription>
@@ -154,7 +154,7 @@ export function Supplier360Drawer({ open, onOpenChange, supplier }: Props) {
                         <div key={order.id} className="p-3 border rounded-lg hover:bg-muted/50 transition-colors cursor-pointer group">
                           <div className="flex justify-between items-start mb-1">
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-mono font-bold group-hover:text-primary transition-colors">{order.number}</span>
+                              <span className="text-xs font-mono font-bold group-hover:text-primary-text transition-colors">{order.number}</span>
                               <Badge variant="outline" className="text-[9px] px-1 h-4">{order.status}</Badge>
                             </div>
                             <span className="text-sm font-bold">{formatBRL(order.total)}</span>
@@ -173,7 +173,7 @@ export function Supplier360Drawer({ open, onOpenChange, supplier }: Props) {
               <TabsContent value="contact" className="space-y-4 mt-4">
                 <div className="grid gap-3">
                   <div className="flex items-center gap-3 p-4 border rounded-xl">
-                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary-text">
                       <Mail className="h-5 w-5" />
                     </div>
                     <div>
@@ -182,7 +182,7 @@ export function Supplier360Drawer({ open, onOpenChange, supplier }: Props) {
                     </div>
                   </div>
                   <div className="flex items-center gap-3 p-4 border rounded-xl">
-                    <div className="h-10 w-10 rounded-full bg-success/10 flex items-center justify-center text-success">
+                    <div className="h-10 w-10 rounded-full bg-success/10 flex items-center justify-center text-success-text">
                       <Phone className="h-5 w-5" />
                     </div>
                     <div>

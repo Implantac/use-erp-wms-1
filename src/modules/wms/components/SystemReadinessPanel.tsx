@@ -94,7 +94,7 @@ export function SystemReadinessPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <ClipboardList className="h-5 w-5 text-primary" /> Pronto para operar?
+          <ClipboardList className="h-5 w-5 text-primary-text" /> Pronto para operar?
           {!isLoading && (
             <Badge variant={okCount >= 5 ? 'default' : 'secondary'}>
               {okCount}/{checks.length} verificações OK

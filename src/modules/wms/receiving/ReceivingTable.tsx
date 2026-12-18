@@ -77,7 +77,7 @@ export function ReceivingTable({ loading, orders, onStart, onComplete, onOpenDet
                         <DropdownMenuContent align="end">
                           {order.status === 'pending' && (
                             <DropdownMenuItem onClick={() => onStart(order.id)}>
-                              <PlayCircle className="mr-2 h-4 w-4 text-primary" /> Iniciar Recebimento
+                              <PlayCircle className="mr-2 h-4 w-4 text-primary-text" /> Iniciar Recebimento
                             </DropdownMenuItem>
                           )}
                           <DropdownMenuItem onClick={() => onOpenDetails(order)}>

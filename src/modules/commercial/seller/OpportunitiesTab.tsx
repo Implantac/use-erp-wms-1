@@ -19,7 +19,7 @@ export function OpportunitiesTab({ insights, clients, onOpenScript, onScheduleFo
     <Card>
       <CardHeader>
         <CardTitle className="text-sm font-medium flex items-center gap-2">
-          <Zap className="h-4 w-4 text-primary" />
+          <Zap className="h-4 w-4 text-primary-text" />
           Clientes para Vender Hoje
           <Badge variant="secondary">{insights.length}</Badge>
         </CardTitle>

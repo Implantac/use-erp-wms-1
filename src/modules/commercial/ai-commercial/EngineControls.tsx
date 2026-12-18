@@ -8,7 +8,7 @@ export function EngineControls({ isRunning, run }: { isRunning: boolean; run: (e
   return (
     <Card className="mb-6">
       <CardContent className="flex flex-wrap items-center gap-3 py-4">
-        <Brain className="h-5 w-5 text-primary" />
+        <Brain className="h-5 w-5 text-primary-text" />
         <span className="font-medium text-sm">Motores da IA</span>
         <div className="flex flex-wrap gap-2 ml-auto">
           <Button size="sm" variant="outline" onClick={() => run('score_clients')} disabled={isRunning}>

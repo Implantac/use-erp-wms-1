@@ -72,7 +72,7 @@ export default function MDFePage() {
               <DialogHeader className="border-b px-8 py-6 bg-muted/30">
                 <div className="space-y-1">
                   <DialogTitle className="flex items-center gap-2 text-xl font-bold">
-                    <div className="bg-primary/10 p-2 rounded-lg text-primary">
+                    <div className="bg-primary/10 p-2 rounded-lg text-primary-text">
                       <ScrollText className="h-5 w-5" />
                     </div>
                     Emissão de MDF-e
@@ -164,7 +164,7 @@ export default function MDFePage() {
                           </div>
                           <div className="col-span-2 space-y-4 pt-4">
                             <Separator />
-                            <div className="flex items-center gap-2 text-primary">
+                            <div className="flex items-center gap-2 text-primary-text">
                               <User className="h-4 w-4" />
                               <h4 className="text-xs font-black uppercase tracking-widest">Motorista Condutor</h4>
                             </div>
@@ -186,7 +186,7 @@ export default function MDFePage() {
                     {step === 3 && (
                       <div className="space-y-8 animate-in zoom-in-95 duration-500">
                         <div className="flex flex-col items-center gap-4 mb-8">
-                          <div className="bg-success/10 p-4 rounded-full text-success">
+                          <div className="bg-success/10 p-4 rounded-full text-success-text">
                             <ClipboardCheck className="h-10 w-10" />
                           </div>
                           <h3 className="text-2xl font-bold">Resumo do Manifesto</h3>
@@ -206,11 +206,11 @@ export default function MDFePage() {
                           </Card>
                           <Card className="border-primary bg-primary/5 shadow-lg">
                             <CardContent className="p-5 space-y-4">
-                              <h4 className="text-[10px] font-black uppercase text-primary tracking-widest border-b border-primary/20 pb-2">Documentos Vinculados</h4>
+                              <h4 className="text-[10px] font-black uppercase text-primary-text tracking-widest border-b border-primary/20 pb-2">Documentos Vinculados</h4>
                               <div className="space-y-3">
                                 <div className="flex justify-between items-center">
                                   <span className="text-xs text-muted-foreground uppercase font-bold">Total de Notas/CTes</span>
-                                  <span className="text-2xl font-black text-primary">{selectedDocs.length}</span>
+                                  <span className="text-2xl font-black text-primary-text">{selectedDocs.length}</span>
                                 </div>
                                 <p className="text-[10px] text-muted-foreground italic flex items-center gap-1">
                                   <Info className="h-3 w-3" /> Após a emissão, os documentos serão vinculados juridicamente a esta viagem.
@@ -247,8 +247,8 @@ export default function MDFePage() {
 
       <div className="grid gap-4 md:grid-cols-3 mb-4">
         <Card><CardHeader><CardTitle className="text-sm text-muted-foreground">Total MDF-e</CardTitle></CardHeader><CardContent className="text-2xl font-bold">{mdfes.length}</CardContent></Card>
-        <Card><CardHeader><CardTitle className="text-sm text-muted-foreground">Em Trânsito</CardTitle></CardHeader><CardContent className="text-2xl font-bold text-primary">{mdfes.filter(m => m.status === 'authorized').length}</CardContent></Card>
-        <Card><CardHeader><CardTitle className="text-sm text-muted-foreground">Encerrados</CardTitle></CardHeader><CardContent className="text-2xl font-bold text-success">{mdfes.filter(m => m.status === 'closed').length}</CardContent></Card>
+        <Card><CardHeader><CardTitle className="text-sm text-muted-foreground">Em Trânsito</CardTitle></CardHeader><CardContent className="text-2xl font-bold text-primary-text">{mdfes.filter(m => m.status === 'authorized').length}</CardContent></Card>
+        <Card><CardHeader><CardTitle className="text-sm text-muted-foreground">Encerrados</CardTitle></CardHeader><CardContent className="text-2xl font-bold text-success-text">{mdfes.filter(m => m.status === 'closed').length}</CardContent></Card>
       </div>
 
       <Card>

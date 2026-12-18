@@ -96,7 +96,7 @@ export function DrillDownDrawer() {
             Valor atual:{" "}
             <strong className="text-foreground text-base tabular-nums">{displayValue}</strong>
             {payload.delta?.month != null && (
-              <span className={payload.delta.month >= 0 ? " text-success" : " text-destructive"}>
+              <span className={payload.delta.month >= 0 ? " text-success-text" : " text-destructive-text"}>
                 {" "}
                 · {payload.delta.month >= 0 ? "▲" : "▼"} {Math.abs(payload.delta.month).toFixed(1)}% vs mês anterior
               </span>

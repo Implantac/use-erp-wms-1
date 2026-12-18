@@ -112,7 +112,7 @@ export default function QualityControlPage() {
       </PageHeader>
 
       {!hasCompany && <p role="alert" className="text-sm text-muted-foreground">Selecione uma empresa para consultar as inspeções.</p>}
-      {loadError && <p role="alert" className="text-sm text-destructive">Falha ao carregar inspeções; não interprete a lista vazia como ausência de inspeções.</p>}
+      {loadError && <p role="alert" className="text-sm text-destructive-text">Falha ao carregar inspeções; não interprete a lista vazia como ausência de inspeções.</p>}
 
       <div className="grid gap-4 md:grid-cols-4">
         <KPICard title="Inspeções" value={inspections.length} icon={<ShieldCheck className="h-5 w-5" />} accentColor="primary" index={0} />
@@ -166,7 +166,7 @@ export default function QualityControlPage() {
                       <TableCell>{i.step_name || (i.step_id ? stepNameById.get(i.step_id) : null) || '-'}</TableCell>
                       <TableCell>{i.inspector}</TableCell>
                       <TableCell className="text-green-600 font-medium">{i.approved_quantity} {inspectionUnit(i) || ''}</TableCell>
-                      <TableCell className="text-destructive font-medium">{i.rejected_quantity} {inspectionUnit(i) || ''}</TableCell>
+                      <TableCell className="text-destructive-text font-medium">{i.rejected_quantity} {inspectionUnit(i) || ''}</TableCell>
                       <TableCell>{i.defect_category || '-'}</TableCell>
                       <TableCell><Badge className={sev.color}>{sev.label}</Badge></TableCell>
                       <TableCell><Badge variant={i.status === 'approved' ? 'default' : i.status === 'open' ? 'outline' : 'destructive'}>{i.status}</Badge></TableCell>

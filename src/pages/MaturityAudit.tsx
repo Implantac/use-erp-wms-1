@@ -123,7 +123,7 @@ export default function MaturityAudit() {
                       <TableCell className="font-medium">{r.label}</TableCell>
                       <TableCell>{r.score}</TableCell>
                       <TableCell><Progress value={r.score} /></TableCell>
-                      <TableCell className={r.delta > 0 ? 'text-emerald-500' : r.delta < 0 ? 'text-destructive' : ''}>
+                      <TableCell className={r.delta > 0 ? 'text-emerald-500' : r.delta < 0 ? 'text-destructive-text' : ''}>
                         {r.delta > 0 ? `▲ +${r.delta}` : r.delta < 0 ? `▼ ${r.delta}` : '='}
                       </TableCell>
                       <TableCell><Badge variant={s.variant}>{s.label}</Badge></TableCell>

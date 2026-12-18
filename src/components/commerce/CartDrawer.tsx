@@ -107,7 +107,7 @@ export function CartDrawer({ open, onOpenChange, storefront }: Props) {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-7 w-7 ml-auto text-destructive"
+                        className="h-7 w-7 ml-auto text-destructive-text"
                         onClick={() => removeItem(line.storefront_product_id)}
                       >
                         <Trash2 className="h-3 w-3" />

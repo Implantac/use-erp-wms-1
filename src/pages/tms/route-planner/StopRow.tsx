@@ -52,7 +52,7 @@ export const StopRow = ({
       >
         <GripVertical className="h-4 w-4" />
       </button>
-      <div className="w-8 h-8 rounded-full bg-primary/10 text-primary font-semibold flex items-center justify-center text-sm">
+      <div className="w-8 h-8 rounded-full bg-primary/10 text-primary-text font-semibold flex items-center justify-center text-sm">
         {stop.sequence}
       </div>
       <div className="flex-1 min-w-0">
@@ -78,7 +78,7 @@ export const StopRow = ({
       </Select>
       <Button size="icon" variant="ghost" disabled={!canUp} onClick={onUp}><ArrowUp className="h-4 w-4" /></Button>
       <Button size="icon" variant="ghost" disabled={!canDown} onClick={onDown}><ArrowDown className="h-4 w-4" /></Button>
-      <Button size="icon" variant="ghost" onClick={onDelete}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+      <Button size="icon" variant="ghost" onClick={onDelete}><Trash2 className="h-4 w-4 text-destructive-text" /></Button>
     </div>
   );
 };
@@ -86,6 +86,6 @@ export const StopRow = ({
 export const CostLine = ({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) => (
   <div className={`rounded-lg border p-3 ${highlight ? 'border-primary/40 bg-primary/5' : 'border-border/40'}`}>
     <div className="text-xs text-muted-foreground">{label}</div>
-    <div className={`font-semibold ${highlight ? 'text-primary' : ''}`}>{value}</div>
+    <div className={`font-semibold ${highlight ? 'text-primary-text' : ''}`}>{value}</div>
   </div>
 );

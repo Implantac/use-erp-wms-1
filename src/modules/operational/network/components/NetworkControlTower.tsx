@@ -14,7 +14,7 @@ export default function NetworkControlTower() {
 
   if (!currentCompany) return <div role="alert">Selecione uma empresa para consultar a malha logística.</div>;
   if (statsLoading || transfersLoading) return <Skeleton className="h-64 w-full" />;
-  if (statsError || transfersError) return <div role="alert" className="text-destructive">Não foi possível consultar a malha logística. Tente novamente.</div>;
+  if (statsError || transfersError) return <div role="alert" className="text-destructive-text">Não foi possível consultar a malha logística. Tente novamente.</div>;
 
   return (
     <div className="space-y-6">

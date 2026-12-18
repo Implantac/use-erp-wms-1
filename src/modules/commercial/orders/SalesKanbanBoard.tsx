@@ -22,7 +22,7 @@ const priorityColor: Record<string, string> = {
   low: 'bg-muted text-muted-foreground',
   medium: 'bg-blue-500/10 text-blue-500',
   high: 'bg-orange-500/10 text-orange-500',
-  urgent: 'bg-destructive/10 text-destructive',
+  urgent: 'bg-destructive/10 text-destructive-text',
 };
 
 interface Props {
@@ -54,7 +54,7 @@ export function SalesKanbanBoard({ orders, onView, onAdvance, onAskCancel, isAdv
                   </p>
                   <p className="text-sm font-bold">{list.length} pedido{list.length === 1 ? '' : 's'}</p>
                 </div>
-                <p className="text-xs font-medium text-primary">{formatBRL(total)}</p>
+                <p className="text-xs font-medium text-primary-text">{formatBRL(total)}</p>
               </div>
 
               <div className="space-y-2">
@@ -101,7 +101,7 @@ export function SalesKanbanBoard({ orders, onView, onAdvance, onAskCancel, isAdv
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="h-7 px-2 text-destructive hover:text-destructive"
+                          className="h-7 px-2 text-destructive-text hover:text-destructive-text"
                           onClick={() => onAskCancel(order)}
                         >
                           <XCircle className="h-3 w-3" />

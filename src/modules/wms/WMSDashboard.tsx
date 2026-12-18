@@ -57,7 +57,7 @@ export default function WMSDashboard() {
 
       <WMSKpiStrip />
 
-      {error && <div role="alert" className="text-destructive flex items-center gap-3">Não foi possível carregar os indicadores WMS. <Button variant="outline" onClick={() => void refetch()}>Tentar novamente</Button></div>}
+      {error && <div role="alert" className="text-destructive-text flex items-center gap-3">Não foi possível carregar os indicadores WMS. <Button variant="outline" onClick={() => void refetch()}>Tentar novamente</Button></div>}
 
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">

@@ -17,9 +17,9 @@ const iconMap = {
 
 const colorMap = {
   warning: 'text-warning-text',
-  error: 'text-destructive',
-  info: 'text-info',
-  success: 'text-success',
+  error: 'text-destructive-text',
+  info: 'text-info-text',
+  success: 'text-success-text',
 };
 
 export function AlertsTable() {

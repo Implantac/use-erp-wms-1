@@ -32,9 +32,9 @@ export default function PCPKPIPanel({ orders, timeEntries, capacities, sheets, s
   ];
 
   const severityIcon = (s: string) => {
-    if (s === 'critical') return <AlertTriangle className="h-4 w-4 text-destructive" />;
+    if (s === 'critical') return <AlertTriangle className="h-4 w-4 text-destructive-text" />;
     if (s === 'warning') return <AlertTriangle className="h-4 w-4 text-warning-text" />;
-    return <Lightbulb className="h-4 w-4 text-primary" />;
+    return <Lightbulb className="h-4 w-4 text-primary-text" />;
   };
 
   return (
@@ -94,11 +94,11 @@ export default function PCPKPIPanel({ orders, timeEntries, capacities, sheets, s
             </div>
             <div className="flex justify-between items-center p-2 rounded bg-muted">
               <span className="text-sm">Concluídas Hoje</span>
-              <span className="font-bold text-success">{metrics.completedToday}</span>
+              <span className="font-bold text-success-text">{metrics.completedToday}</span>
             </div>
             <div className="flex justify-between items-center p-2 rounded bg-muted">
               <span className="text-sm">Atrasadas</span>
-              <span className={cn('font-bold', metrics.delayedCount > 0 ? 'text-destructive' : 'text-success')}>{metrics.delayedCount}</span>
+              <span className={cn('font-bold', metrics.delayedCount > 0 ? 'text-destructive-text' : 'text-success-text')}>{metrics.delayedCount}</span>
             </div>
             <div className="flex justify-between items-center p-2 rounded bg-muted">
               <span className="text-sm">Tempo previsto (h)</span>
@@ -106,7 +106,7 @@ export default function PCPKPIPanel({ orders, timeEntries, capacities, sheets, s
             </div>
             <div className="flex justify-between items-center p-2 rounded bg-muted">
               <span className="text-sm">Tempo decorrido (h)</span>
-              <span className={cn('font-bold', metrics.avgLeadTimeReal > metrics.avgLeadTimePlanned ? 'text-destructive' : 'text-success')}>
+              <span className={cn('font-bold', metrics.avgLeadTimeReal > metrics.avgLeadTimePlanned ? 'text-destructive-text' : 'text-success-text')}>
                 {metrics.leadTimeSampleSize ? `${metrics.avgLeadTimeReal}h` : '—'}
               </span>
             </div>
@@ -119,7 +119,7 @@ export default function PCPKPIPanel({ orders, timeEntries, capacities, sheets, s
         <Card>
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <Zap className="h-5 w-5 text-primary" /> Sugestões Inteligentes de Ação
+              <Zap className="h-5 w-5 text-primary-text" /> Sugestões Inteligentes de Ação
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -134,7 +134,7 @@ export default function PCPKPIPanel({ orders, timeEntries, capacities, sheets, s
                   <div className="flex-1 min-w-0">
                     <p className="font-medium text-sm">{s.title}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">{s.description}</p>
-                    {s.estimatedImpact && <p className="text-xs font-medium text-primary mt-1">💡 {s.estimatedImpact}</p>}
+                    {s.estimatedImpact && <p className="text-xs font-medium text-primary-text mt-1">💡 {s.estimatedImpact}</p>}
                   </div>
                   <Badge variant="outline" className="text-[10px] shrink-0 capitalize">{s.type}</Badge>
                 </div>

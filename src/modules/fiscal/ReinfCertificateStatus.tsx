@@ -43,7 +43,7 @@ export function ReinfCertificateStatus() {
 
   const icon = loading ? <Loader2 className="h-5 w-5 animate-spin" />
     : !status?.configured ? <ShieldQuestion className="h-5 w-5 text-muted-foreground" />
-    : status?.valid === false || status?.expired ? <ShieldAlert className="h-5 w-5 text-destructive" />
+    : status?.valid === false || status?.expired ? <ShieldAlert className="h-5 w-5 text-destructive-text" />
     : <ShieldCheck className="h-5 w-5 text-emerald-500" />;
 
   const badgeVariant: 'default' | 'secondary' | 'destructive' | 'outline' =
@@ -87,7 +87,7 @@ export function ReinfCertificateStatus() {
               </div>
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Dias restantes</div>
-                <div className={`text-sm font-semibold ${status.expired ? 'text-destructive' : (status.days_to_expire ?? 0) < 30 ? 'text-amber-500' : ''}`}>
+                <div className={`text-sm font-semibold ${status.expired ? 'text-destructive-text' : (status.days_to_expire ?? 0) < 30 ? 'text-amber-500' : ''}`}>
                   {status.days_to_expire ?? '—'}
                 </div>
               </div>
@@ -104,7 +104,7 @@ export function ReinfCertificateStatus() {
         )}
 
         {status?.configured && status.valid === false && (
-          <div className="text-xs text-destructive leading-relaxed">
+          <div className="text-xs text-destructive-text leading-relaxed">
             Certificado indisponível para transmissão: verifique PFX, senha, validade e se o titular corresponde ao CNPJ da empresa.
           </div>
         )}

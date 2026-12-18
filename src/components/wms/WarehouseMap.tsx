@@ -24,7 +24,7 @@ export function WarehouseMap({ zones, onZoneClick, selectedZone, className }: Wa
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-medium flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-primary" />
+            <MapPin className="h-4 w-4 text-primary-text" />
             Mapa Interativo do Armazém
           </div>
           <TooltipProvider>
@@ -69,7 +69,7 @@ export function WarehouseMap({ zones, onZoneClick, selectedZone, className }: Wa
                     isSelected && "ring-2 ring-primary ring-offset-2 scale-[1.02] z-10"
                   )}
                 >
-                  <span className="text-xl font-bold font-mono group-hover:text-primary transition-colors">
+                  <span className="text-xl font-bold font-mono group-hover:text-primary-text transition-colors">
                     {zoneData.zone}
                   </span>
                   <div className="w-4/5 h-1.5 bg-muted rounded-full overflow-hidden">

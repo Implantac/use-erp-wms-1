@@ -68,7 +68,7 @@ export default function BalanceSheetPage() {
                     <TableCell className="text-right">{formatBRL(item.currentPeriod)}</TableCell>
                     <TableCell className="text-right">{formatBRL(item.previousPeriod)}</TableCell>
                     <TableCell className="text-right">
-                      <span className={cn('text-xs', variation > 0 ? 'text-success' : variation < 0 ? 'text-destructive' : 'text-muted-foreground')}>
+                      <span className={cn('text-xs', variation > 0 ? 'text-success-text' : variation < 0 ? 'text-destructive-text' : 'text-muted-foreground')}>
                         {variation > 0 ? '+' : ''}{variation.toFixed(1)}%
                       </span>
                     </TableCell>
@@ -136,9 +136,9 @@ export default function BalanceSheetPage() {
       </div>
 
       {/* Sections */}
-      {renderSection('Ativo', <Building2 className="h-4 w-4 text-primary" />, assets)}
-      {renderSection('Passivo', <Landmark className="h-4 w-4 text-destructive" />, liabilities)}
-      {renderSection('Patrimônio Líquido', <PiggyBank className="h-4 w-4 text-primary" />, equity)}
+      {renderSection('Ativo', <Building2 className="h-4 w-4 text-primary-text" />, assets)}
+      {renderSection('Passivo', <Landmark className="h-4 w-4 text-destructive-text" />, liabilities)}
+      {renderSection('Patrimônio Líquido', <PiggyBank className="h-4 w-4 text-primary-text" />, equity)}
     </PageContainer>
   );
 }

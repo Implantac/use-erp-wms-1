@@ -24,14 +24,14 @@ export function AIConsensusPanel() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="p-1.5 rounded-lg bg-primary/10">
-              <Cpu className="h-4 w-4 text-primary" />
+              <Cpu className="h-4 w-4 text-primary-text" />
             </div>
             <div>
-              <CardTitle className="text-xs font-bold uppercase tracking-widest text-primary/80">Métricas do Cérebro</CardTitle>
+              <CardTitle className="text-xs font-bold uppercase tracking-widest text-primary-text">Métricas do Cérebro</CardTitle>
               <p className="text-[10px] text-muted-foreground font-medium">Performance da Inteligência</p>
             </div>
           </div>
-          <Badge variant="outline" className="text-[9px] bg-background font-mono border-primary/30 text-primary">
+          <Badge variant="outline" className="text-[9px] bg-background font-mono border-primary/30 text-primary-text">
             v2.4
           </Badge>
         </div>

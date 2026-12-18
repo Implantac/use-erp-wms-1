@@ -45,7 +45,7 @@ export function ReceivePaymentDialog({ open, onOpenChange, account, payForm, set
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-muted-foreground">Em Aberto</p>
-                  <p className="text-xl font-bold text-primary">{formatBRL(Number(account.open_amount ?? account.amount))}</p>
+                  <p className="text-xl font-bold text-primary-text">{formatBRL(Number(account.open_amount ?? account.amount))}</p>
                 </div>
               </div>
             </div>

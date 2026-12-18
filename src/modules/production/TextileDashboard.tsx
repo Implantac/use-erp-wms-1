@@ -31,7 +31,7 @@ export default function TextileDashboard() {
     <PageContainer loading={loading}>
       <PageHeader title="Dashboard Têxtil" description="Hub operacional com contagens reais de OPs e programação. Eficiência de tear, metros/hora e OEE só serão exibidos quando houver fonte de apontamento/medição suficiente." />
       {!hasCompany && <p role="alert" className="text-sm text-muted-foreground">Selecione uma empresa para consultar o dashboard têxtil.</p>}
-      {loadError && <p role="alert" className="text-sm text-destructive">Falha ao carregar OPs; indicadores não exibidos.</p>}
+      {loadError && <p role="alert" className="text-sm text-destructive-text">Falha ao carregar OPs; indicadores não exibidos.</p>}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <KPICard title="OPs ativas" value={active.length} icon={<Factory className="h-5 w-5" />} accentColor="primary" index={0} />
         <KPICard title="OPs marcadas tecelagem/tear" value={weaving.length} icon={<Factory className="h-5 w-5" />} accentColor="info" index={1} />

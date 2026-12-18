@@ -148,7 +148,7 @@ export function FactoryInboxPanel() {
     <Card className="border-primary/30">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Inbox className="h-5 w-5 text-primary" /> Solicitações das Lojas — caixa de entrada da Fábrica
+          <Inbox className="h-5 w-5 text-primary-text" /> Solicitações das Lojas — caixa de entrada da Fábrica
           {total > 0 && <Badge variant="destructive">{total} pendente(s)</Badge>}
         </CardTitle>
         <CardDescription>
@@ -162,7 +162,7 @@ export function FactoryInboxPanel() {
         {!contextReady && <p role="status" className="text-sm text-muted-foreground">Aguarde a resolução do contexto antes de consultar solicitações.</p>}
         {inboxQuery.isLoading && <p className="text-sm text-muted-foreground">Carregando solicitações das lojas…</p>}
         {inboxQuery.isError && (
-          <p role="alert" className="text-sm text-destructive">
+          <p role="alert" className="text-sm text-destructive-text">
             Não foi possível carregar: {inboxQuery.error instanceof Error ? inboxQuery.error.message : 'erro inesperado'}
           </p>
         )}
@@ -236,7 +236,7 @@ export function FactoryInboxPanel() {
                     {candidatesQuery.isLoading && (
                       <p className="text-xs text-muted-foreground">Consultando saldos do grupo (Loja × CD × Fábrica)…</p>
                     )}
-                    {candidatesQuery.isError && <p role="alert" className="text-xs text-destructive">Falha ao consultar origens; saldo não confirmado.</p>}
+                    {candidatesQuery.isError && <p role="alert" className="text-xs text-destructive-text">Falha ao consultar origens; saldo não confirmado.</p>}
                     {rankSupplyCandidates(candidatesQuery.isError ? [] : candidatesQuery.data || [], Number(r.quantity)).map((ranked) => {
                       const c: SupplyCandidate = ranked.candidate;
                       const saldo = Number(c.quantity || 0);
@@ -305,7 +305,7 @@ export function FactoryInboxPanel() {
                     </Button>
                   </div>
                 ) : (
-                  <p role="alert" className="text-xs text-destructive">
+                  <p role="alert" className="text-xs text-destructive-text">
                     Registro legado sem OP vinculada. Exige conciliação; o sistema não criou outra OP automaticamente.
                   </p>
                 )}

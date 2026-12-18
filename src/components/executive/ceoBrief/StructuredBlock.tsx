@@ -29,8 +29,8 @@ export function StructuredBlock({ structured, dataStatus }: { structured: CEOStr
       {structured.veredicto && dataStatus !== 'insufficient' && (
         <div className="rounded-lg border-l-4 border-l-primary bg-primary/5 p-4">
           <div className="flex items-center gap-2 mb-1">
-            <Brain className="h-4 w-4 text-primary" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-primary">Veredicto Executivo</span>
+            <Brain className="h-4 w-4 text-primary-text" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-primary-text">Veredicto Executivo</span>
           </div>
           <p className="text-sm font-medium text-foreground leading-relaxed">{structured.veredicto}</p>
         </div>
@@ -54,7 +54,7 @@ export function StructuredBlock({ structured, dataStatus }: { structured: CEOStr
       {structured.riscos?.length > 0 && (
         <div>
           <h4 className="text-sm font-semibold mb-2 flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-destructive" />
+            <AlertTriangle className="h-4 w-4 text-destructive-text" />
             Alertas Críticos ({(structured.riscos?.length ?? 0)})
           </h4>
           <div className="space-y-2">
@@ -76,7 +76,7 @@ export function StructuredBlock({ structured, dataStatus }: { structured: CEOStr
       {(structured.insights?.length ?? 0) > 0 && (
         <div>
           <h4 className="text-sm font-semibold mb-2 flex items-center gap-2">
-            <Lightbulb className="h-4 w-4 text-primary" /> Insights ({(structured.insights?.length ?? 0)})
+            <Lightbulb className="h-4 w-4 text-primary-text" /> Insights ({(structured.insights?.length ?? 0)})
           </h4>
           <div className="grid md:grid-cols-2 gap-2">
             {structured.insights.map((it, i: number) => {
@@ -103,11 +103,11 @@ export function StructuredBlock({ structured, dataStatus }: { structured: CEOStr
           {(structured.plano.metas?.length ?? 0) > 0 && (
             <div className="rounded-lg border bg-card p-3">
               <h4 className="text-sm font-semibold mb-2 flex items-center gap-2">
-                <Target className="h-4 w-4 text-primary" /> Metas (30 dias)
+                <Target className="h-4 w-4 text-primary-text" /> Metas (30 dias)
               </h4>
               <ul className="space-y-1.5">
                 {structured.plano.metas.map((m: string, i: number) => (
-                  <li key={i} className="text-sm flex gap-2"><span className="text-primary">🎯</span><span>{m}</span></li>
+                  <li key={i} className="text-sm flex gap-2"><span className="text-primary-text">🎯</span><span>{m}</span></li>
                 ))}
               </ul>
             </div>
@@ -130,7 +130,7 @@ export function StructuredBlock({ structured, dataStatus }: { structured: CEOStr
       {structured.decisoes?.length > 0 && (
         <div>
           <h4 className="text-sm font-semibold mb-2 flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-primary" /> Decisões Recomendadas
+            <CheckCircle2 className="h-4 w-4 text-primary-text" /> Decisões Recomendadas
           </h4>
           <div className="space-y-1.5">
             {structured.decisoes.map((d, i: number) => (

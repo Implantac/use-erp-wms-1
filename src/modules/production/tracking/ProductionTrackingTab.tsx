@@ -82,8 +82,8 @@ export function ProductionTrackingTab() {
       {!report.ready && <p role="status">Selecione uma empresa e aguarde a resolução do contexto para consultar as OPs.</p>}
       {report.loading && <p role="status">Consultando acesso e OPs…</p>}
       {report.refreshing && !report.loading && <p role="status">Atualizando a leitura… a exportação ficará indisponível até concluir.</p>}
-      {report.error && <p role="alert" className="text-sm text-destructive">{report.error instanceof Error ? report.error.message : 'Consulta indisponível.'} Os totais não estão confirmados.</p>}
-      {exportError && <p role="alert" className="text-sm text-destructive">{exportError}</p>}
+      {report.error && <p role="alert" className="text-sm text-destructive-text">{report.error instanceof Error ? report.error.message : 'Consulta indisponível.'} Os totais não estão confirmados.</p>}
+      {exportError && <p role="alert" className="text-sm text-destructive-text">{exportError}</p>}
       {data && !report.error && <>
         {data.canonicalSectorScope && <p role="status" className="text-xs text-muted-foreground">{CANONICAL_SECTOR_NOTE}</p>}
         <p className="text-xs text-muted-foreground">Última leitura concluída: {new Date(data.loadedAt).toLocaleString('pt-BR')} · {data.rows.length} registros nesta página · {data.total === null ? 'total não apurado' : `${data.total} no recorte consultado`}.</p>
@@ -104,7 +104,7 @@ export function ProductionTrackingTab() {
                 <td className="p-3"><p>{row.sector || 'Não informado'}</p><p className="text-xs text-muted-foreground">{row.work_center || 'Centro não informado'}</p></td>
                 <td className="p-3 whitespace-nowrap">{displayTrackingNumber(row.quantity)} {row.unit || '(unidade não informada)'}</td>
                 <td className="p-3"><p>{displayTrackingNumber(row.produced_quantity)} {row.unit}</p><p className="text-xs text-muted-foreground">Rejeitado: {row.rejected_quantity === null ? 'Não informado' : displayTrackingNumber(row.rejected_quantity)}</p>
-                  {quantityIssues.length > 0 && <p role="alert" className="text-xs text-destructive">Conferir quantidades: {quantityIssues.join(' · ')}.</p>}</td>
+                  {quantityIssues.length > 0 && <p role="alert" className="text-xs text-destructive-text">Conferir quantidades: {quantityIssues.join(' · ')}.</p>}</td>
                 <td className="p-3"><p>{productionOrderStatusLabel(row.status)}</p><p className="text-xs text-muted-foreground">{productionOrderPriorityLabel(row.priority)}</p></td>
                 <td className="p-3"><p>{dateLabel(row.due_date)}{late > 0 ? ` · ${late}d de atraso` : ''}</p><p className="text-xs">{progress.label}</p><p className="text-xs text-muted-foreground">Início: {dateLabel(row.start_date)} · conclusão: {dateLabel(row.completed_date)}</p></td>
                 <td className="p-3"><Button variant="outline" size="sm" asChild><Link to={`/producao/ordens?q=${encodeURIComponent(row.order_number)}`}>Abrir OP</Link></Button></td>

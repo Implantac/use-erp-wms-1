@@ -146,7 +146,7 @@ export default function Login() {
   const inputClasses = "pl-10 h-11 bg-sidebar-accent/50 border-sidebar-border text-sidebar-foreground placeholder:text-sidebar-foreground/30 focus:border-primary focus:ring-primary/20 transition-colors";
   const errorClasses = "text-xs text-red-300 mt-1";
   const backButton = (
-    <Button variant="ghost" size="icon" className="h-8 w-8 text-primary hover:bg-sidebar-accent" onClick={() => setView('login')} aria-label="Voltar ao login">
+    <Button variant="ghost" size="icon" className="h-8 w-8 text-primary-text hover:bg-sidebar-accent" onClick={() => setView('login')} aria-label="Voltar ao login">
       <ArrowLeft className="h-4 w-4" aria-hidden="true" />
     </Button>
   );
@@ -168,7 +168,7 @@ export default function Login() {
             <img src={logoUseSistemas} alt="Use Sistemas" className="h-14 w-14 object-contain" />
           </div>
           <h1 className="login-fade text-3xl font-bold text-sidebar-foreground tracking-tight">Use Sistemas</h1>
-          <p className="login-fade-late text-primary font-semibold text-sm mt-1">ERP e WMS</p>
+          <p className="login-fade-late text-primary-text font-semibold text-sm mt-1">ERP e WMS</p>
         </div>
 
         <Card className="login-card-anim border-sidebar-border/50 bg-sidebar-accent/30 backdrop-blur-xl shadow-2xl">
@@ -303,7 +303,7 @@ export default function Login() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <Label htmlFor="password" className="text-sidebar-foreground/70 text-sm">Senha</Label>
-                      <button type="button" onClick={() => setView('forgot')} className="text-xs text-primary hover:text-primary/80 transition-colors">Esqueceu a senha?</button>
+                      <button type="button" onClick={() => setView('forgot')} className="text-xs text-primary-text hover:text-primary/80 transition-colors">Esqueceu a senha?</button>
                     </div>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-primary/70" aria-hidden="true" />
@@ -328,7 +328,7 @@ export default function Login() {
                 </form>
                 <div className="mt-5 text-center">
                   <span className="text-sm text-sidebar-foreground/40">Não tem conta? </span>
-                  <button type="button" onClick={() => setView('signup')} className="text-sm text-primary font-medium hover:text-primary/80 transition-colors">Criar conta</button>
+                  <button type="button" onClick={() => setView('signup')} className="text-sm text-primary-text font-medium hover:text-primary/80 transition-colors">Criar conta</button>
                 </div>
               </CardContent>
             </>

@@ -23,11 +23,11 @@ import { formatBRL } from '@/lib/formatters';
 
 const statusVariant: Record<string, string> = {
   received: 'bg-warning/10 text-warning-text border-warning/30',
-  deposited: 'bg-info/10 text-info border-info/30',
-  cleared: 'bg-success/10 text-success border-success/30',
-  bounced: 'bg-destructive/10 text-destructive border-destructive/30',
+  deposited: 'bg-info/10 text-info-text border-info/30',
+  cleared: 'bg-success/10 text-success-text border-success/30',
+  bounced: 'bg-destructive/10 text-destructive-text border-destructive/30',
   cancelled: 'bg-muted text-muted-foreground',
-  issued: 'bg-primary/10 text-primary border-primary/30',
+  issued: 'bg-primary/10 text-primary-text border-primary/30',
 };
 
 export default function Checks() {
@@ -178,15 +178,15 @@ export default function Checks() {
                     <div className="flex justify-end gap-1">
                       {!['cleared', 'bounced', 'cancelled'].includes(c.status) && (
                         <>
-                          <Button size="icon" variant="ghost" className="h-8 w-8 text-success" title="Compensar" onClick={() => { setSelected(c); setCompBank(c.bank_account_id ?? ''); setCompOpen(true); }}>
+                          <Button size="icon" variant="ghost" className="h-8 w-8 text-success-text" title="Compensar" onClick={() => { setSelected(c); setCompBank(c.bank_account_id ?? ''); setCompOpen(true); }}>
                             <CheckCircle2 className="h-4 w-4" />
                           </Button>
-                          <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive" title="Devolver" onClick={() => updateStatus.mutate({ id: c.id, status: 'bounced' })}>
+                          <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive-text" title="Devolver" onClick={() => updateStatus.mutate({ id: c.id, status: 'bounced' })}>
                             <XCircle className="h-4 w-4" />
                           </Button>
                         </>
                       )}
-                      <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => remove.mutate(c.id)}>
+                      <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive-text" onClick={() => remove.mutate(c.id)}>
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
@@ -210,7 +210,7 @@ export default function Checks() {
             <div className="space-y-3 py-2">
               <div className="rounded-md bg-muted p-3">
                 <p className="text-sm">Cheque <strong>{selected.check_number}</strong></p>
-                <p className="text-2xl font-bold text-primary">{formatBRL(Number(selected.amount))}</p>
+                <p className="text-2xl font-bold text-primary-text">{formatBRL(Number(selected.amount))}</p>
               </div>
               <div className="grid gap-1.5">
                 <Label className="text-xs">Conta bancária de depósito *</Label>

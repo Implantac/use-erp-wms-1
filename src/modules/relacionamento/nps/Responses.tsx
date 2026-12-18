@@ -99,7 +99,7 @@ export default function Responses() {
                   <span className="text-xs text-muted-foreground">{new Date(a.responded_at ?? '').toLocaleString('pt-BR')}</span>
                 </div>
                 {a.comment && <p className="text-sm text-muted-foreground">"{a.comment}"</p>}
-                {a.ai_summary && <p className="text-xs italic text-primary flex gap-1 items-center"><Sparkles className="h-3 w-3" /> {a.ai_summary}</p>}
+                {a.ai_summary && <p className="text-xs italic text-primary-text flex gap-1 items-center"><Sparkles className="h-3 w-3" /> {a.ai_summary}</p>}
                 {Array.isArray(a.ai_keywords) && a.ai_keywords.length > 0 && (
                   <div className="flex flex-wrap gap-1">{a.ai_keywords.map((k, i) => <Badge key={i} variant="secondary" className="text-xs">{k}</Badge>)}</div>
                 )}

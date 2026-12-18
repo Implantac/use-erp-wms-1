@@ -70,7 +70,7 @@ export function NFCeTable({ nfces, onView, onReprint, onReturn, onCancel }: Prop
                       </Badge>
                     )}
                     {nfce.returnStatus === 'full' && (
-                      <Badge variant="outline" className="border-destructive/40 text-destructive gap-1">
+                      <Badge variant="outline" className="border-destructive/40 text-destructive-text gap-1">
                         <Undo2 className="h-3 w-3" /> Devolvida
                       </Badge>
                     )}
@@ -98,7 +98,7 @@ export function NFCeTable({ nfces, onView, onReprint, onReturn, onCancel }: Prop
                             </DropdownMenuItem>
                           )}
                           <DropdownMenuSeparator />
-                          <DropdownMenuItem onClick={() => onCancel(nfce)} className="text-destructive">
+                          <DropdownMenuItem onClick={() => onCancel(nfce)} className="text-destructive-text">
                             <XCircle className="mr-2 h-4 w-4" /> Cancelar NFC-e
                           </DropdownMenuItem>
                         </>

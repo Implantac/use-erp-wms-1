@@ -11,7 +11,7 @@ type Kpi = { label: string; value: number; icon: LucideIcon; color: string };
 
 export function OrderTrackingKPIs({ totalOrders, statusCounts }: Props) {
   const kpis: Kpi[] = [
-    { label: 'Total Pedidos', value: totalOrders, icon: FileText, color: 'text-primary' },
+    { label: 'Total Pedidos', value: totalOrders, icon: FileText, color: 'text-primary-text' },
     {
       label: 'Aguardando Aprovação',
       value:
@@ -28,9 +28,9 @@ export function OrderTrackingKPIs({ totalOrders, statusCounts }: Props) {
         (statusCounts['in_production'] || 0) +
         (statusCounts['awaiting_billing'] || 0),
       icon: Package,
-      color: 'text-info',
+      color: 'text-info-text',
     },
-    { label: 'Bloqueados', value: statusCounts['blocked'] || 0, icon: AlertTriangle, color: 'text-destructive' },
+    { label: 'Bloqueados', value: statusCounts['blocked'] || 0, icon: AlertTriangle, color: 'text-destructive-text' },
   ];
 
   return (

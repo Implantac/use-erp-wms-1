@@ -10,7 +10,7 @@ interface StepProgressPipelineProps {
 
 const statusIcon = (status: string) => {
   if (status === 'completed') return <CheckCircle className="h-3.5 w-3.5 text-green-500" />;
-  if (status === 'in_progress') return <Loader2 className="h-3.5 w-3.5 text-primary animate-spin" />;
+  if (status === 'in_progress') return <Loader2 className="h-3.5 w-3.5 text-primary-text animate-spin" />;
   return <Circle className="h-3.5 w-3.5 text-muted-foreground/40" />;
 };
 
@@ -73,7 +73,7 @@ export function StepProgressPipeline({ orderId, compact = false }: StepProgressP
           <div className={cn(
             'flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium transition-colors',
             step.status === 'completed' && 'bg-green-500/10 text-green-700 dark:text-green-400',
-            step.status === 'in_progress' && 'bg-primary/10 text-primary ring-1 ring-primary/30',
+            step.status === 'in_progress' && 'bg-primary/10 text-primary-text ring-1 ring-primary/30',
             step.status === 'pending' && 'bg-muted text-muted-foreground',
           )}>
             {statusIcon(step.status)}

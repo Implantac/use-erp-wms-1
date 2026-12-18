@@ -81,7 +81,7 @@ export default function OAuthConsent() {
         <Card className="max-w-md w-full">
           <CardHeader>
             <CardTitle>Não foi possível carregar a autorização</CardTitle>
-            <CardDescription className="text-destructive">{error}</CardDescription>
+            <CardDescription className="text-destructive-text">{error}</CardDescription>
           </CardHeader>
         </Card>
       </main>
@@ -91,7 +91,7 @@ export default function OAuthConsent() {
   if (!details) {
     return (
       <main className="min-h-dvh flex items-center justify-center p-6 bg-background">
-        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+        <Loader2 className="h-6 w-6 animate-spin text-primary-text" />
       </main>
     );
   }
@@ -103,7 +103,7 @@ export default function OAuthConsent() {
       <Card className="max-w-md w-full">
         <CardHeader>
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-            <ShieldCheck className="h-7 w-7 text-primary" />
+            <ShieldCheck className="h-7 w-7 text-primary-text" />
           </div>
           <CardTitle className="text-center">Conectar {clientName}</CardTitle>
           <CardDescription className="text-center">

@@ -21,7 +21,7 @@ const riskColors: Record<string, string> = {
   low: 'bg-emerald-500/10 text-emerald-700 border-emerald-200',
   medium: 'bg-amber-500/10 text-amber-700 border-amber-200',
   high: 'bg-orange-500/10 text-orange-700 border-orange-200',
-  blocked: 'bg-destructive/10 text-destructive border-destructive/20',
+  blocked: 'bg-destructive/10 text-destructive-text border-destructive/20',
 };
 const riskLabels: Record<string, string> = { low: 'Baixo', medium: 'Médio', high: 'Alto', blocked: 'Bloqueado' };
 const statusLabels: Record<string, string> = { approved: 'Aprovado', analysis: 'Em Análise', restricted: 'Restrito', blocked: 'Bloqueado' };
@@ -104,7 +104,7 @@ export default function CreditAnalysis() {
                     <TableCell className="font-medium">{client?.name || '—'}</TableCell>
                     <TableCell>{formatBRL(p.credit_limit)}</TableCell>
                     <TableCell>{formatBRL(p.used_limit)}</TableCell>
-                    <TableCell className={p.available_limit < 0 ? 'text-destructive font-semibold' : ''}>{formatBRL(p.available_limit)}</TableCell>
+                    <TableCell className={p.available_limit < 0 ? 'text-destructive-text font-semibold' : ''}>{formatBRL(p.available_limit)}</TableCell>
                     <TableCell>
                       <span className="font-mono font-bold">{p.score_grade}</span>
                       <span className="text-xs text-muted-foreground ml-1">({p.score_numeric})</span>

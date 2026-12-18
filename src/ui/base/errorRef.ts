@@ -8,7 +8,7 @@ import { labelledRef } from "./labelledRef";
  * mas a maior parte dos formularios de negocio usa o padrao solto:
  *
  *   <div><Label>Nome *</Label><Input aria-invalid="true" />
- *        <p class="text-destructive">Nome obrigatorio</p></div>
+ *        <p class="text-destructive-text">Nome obrigatorio</p></div>
  *
  * O erro e VISIVEL, porem nao esta LIGADO ao campo: quem navega por leitor
  * de tela ouve o nome e nao o motivo da falha. Este callback ref completa
@@ -49,7 +49,7 @@ function isErrorLeaf(el: Element): el is HTMLElement {
   const t = text(el);
   if (t.length < 4 || /^[*\s]+$/.test(t)) return false;
   const cls = el.getAttribute("class") || "";
-  return el.getAttribute("role") === "alert" || /text-destructive|text-red-/.test(cls);
+  return el.getAttribute("role") === "alert" || /text-destructive-text|text-red-/.test(cls);
 }
 
 /** Sobe no maximo 2 niveis e so aceita um container com UM controle e UMA

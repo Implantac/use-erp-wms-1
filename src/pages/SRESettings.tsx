@@ -104,7 +104,7 @@ function SRESettingsInner() {
   if (loading || !s) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+        <Loader2 className="h-6 w-6 animate-spin text-primary-text" />
       </div>
     );
   }
@@ -121,7 +121,7 @@ function SRESettingsInner() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Mail className="h-4 w-4 text-primary" /> Remetente e destinatários
+            <Mail className="h-4 w-4 text-primary-text" /> Remetente e destinatários
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -157,7 +157,7 @@ function SRESettingsInner() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Clock className="h-4 w-4 text-primary" /> Janela de silêncio
+            <Clock className="h-4 w-4 text-primary-text" /> Janela de silêncio
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">

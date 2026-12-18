@@ -89,21 +89,21 @@ export default function OperationalDashboard() {
   const workCenterData = Object.entries(workCenterLoad).map(([name, value]) => ({ name, value }));
 
   const kpis = [
-    { label: 'Pedidos Ativos', value: allOrders.length, icon: FileText, color: 'text-primary' },
-    { label: 'Ordens Produção', value: productionOrders.length, icon: Factory, color: 'text-info' },
-    { label: 'Bloqueados', value: blockedOrders, icon: AlertTriangle, color: 'text-destructive' },
+    { label: 'Pedidos Ativos', value: allOrders.length, icon: FileText, color: 'text-primary-text' },
+    { label: 'Ordens Produção', value: productionOrders.length, icon: Factory, color: 'text-info-text' },
+    { label: 'Bloqueados', value: blockedOrders, icon: AlertTriangle, color: 'text-destructive-text' },
     { label: 'Aguard. Separação', value: awaitingSeparation, icon: Package, color: 'text-warning-text' },
     { label: 'Aguard. Produção', value: awaitingProduction, icon: Factory, color: 'text-warning-text' },
     { label: 'Conferência Pend.', value: pendingConference, icon: ClipboardCheck, color: 'text-accent-foreground' },
     { label: 'Aguard. Faturamento', value: awaitingBilling, icon: DollarSign, color: 'text-warning-text' },
-    { label: 'Em Trânsito', value: inTransit, icon: Truck, color: 'text-info' },
+    { label: 'Em Trânsito', value: inTransit, icon: Truck, color: 'text-info-text' },
   ];
 
   const advancedKpis = [
-    { label: 'Pedidos Atrasados', value: delayedOrders.length, icon: Clock, color: delayedOrders.length > 0 ? 'text-destructive' : 'text-success' },
-    { label: 'OTIF', value: `${otifRate.toFixed(0)}%`, icon: Target, color: otifRate >= 90 ? 'text-success' : otifRate >= 70 ? 'text-warning-text' : 'text-destructive' },
+    { label: 'Pedidos Atrasados', value: delayedOrders.length, icon: Clock, color: delayedOrders.length > 0 ? 'text-destructive-text' : 'text-success-text' },
+    { label: 'OTIF', value: `${otifRate.toFixed(0)}%`, icon: Target, color: otifRate >= 90 ? 'text-success-text' : otifRate >= 70 ? 'text-warning-text' : 'text-destructive-text' },
     { label: 'Lead Time Médio', value: `${avgLeadTime.toFixed(0)}h`, icon: Timer, color: 'text-muted-foreground' },
-    { label: 'Efic. Produção', value: `${prodEfficiency.toFixed(0)}%`, icon: TrendingUp, color: prodEfficiency >= 80 ? 'text-success' : 'text-warning-text' },
+    { label: 'Efic. Produção', value: `${prodEfficiency.toFixed(0)}%`, icon: TrendingUp, color: prodEfficiency >= 80 ? 'text-success-text' : 'text-warning-text' },
   ];
 
   return (
@@ -202,7 +202,7 @@ export default function OperationalDashboard() {
       {/* Delayed orders alert */}
       {delayedOrders.length > 0 && (
         <Card className="mt-6 border-destructive/30">
-          <CardHeader><CardTitle className="text-destructive flex items-center gap-2"><AlertTriangle className="h-5 w-5" /> Pedidos Atrasados</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-destructive-text flex items-center gap-2"><AlertTriangle className="h-5 w-5" /> Pedidos Atrasados</CardTitle></CardHeader>
           <CardContent>
             <div className="space-y-2">
               {delayedOrders.slice(0, 10).map(o => (

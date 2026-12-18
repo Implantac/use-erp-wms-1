@@ -18,7 +18,7 @@ export const LEARNING_PATHS: LearningPath[] = [
     persona: 'Consultor / TI / Key User',
     description: 'Sequência recomendada para quem vai preparar o sistema do zero até o primeiro pedido.',
     icon: ShieldCheck,
-    color: 'text-primary',
+    color: 'text-primary-text',
     modules: ['admin-empresas', 'admin-usuarios', 'admin-parametros', 'admin-seguranca', 'estoque', 'fiscal', 'comercial', 'financeiro'],
     outcome: 'Sistema parametrizado, usuários criados, primeiro pedido emitindo NF-e.',
   },

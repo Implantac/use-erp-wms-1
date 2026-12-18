@@ -12,6 +12,12 @@
     --primary: 32 88% 56%;
     --primary-foreground: 222 33% 12%;
     --primary-glow: 34 85% 64%;
+    /* Accessible foreground variants: keep vivid brand/status tokens for fills,
+       and use these darker colors for text on light surfaces. */
+    --primary-text: 28 88% 28%;
+    --success-text: 152 69% 27%;
+    --info-text: 207 90% 33%;
+    --destructive-text: 4 70% 36%;
     
     /* Background & Surfaces */
     --background: 220 20% 96%;
@@ -49,11 +55,9 @@
     
     --warning: 45 100% 51%;
     --warning-foreground: 0 0% 0%;
-    /* QA-UX (rodada 4 / WCAG AA): o amarelo da marca (45 100% 51%) tem
-       apenas 1.63:1 sobre fundo claro — e usado como TEXTO em badges de
-       prioridade, status e alertas. Mantemos --warning para fundos/icones
-       e introduzimos uma variante legivel (4.80:1) para texto. */
-    --warning-text: 38 95% 32%;
+    /* Keep the bright yellow for fills/icons; this darker amber is for text.
+       It exceeds 4.5:1 on both the light app background and white cards. */
+    --warning-text: 38 95% 29%;
     
     --info: 207 90% 54%;
     --info-foreground: 0 0% 100%;
@@ -104,6 +108,11 @@
     --primary: 32 88% 56%;
     --primary-foreground: 222 33% 12%;
     --primary-glow: 34 85% 64%;
+    /* Accessible foreground variants on the dark card/background surfaces. */
+    --primary-text: 32 95% 73%;
+    --success-text: 152 65% 65%;
+    --info-text: 207 90% 70%;
+    --destructive-text: 4 85% 72%;
     
     --background: 222 33% 15%;
     --foreground: 210 40% 98%;

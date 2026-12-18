@@ -52,7 +52,7 @@ export function XMLReviewDialog({
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <FileSearch className="h-5 w-5 text-primary" />
+            <FileSearch className="h-5 w-5 text-primary-text" />
             Revisão de Importação XML
           </DialogTitle>
         </DialogHeader>
@@ -65,7 +65,7 @@ export function XMLReviewDialog({
                 <SelectTrigger id="incoming-unit"><SelectValue placeholder="Selecione uma unidade" /></SelectTrigger>
                 <SelectContent>{allowedUnits.map(unit => <SelectItem key={unit.id} value={unit.id}>{unit.name}</SelectItem>)}</SelectContent>
               </Select>
-              {documentIssue && <p role="alert" className="text-sm text-destructive">{documentIssue}</p>}
+              {documentIssue && <p role="alert" className="text-sm text-destructive-text">{documentIssue}</p>}
             </div>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4 p-4 bg-muted/30 rounded-xl border">
               <div>
@@ -82,8 +82,8 @@ export function XMLReviewDialog({
                 <p className="text-xs text-muted-foreground font-mono">{xmlData.supplier.cnpj}</p>
               </div>
               <div className="bg-primary/10 p-2 rounded border border-primary/20">
-                <Label className="text-[10px] uppercase text-primary font-black">Pedido Vinculado</Label>
-                <p className="font-bold text-primary flex items-center gap-1">
+                <Label className="text-[10px] uppercase text-primary-text font-black">Pedido Vinculado</Label>
+                <p className="font-bold text-primary-text flex items-center gap-1">
                   <CheckCircle className="h-3 w-3" />
                   {xmlData.purchaseOrderId || 'Nenhum'}
                 </p>
@@ -92,7 +92,7 @@ export function XMLReviewDialog({
 
             <div className="space-y-3">
               <h3 className="font-bold flex items-center gap-2">
-                <Package className="h-4 w-4 text-primary" />
+                <Package className="h-4 w-4 text-primary-text" />
                 Produtos e Inteligência de Vínculos
               </h3>
               <div className="border rounded-lg overflow-hidden">
@@ -140,7 +140,7 @@ export function XMLReviewDialog({
                                   <Badge variant="secondary" className="w-fit gap-1 mb-1">
                                   <CheckCircle className="h-2 w-2" /> Vínculo OK
                                 </Badge>
-                                <span className="text-xs font-bold text-primary">{p.linkedProductName}</span>
+                                <span className="text-xs font-bold text-primary-text">{p.linkedProductName}</span>
                                 <span className="text-[10px] text-muted-foreground">{p.linkedProductId}</span>
                               </div>
                             ) : (
@@ -149,7 +149,7 @@ export function XMLReviewDialog({
                                 <Button
                                   variant="link"
                                   size="sm"
-                                  className="h-auto p-0 text-[10px] justify-start gap-1 font-bold text-primary underline decoration-primary/30"
+                                  className="h-auto p-0 text-[10px] justify-start gap-1 font-bold text-primary-text underline decoration-primary/30"
                                   onClick={() => onManualLink(idx)}
                                 >
                                   <LinkIcon className="h-2 w-2" />
@@ -187,7 +187,7 @@ export function XMLReviewDialog({
               </div>
               <div className="text-right">
                 <span className="text-[10px] uppercase font-bold text-muted-foreground">Valor Total da Nota</span>
-                <p className="text-2xl font-black text-primary">R$ {xmlData.total.toFixed(2)}</p>
+                <p className="text-2xl font-black text-primary-text">R$ {xmlData.total.toFixed(2)}</p>
               </div>
             </div>
           </div>

@@ -85,7 +85,7 @@ export default function ClientProfiles() {
                 <p className="text-2xl font-bold">{tierCounts[t]}</p>
                 <p className="text-xs text-muted-foreground">a partir de {brl(TIER_META[t].min)}</p>
               </div>
-              <div className="text-primary">{TIER_ICON[t]}</div>
+              <div className="text-primary-text">{TIER_ICON[t]}</div>
             </CardContent>
           </Card>
         ))}
@@ -190,7 +190,7 @@ function KpiCard({ icon, label, value, accent }: { icon: React.ReactNode; label:
           <p className="text-xs text-muted-foreground uppercase">{label}</p>
           <p className={`text-2xl font-bold ${accent ?? ""}`}>{value}</p>
         </div>
-        <div className="text-primary">{icon}</div>
+        <div className="text-primary-text">{icon}</div>
       </CardContent>
     </Card>
   );

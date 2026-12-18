@@ -146,7 +146,7 @@ export default function DRELedgerPage() {
                     <TableRow key={`${section}-${r.category_id}-${idx}`}>
                       <TableCell className="text-muted-foreground text-sm">{SECTION_LABEL[section] ?? section}</TableCell>
                       <TableCell className="font-medium">{r.category_name}</TableCell>
-                      <TableCell className={cn('text-right tabular-nums', Number(r.total) < 0 ? 'text-destructive' : 'text-foreground')}>
+                      <TableCell className={cn('text-right tabular-nums', Number(r.total) < 0 ? 'text-destructive-text' : 'text-foreground')}>
                         {formatBRL(Number(r.total))}
                       </TableCell>
                     </TableRow>
@@ -163,10 +163,10 @@ export default function DRELedgerPage() {
 
 function KPI({ title, value, subtitle, icon, tone }: { title: string; value: number; subtitle?: string; icon: React.ReactNode; tone: 'primary' | 'success' | 'warning' | 'danger' }) {
   const toneCls = {
-    primary: 'text-primary bg-primary/10',
-    success: 'text-success bg-success/10',
+    primary: 'text-primary-text bg-primary/10',
+    success: 'text-success-text bg-success/10',
     warning: 'text-warning-text bg-warning/10',
-    danger: 'text-destructive bg-destructive/10',
+    danger: 'text-destructive-text bg-destructive/10',
   }[tone];
   return (
     <Card>
@@ -191,8 +191,8 @@ function DRELine({ label, value, bold, highlight }: { label: string; value: numb
       <TableCell className={cn(
         'text-right tabular-nums',
         bold && 'font-semibold',
-        value < 0 && 'text-destructive',
-        value > 0 && highlight && 'text-success'
+        value < 0 && 'text-destructive-text',
+        value > 0 && highlight && 'text-success-text'
       )}>
         {formatBRL(value)}
       </TableCell>

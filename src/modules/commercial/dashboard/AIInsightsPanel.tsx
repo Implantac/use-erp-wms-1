@@ -19,7 +19,7 @@ export function AIInsightsPanel({ aiActions, aiRecs, onRefresh, isRefreshing }: 
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm font-medium flex items-center gap-2">
-            <Brain className="h-4 w-4 text-primary" />
+            <Brain className="h-4 w-4 text-primary-text" />
             Inteligência Artificial — Resumo do Dia
           </CardTitle>
           <Button size="sm" variant="outline" onClick={onRefresh} disabled={isRefreshing}>
@@ -31,7 +31,7 @@ export function AIInsightsPanel({ aiActions, aiRecs, onRefresh, isRefreshing }: 
         <div className="grid gap-4 md:grid-cols-2">
           {aiActions.filter(a => a.status === 'pending').slice(0, 4).map(action => (
             <div key={action.id} className="flex items-start gap-3 p-3 rounded-lg border bg-muted/30">
-              <Sparkles className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+              <Sparkles className="h-4 w-4 text-primary-text mt-0.5 shrink-0" />
               <div className="min-w-0">
                 <p className="text-sm font-medium">{action.title}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">{action.description}</p>
@@ -43,7 +43,7 @@ export function AIInsightsPanel({ aiActions, aiRecs, onRefresh, isRefreshing }: 
           ))}
           {aiRecs.slice(0, 4).map(rec => (
             <div key={rec.id} className="flex items-start gap-3 p-3 rounded-lg border bg-primary/5">
-              <Brain className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+              <Brain className="h-4 w-4 text-primary-text mt-0.5 shrink-0" />
               <div className="min-w-0">
                 <p className="text-sm font-medium">{rec.title}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">{rec.description}</p>

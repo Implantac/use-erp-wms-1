@@ -22,7 +22,7 @@ export function AutoReconcilePanel() {
       <CardHeader className="bg-primary/5 border-b flex flex-row items-center justify-between gap-4">
         <div>
           <CardTitle className="text-lg flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" /> Motor de Conciliação Automática
+            <Sparkles className="h-5 w-5 text-primary-text" /> Motor de Conciliação Automática
           </CardTitle>
           <CardDescription>
             Auto-concilia score ≥ 70 e lista sugestões (40–69) para revisão humana.

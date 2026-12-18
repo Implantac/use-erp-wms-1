@@ -136,7 +136,7 @@ export default function SuccessProductsDetail() {
         </div>
         <Link
           to={kind === "sem-giro" ? "/success/produtos/mais-vendidos" : "/success/produtos/sem-giro"}
-          className="text-xs text-primary hover:underline shrink-0"
+          className="text-xs text-primary-text hover:underline shrink-0"
         >
           {kind === "sem-giro" ? "Ver mais vendidos →" : "Ver produtos sem giro →"}
         </Link>

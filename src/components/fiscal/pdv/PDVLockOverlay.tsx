@@ -4,7 +4,7 @@ import { Button } from '@/ui/base/button';
 export function PDVLockOverlay({ onUnlock }: { onUnlock: () => void }) {
   return (
     <div className="absolute inset-0 z-50 bg-background/95 backdrop-blur-xl flex flex-col items-center justify-center gap-6">
-      <Lock className="h-16 w-16 text-primary" />
+      <Lock className="h-16 w-16 text-primary-text" />
       <div className="text-center">
         <p className="text-2xl font-black uppercase tracking-widest">PDV Bloqueado</p>
         <p className="text-sm text-muted-foreground mt-2">Aguardando reautenticação do operador</p>

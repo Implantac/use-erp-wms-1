@@ -237,7 +237,7 @@ export default function SlottingPlanner() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Brain className="h-5 w-5 text-primary" aria-hidden="true" />
+            <Brain className="h-5 w-5 text-primary-text" aria-hidden="true" />
             Sugestões pendentes
           </CardTitle>
         </CardHeader>

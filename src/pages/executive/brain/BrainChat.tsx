@@ -66,7 +66,7 @@ export function BrainChat({ messages, loading, input, setInput, onSend, onClear,
               {messages.length === 0 && (
                 <div className="text-center py-10 space-y-5">
                   <div className="mx-auto h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center ring-1 ring-primary/20" aria-hidden="true">
-                    <Brain className="h-8 w-8 text-primary" />
+                    <Brain className="h-8 w-8 text-primary-text" />
                   </div>
                   <div className="space-y-1">
                     <p className="text-sm font-medium">Comece uma conversa</p>
@@ -97,7 +97,7 @@ export function BrainChat({ messages, loading, input, setInput, onSend, onClear,
                     'shrink-0 h-8 w-8 rounded-full flex items-center justify-center ring-1',
                     m.role === 'user' ? 'bg-primary/15 ring-primary/30' : 'bg-gradient-to-br from-primary/20 to-orange-500/10 ring-primary/30',
                   )}>
-                    {m.role === 'user' ? <User2 className="h-4 w-4 text-primary" /> : <Brain className="h-4 w-4 text-primary" />}
+                    {m.role === 'user' ? <User2 className="h-4 w-4 text-primary-text" /> : <Brain className="h-4 w-4 text-primary-text" />}
                   </div>
                   <div className={cn('flex flex-col gap-1 max-w-[78%]', m.role === 'user' ? 'items-end' : 'items-start')}>
                     <div className={cn('rounded-2xl px-4 py-2.5 text-sm leading-relaxed', m.role === 'user' ? 'bg-primary text-primary-foreground rounded-tr-sm' : 'bg-muted rounded-tl-sm')}>
@@ -116,7 +116,7 @@ export function BrainChat({ messages, loading, input, setInput, onSend, onClear,
                             'text-[11px] rounded-lg border px-2.5 py-1.5 flex items-center gap-2',
                             a.result?.ok && 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
                             a.result?.pending_approval && 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400',
-                            !a.result?.ok && !a.result?.pending_approval && 'border-destructive/30 bg-destructive/10 text-destructive',
+                            !a.result?.ok && !a.result?.pending_approval && 'border-destructive/30 bg-destructive/10 text-destructive-text',
                           )}>
                             <Zap className="h-3 w-3 shrink-0" aria-hidden="true" />
                             <span className="font-mono font-semibold">{a.tool}</span>
@@ -134,7 +134,7 @@ export function BrainChat({ messages, loading, input, setInput, onSend, onClear,
               {loading && (
                 <div className="flex gap-3 items-center" role="status" aria-label="Cérebro processando resposta">
                   <div className="shrink-0 h-8 w-8 rounded-full bg-gradient-to-br from-primary/20 to-orange-500/10 ring-1 ring-primary/30 flex items-center justify-center" aria-hidden="true">
-                    <Brain className="h-4 w-4 text-primary animate-pulse" />
+                    <Brain className="h-4 w-4 text-primary-text animate-pulse" />
                   </div>
                   <div className="bg-muted rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5" aria-hidden="true">
                     <span className="h-2 w-2 rounded-full bg-primary/60 animate-bounce" />

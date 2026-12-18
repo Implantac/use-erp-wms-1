@@ -44,7 +44,7 @@ export default function RFIDEventsPage() {
       {/* Summary */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card><CardContent className="pt-6 flex items-center gap-3">
-          <Activity className="h-8 w-8 text-primary" />
+          <Activity className="h-8 w-8 text-primary-text" />
           <div><p className="text-2xl font-bold">{summary.eventsToday}</p><p className="text-xs text-muted-foreground">Eventos Hoje</p></div>
         </CardContent></Card>
         <Card><CardContent className="pt-6 flex items-center gap-3">

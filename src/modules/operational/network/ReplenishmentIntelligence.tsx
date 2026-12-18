@@ -85,7 +85,7 @@ export default function ReplenishmentIntelligencePage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold flex items-center gap-2">
-                <TrendingUp className="h-5 w-5 text-primary" />
+                <TrendingUp className="h-5 w-5 text-primary-text" />
                 Políticas Ativas por Produto
               </h3>
               <div className="relative w-64">

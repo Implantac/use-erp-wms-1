@@ -18,7 +18,7 @@ export function WarModeDialog({ open, onOpenChange, result, loading, onConfirm }
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[80vh]">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-destructive">
+          <DialogTitle className="flex items-center gap-2 text-destructive-text">
             <Swords className="h-5 w-5" /> Modo Guerra — Resultado da Análise
           </DialogTitle>
           <DialogDescription>
@@ -32,12 +32,12 @@ export function WarModeDialog({ open, onOpenChange, result, loading, onConfirm }
 
               {result.criticalAlerts?.length > 0 && (
                 <div>
-                  <h4 className="text-sm font-semibold mb-2 flex items-center gap-1 text-destructive">
+                  <h4 className="text-sm font-semibold mb-2 flex items-center gap-1 text-destructive-text">
                     <AlertTriangle className="h-4 w-4" /> Alertas Críticos
                   </h4>
                   <div className="space-y-1">
                     {result.criticalAlerts.map((alert: string, i: number) => (
-                      <p key={i} className="text-xs text-destructive bg-destructive/10 p-2 rounded">🔴 {alert}</p>
+                      <p key={i} className="text-xs text-destructive-text bg-destructive/10 p-2 rounded">🔴 {alert}</p>
                     ))}
                   </div>
                 </div>
@@ -74,7 +74,7 @@ export function WarModeDialog({ open, onOpenChange, result, loading, onConfirm }
               {result.kanbanReorg?.length > 0 && (
                 <div>
                   <h4 className="text-sm font-semibold mb-2 flex items-center gap-1">
-                    <ArrowRight className="h-4 w-4 text-primary" /> Movimentações Sugeridas ({result.kanbanReorg.length})
+                    <ArrowRight className="h-4 w-4 text-primary-text" /> Movimentações Sugeridas ({result.kanbanReorg.length})
                   </h4>
                   <div className="space-y-1.5">
                     {result.kanbanReorg.map((r, i) => (

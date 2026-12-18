@@ -19,7 +19,7 @@ describe("associateErrorFromDom", () => {
     const el = control(`
       <div><label>Nome *</label>
         <input aria-invalid="true">
-        <p class="text-xs text-destructive">Nome obrigatório</p>
+        <p class="text-xs text-destructive-text">Nome obrigatório</p>
       </div>`);
     associateErrorFromDom(el);
     const p = document.querySelector("p") as HTMLElement;
@@ -34,7 +34,7 @@ describe("associateErrorFromDom", () => {
       <div>
         <label>CNPJ *</label>
         <div class="flex"><input aria-invalid="true"><button type="button">Buscar</button></div>
-        <p class="text-destructive">Documento obrigatório</p>
+        <p class="text-destructive-text">Documento obrigatório</p>
       </div>`);
     associateErrorFromDom(el);
     const id = el.getAttribute("aria-describedby") || "";
@@ -43,7 +43,7 @@ describe("associateErrorFromDom", () => {
   });
 
   it("nao associa nada quando o campo nao esta invalido", () => {
-    const el = control('<div><input><p class="text-destructive">Erro de outro estado</p></div>');
+    const el = control('<div><input><p class="text-destructive-text">Erro de outro estado</p></div>');
     associateErrorFromDom(el);
     expect(el.getAttribute("aria-describedby")).toBeNull();
     expect(document.querySelector("p")?.getAttribute("role")).toBeNull();
@@ -52,7 +52,7 @@ describe("associateErrorFromDom", () => {
   it("respeita aria-describedby explicito do FormField sem duplicar", () => {
     const el = control(`
       <div><input aria-invalid="true" aria-describedby="campo-error">
-        <p id="campo-error" role="alert" class="text-destructive">Campo obrigatório</p>
+        <p id="campo-error" role="alert" class="text-destructive-text">Campo obrigatório</p>
       </div>`);
     associateErrorFromDom(el);
     expect(el.getAttribute("aria-describedby")).toBe("campo-error");
@@ -60,7 +60,7 @@ describe("associateErrorFromDom", () => {
   });
 
   it("remove a associacao quando o erro desaparece", () => {
-    const el = control('<div><input aria-invalid="true"><p class="text-destructive">Inválido</p></div>');
+    const el = control('<div><input aria-invalid="true"><p class="text-destructive-text">Inválido</p></div>');
     associateErrorFromDom(el);
     const id = el.getAttribute("aria-describedby");
     expect(id).toMatch(/^ux-err-/);
@@ -72,7 +72,7 @@ describe("associateErrorFromDom", () => {
   it("preserva descritores explicitos de dica ao limpar", () => {
     const el = control(`
       <div><input aria-invalid="true" aria-describedby="dica"><p id="dica">Texto curto</p>
-        <p class="text-destructive">Valor inválido</p></div>`);
+        <p class="text-destructive-text">Valor inválido</p></div>`);
     // "Texto curto" resolve, entao o contrato explicito e respeitado.
     associateErrorFromDom(el);
     expect(el.getAttribute("aria-describedby")).toBe("dica");
@@ -82,7 +82,7 @@ describe("associateErrorFromDom", () => {
     const el = control(`
       <div>
         <input aria-invalid="true" id="a"><input id="b">
-        <p class="text-destructive">Erro do segundo campo</p>
+        <p class="text-destructive-text">Erro do segundo campo</p>
       </div>`);
     associateErrorFromDom(el);
     expect(el.getAttribute("aria-describedby")).toBeNull();
@@ -91,8 +91,8 @@ describe("associateErrorFromDom", () => {
   it("ignora asteriscos, texto curto e dicas de botao travado", () => {
     const el = control(`
       <div><input aria-invalid="true">
-        <p class="text-destructive">*</p>
-        <p class="text-destructive" data-ux-hint>Preencha os campos para continuar</p>
+        <p class="text-destructive-text">*</p>
+        <p class="text-destructive-text" data-ux-hint>Preencha os campos para continuar</p>
       </div>`);
     associateErrorFromDom(el);
     expect(el.getAttribute("aria-describedby")).toBeNull();

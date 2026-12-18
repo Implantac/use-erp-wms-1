@@ -41,7 +41,7 @@ export function DiagnosticSheet({
       }
     }}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="sm" className={cn('gap-2', allIssues.total > 0 ? 'border-warning text-warning-text hover:bg-warning/5' : 'border-success text-success hover:bg-success/5')}>
+        <Button variant="outline" size="sm" className={cn('gap-2', allIssues.total > 0 ? 'border-warning text-warning-text hover:bg-warning/5' : 'border-success text-success-text hover:bg-success/5')}>
           <ListChecks className="h-4 w-4" />
           Inconsistências ({allIssues.total})
         </Button>
@@ -111,7 +111,7 @@ export function DiagnosticSheet({
           <div className="space-y-6">
             {(diagnosisFilter === 'all' || diagnosisFilter === 'errors') && hasFilteredErrors && (
               <div className="space-y-4">
-                <div className="flex items-center gap-2 text-destructive font-bold text-[10px] uppercase tracking-widest bg-destructive/5 p-2 rounded-t-lg border-b border-destructive/10">
+                <div className="flex items-center gap-2 text-destructive-text font-bold text-[10px] uppercase tracking-widest bg-destructive/5 p-2 rounded-t-lg border-b border-destructive/10">
                   <AlertCircle className="h-3.5 w-3.5" />
                   Erros Críticos (Bloqueantes)
                 </div>
@@ -129,7 +129,7 @@ export function DiagnosticSheet({
                           <Button variant="ghost" size="sm" onClick={() => onStepClick(idx)} className="ml-auto text-[10px] h-5">Corrigir</Button>
                         </div>
                         {filteredErrors.map((err, i) => (
-                          <div key={`err-${idx}-${i}`} className="flex gap-2 text-xs text-destructive pl-1">
+                          <div key={`err-${idx}-${i}`} className="flex gap-2 text-xs text-destructive-text pl-1">
                             <div className="w-1 h-1 rounded-full bg-destructive mt-1.5 shrink-0" />
                             <span>{highlightText(err, diagnosisSearch)}</span>
                           </div>
@@ -181,7 +181,7 @@ export function DiagnosticSheet({
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 className="h-12 w-12 mx-auto text-success opacity-20" />
+                    <CheckCircle2 className="h-12 w-12 mx-auto text-success-text opacity-20" />
                     <p className="text-sm text-muted-foreground font-medium">Nenhuma inconsistência detectada!</p>
                   </>
                 )}

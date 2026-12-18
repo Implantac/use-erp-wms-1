@@ -4,13 +4,13 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/ui/
 import { Badge } from '@/ui/base/badge';
 import { Button } from '@/ui/base/button';
 import { Separator } from '@/ui/base/separator';
-import { 
-  Download, 
-  Upload, 
-  RefreshCcw, 
-  Package, 
-  AlertTriangle, 
-  Ban, 
+import {
+  Download,
+  Upload,
+  RefreshCcw,
+  Package,
+  AlertTriangle,
+  Ban,
   ChevronRight,
   Plus,
   ArrowRightLeft,
@@ -61,8 +61,8 @@ export default function StoreOperations() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-background border-b pb-4 sticky top-0 z-10 pt-2">
           <div>
             <h1 className="text-2xl font-black uppercase tracking-tight flex items-center gap-2">
-              OPERAÇÃO DA LOJA 
-              <Badge variant="outline" className="ml-2 font-mono text-lg border-primary text-primary">
+              OPERAÇÃO DA LOJA
+              <Badge variant="outline" className="ml-2 font-mono text-lg border-primary text-primary-text">
                 {currentBranch?.name || '---'}
               </Badge>
             </h1>
@@ -113,8 +113,8 @@ export default function StoreOperations() {
               onClick={() => setActiveTab(tab as any)}
               className={cn(
                 "pb-3 text-xs font-black uppercase tracking-widest whitespace-nowrap transition-all relative",
-                activeTab === tab 
-                  ? "text-primary border-b-2 border-primary" 
+                activeTab === tab
+                  ? "text-primary-text border-b-2 border-primary"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -212,9 +212,9 @@ export default function StoreOperations() {
                       <p className="text-xs font-bold uppercase tracking-tight">Risco de Ruptura</p>
                     <p className="text-[10px] text-muted-foreground font-medium">{kpis?.ruptures || 0} produto(s) em nível crítico</p>
                     </div>
-                    <Button 
-                      size="sm" 
-                      variant="destructive" 
+                    <Button
+                      size="sm"
+                      variant="destructive"
                       className="h-7 text-[10px] font-black px-3"
                       onClick={() => setIsRequestOpen(true)}
                     >
@@ -231,19 +231,19 @@ export default function StoreOperations() {
         )}
       </div>
 
-      <ReceivingDialog 
-        isOpen={isReceivingOpen} 
-        onClose={() => setIsReceivingOpen(false)} 
+      <ReceivingDialog
+        isOpen={isReceivingOpen}
+        onClose={() => setIsReceivingOpen(false)}
       />
       <RequestDialog
         isOpen={isRequestOpen}
         onClose={() => setIsRequestOpen(false)}
       />
-      <LossDialog 
+      <LossDialog
         isOpen={isLossOpen}
         onClose={() => setIsLossOpen(false)}
       />
-      <InventoryDialog 
+      <InventoryDialog
         isOpen={isInventoryOpen}
         onClose={() => setIsInventoryOpen(false)}
       />

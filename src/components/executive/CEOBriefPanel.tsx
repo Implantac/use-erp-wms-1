@@ -60,7 +60,7 @@ export function CEOBriefPanel() {
     <Card className="border-primary/20">
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="flex items-center gap-2">
-          <Brain className="h-5 w-5 text-primary" />
+          <Brain className="h-5 w-5 text-primary-text" />
           <div>
             <CardTitle>IA CEO — Análise Estratégica</CardTitle>
             <p className="text-xs text-muted-foreground mt-1">

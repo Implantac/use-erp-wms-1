@@ -88,7 +88,7 @@ export function StepProducts({ items, productOptions, onAddProduct, onUpdateItem
                   </TableCell>
                   <TableCell>
                     <Button variant="ghost" size="icon" onClick={() => onRemoveItem(idx)} className="opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Trash2 className="h-4 w-4 text-destructive" />
+                      <Trash2 className="h-4 w-4 text-destructive-text" />
                     </Button>
                   </TableCell>
                 </TableRow>

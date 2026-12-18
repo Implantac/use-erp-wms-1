@@ -187,7 +187,7 @@ export function FiscalProviderCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <ShieldCheck className="h-5 w-5 text-primary" />
+          <ShieldCheck className="h-5 w-5 text-primary-text" />
           Assistente fiscal da empresa
           <Badge variant={emissionEnabled ? 'secondary' : allOk ? 'outline' : 'destructive'}>
             {emissionEnabled ? 'emissão liberada (fila ativa)' : allOk ? 'pronto para liberar' : 'configuração pendente'}
@@ -317,7 +317,7 @@ export function FiscalProviderCard() {
                   {c.ok ? (
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                   ) : (
-                    <CircleAlert className="h-4 w-4 text-destructive" />
+                    <CircleAlert className="h-4 w-4 text-destructive-text" />
                   )}
                   {c.label}
                 </p>

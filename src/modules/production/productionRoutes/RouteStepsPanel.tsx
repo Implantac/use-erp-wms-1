@@ -46,7 +46,7 @@ export function RouteStepsPanel({ routeId, onClose }: { routeId: string; onClose
       <CardHeader className="flex flex-row items-center justify-between pb-3">
         <div>
           <CardTitle className="text-lg flex items-center gap-2">
-            <GitBranch className="h-5 w-5 text-primary" />
+            <GitBranch className="h-5 w-5 text-primary-text" />
             Etapas da Rota
           </CardTitle>
           <div className="flex items-center gap-3 mt-1.5">
@@ -67,7 +67,7 @@ export function RouteStepsPanel({ routeId, onClose }: { routeId: string; onClose
         {showAdd && (
           <div className="border border-dashed border-primary/30 rounded-xl p-4 mb-4 bg-primary/5">
             <p className="text-sm font-semibold mb-3 flex items-center gap-2">
-              <div className="h-6 w-6 rounded-md bg-primary/10 flex items-center justify-center"><Plus className="h-3 w-3 text-primary" /></div>
+              <div className="h-6 w-6 rounded-md bg-primary/10 flex items-center justify-center"><Plus className="h-3 w-3 text-primary-text" /></div>
               Nova Etapa
             </p>
             <div className="grid grid-cols-2 gap-3 mb-3">
@@ -126,7 +126,7 @@ export function RouteStepsPanel({ routeId, onClose }: { routeId: string; onClose
                   <div key={s.id} className="flex items-center shrink-0">
                     <div className="flex flex-col items-center">
                       <div className="h-9 px-3 rounded-lg bg-primary/10 border border-primary/20 flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-primary">{s.sequence}</span>
+                        <span className="text-xs font-bold text-primary-text">{s.sequence}</span>
                         <span className="text-xs font-medium text-foreground whitespace-nowrap">{s.step_name}</span>
                       </div>
                       <span className="text-[10px] text-muted-foreground mt-0.5 font-mono">
@@ -177,7 +177,7 @@ export function RouteStepsPanel({ routeId, onClose }: { routeId: string; onClose
                         className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
                         onClick={() => removeStep(s.id)}
                       >
-                        <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                        <Trash2 className="h-3.5 w-3.5 text-destructive-text" />
                       </Button>
                     </div>
                   </div>

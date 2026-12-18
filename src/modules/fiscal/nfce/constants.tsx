@@ -10,7 +10,7 @@ import {
 import { Badge } from '@/ui/base/badge';
 
 const statusConfig: Record<string, { color: string; icon: React.ComponentType<{ className?: string }> }> = {
-  authorized: { color: 'bg-success/10 text-success', icon: CheckCircle },
+  authorized: { color: 'bg-success/10 text-success-text', icon: CheckCircle },
   cancelled: { color: 'bg-muted text-muted-foreground', icon: XCircle },
   contingency: { color: 'bg-warning/10 text-warning-text', icon: AlertTriangle },
 };

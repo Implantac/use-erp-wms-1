@@ -40,7 +40,7 @@ export function FunnelAnalytics({
                       </div>
                     </td>
                     <td className="px-4 py-3 text-center"><Badge variant="secondary" className="font-mono">{m.count}</Badge></td>
-                    <td className="px-4 py-3 text-right font-semibold text-primary">{formatBRL(m.totalValue)}</td>
+                    <td className="px-4 py-3 text-right font-semibold text-primary-text">{formatBRL(m.totalValue)}</td>
                     <td className="px-4 py-3 text-center">
                       <div className="flex items-center justify-center gap-1">
                         <Clock className="h-3 w-3 text-muted-foreground" />

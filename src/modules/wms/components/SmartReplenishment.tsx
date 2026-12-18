@@ -464,7 +464,7 @@ export function SmartReplenishment() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <RefreshCw className="h-5 w-5 text-primary animate-spin-slow" />
+              <RefreshCw className="h-5 w-5 text-primary-text animate-spin-slow" />
               <div>
                 <CardTitle>Sugestões de Reposição Inteligente</CardTitle>
                 <CardDescription>Análise preditiva de ruptura e surplus para balanceamento de malha</CardDescription>
@@ -525,7 +525,7 @@ export function SmartReplenishment() {
             />
           ) : isLoading ? (
             <div className="py-8 text-center text-muted-foreground flex flex-col items-center gap-3">
-              <RefreshCw className="h-8 w-8 animate-spin text-primary" />
+              <RefreshCw className="h-8 w-8 animate-spin text-primary-text" />
               <p className="font-medium">Analisando malha logística em tempo real...</p>
               <p className="text-xs opacity-70">Cruzando dados de ruptura, surplus e lead-times...</p>
             </div>
@@ -623,7 +623,7 @@ export function SmartReplenishment() {
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Brain className="h-5 w-5 text-primary" /> Inteligência de Abastecimento (Explicar)
+              <Brain className="h-5 w-5 text-primary-text" /> Inteligência de Abastecimento (Explicar)
             </DialogTitle>
             <DialogDescription>
               Análise preditiva do efeito da transferência na malha logística.
@@ -676,7 +676,7 @@ export function SmartReplenishment() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1">
                         <p className="text-[10px] text-muted-foreground uppercase">3. Cobertura Crítica</p>
-                        <p className={`text-sm font-bold ${simulatedSug.targetMetrics.coverageDays < 3 ? 'text-destructive' : ''}`}>
+                        <p className={`text-sm font-bold ${simulatedSug.targetMetrics.coverageDays < 3 ? 'text-destructive-text' : ''}`}>
                           {simulatedSug.targetMetrics.coverageDays.toFixed(1)} dias
                         </p>
                       </div>
@@ -697,7 +697,7 @@ export function SmartReplenishment() {
                   <div className="space-y-3">
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-muted-foreground italic text-xs">Saldo Disponível:</span>
-                      <span className="font-bold text-success">{simulatedSug.sourceMetrics.available} un</span>
+                      <span className="font-bold text-success-text">{simulatedSug.sourceMetrics.available} un</span>
                     </div>
                     
                     <div className="p-3 rounded bg-background/50 border border-dashed space-y-2">
@@ -727,7 +727,7 @@ export function SmartReplenishment() {
               </div>
 
               <div className="p-4 rounded-lg bg-primary/5 border border-primary/20">
-                <p className="text-xs font-bold text-primary uppercase mb-2">Conclusão da IA</p>
+                <p className="text-xs font-bold text-primary-text uppercase mb-2">Conclusão da IA</p>
                 <div className="text-xs space-y-2 text-muted-foreground leading-relaxed">
                   <p>• <strong>Gatilho:</strong> O estoque projetado ({simulatedSug.targetMetrics.projected}) está abaixo do mínimo ({simulatedSug.minStock}).</p>
                   <p>• <strong>Recomendação:</strong> {isStoreRequester ? 'Solicitar' : 'Transferir'} <strong>{simulatedSug.suggestedQty} unidades</strong> para restaurar a cobertura de segurança.</p>
@@ -756,7 +756,7 @@ export function SmartReplenishment() {
               {bulkConfirmStep ? (
                 <AlertTriangle className="h-6 w-6 text-amber-500" />
               ) : (
-                <CheckSquare className="h-6 w-6 text-primary" />
+                <CheckSquare className="h-6 w-6 text-primary-text" />
               )}
               {bulkConfirmStep
                 ? (isStoreRequester ? 'Confirmar envio à Fábrica' : 'Confirmar Execução Logística')
@@ -801,15 +801,15 @@ export function SmartReplenishment() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="p-4 rounded-lg bg-primary/5 border border-primary/20 text-center">
-                    <p className="text-2xl font-bold text-primary">{bulkPreviewData?.length}</p>
+                    <p className="text-2xl font-bold text-primary-text">{bulkPreviewData?.length}</p>
                     <p className="text-[10px] text-muted-foreground uppercase font-bold">Transferências</p>
                   </div>
                   <div className="p-4 rounded-lg bg-primary/5 border border-primary/20 text-center">
-                    <p className="text-2xl font-bold text-primary">{selectedIds.size}</p>
+                    <p className="text-2xl font-bold text-primary-text">{selectedIds.size}</p>
                     <p className="text-[10px] text-muted-foreground uppercase font-bold">Itens Totais</p>
                   </div>
                   <div className="p-4 rounded-lg bg-primary/5 border border-primary/20 text-center">
-                    <p className="text-2xl font-bold text-primary">
+                    <p className="text-2xl font-bold text-primary-text">
                       {String(bulkPreviewData?.reduce((acc: number, group: any) => acc + (group.itens as any[]).reduce((iAcc: number, i: any) => iAcc + Number(i.quantidade), 0), 0))}
                     </p>
 
@@ -923,7 +923,7 @@ export function SmartReplenishment() {
                                 type="number"
                                 value={item.quantidade}
                                 onChange={(e) => handleUpdateQuantity(item.id, Number(e.target.value), item.maxAvailable)}
-                                className={`h-7 w-20 text-right text-xs font-bold ${item.isInvalid ? 'border-destructive text-destructive' : 'text-primary'}`}
+                                className={`h-7 w-20 text-right text-xs font-bold ${item.isInvalid ? 'border-destructive text-destructive-text' : 'text-primary-text'}`}
                                 onBlur={(e) => {
                                   if (Number(e.target.value) <= 0) {
                                     handleUpdateQuantity(item.id, 1, item.maxAvailable);
@@ -933,7 +933,7 @@ export function SmartReplenishment() {
                               />
                             </div>
                             {item.isInvalid && (
-                              <span className="text-[8px] text-destructive font-semibold">Max: {item.maxAvailable}</span>
+                              <span className="text-[8px] text-destructive-text font-semibold">Max: {item.maxAvailable}</span>
                             )}
                           </div>
                         </TableCell>
@@ -943,7 +943,7 @@ export function SmartReplenishment() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-7 w-7 text-muted-foreground hover:text-primary"
+                                className="h-7 w-7 text-muted-foreground hover:text-primary-text"
                                 onClick={() => handleResetQuantity(item.id)}
                                 title="Restaurar valor original"
                               >
@@ -953,7 +953,7 @@ export function SmartReplenishment() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-7 w-7 text-muted-foreground hover:text-destructive"
+                              className="h-7 w-7 text-muted-foreground hover:text-destructive-text"
                               onClick={() => handleRemoveItem(item.id)}
                               title="Remover item"
                             >
@@ -1009,7 +1009,7 @@ export function SmartReplenishment() {
                     variant="ghost"
                     size="icon"
                     onClick={() => setShowClearConfirm(true)}
-                    className="h-8 w-8 text-destructive hover:bg-destructive/10"
+                    className="h-8 w-8 text-destructive-text hover:bg-destructive/10"
                     title="Limpar Histórico e Cache (Ctrl+Del / Ctrl+Backspace)"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -1076,7 +1076,7 @@ export function SmartReplenishment() {
       <Dialog open={showClearConfirm} onOpenChange={setShowClearConfirm}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-destructive">
+            <DialogTitle className="flex items-center gap-2 text-destructive-text">
               <AlertTriangle className="h-5 w-5" />
               Limpar Tudo?
             </DialogTitle>

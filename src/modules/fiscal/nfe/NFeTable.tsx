@@ -83,7 +83,7 @@ export function NFeTable({
                             <Download className="mr-2 h-4 w-4" />Download XML
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
-                          <DropdownMenuItem onClick={() => onCancel(nfe)} className="text-destructive">
+                          <DropdownMenuItem onClick={() => onCancel(nfe)} className="text-destructive-text">
                             <XCircle className="mr-2 h-4 w-4" />Cancelar NF-e
                           </DropdownMenuItem>
                         </>

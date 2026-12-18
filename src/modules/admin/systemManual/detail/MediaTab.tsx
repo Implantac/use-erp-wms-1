@@ -8,7 +8,7 @@ export function MediaTab({ manual }: { manual: ModuleManual }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Video className="h-4 w-4 text-primary" /> Vídeo de operação
+            <Video className="h-4 w-4 text-primary-text" /> Vídeo de operação
           </CardTitle>
           <CardDescription>
             Grave um vídeo curto (2–5 min) navegando as telas reais e vincule aqui. Use ferramentas como Loom, Zight ou OBS.
@@ -39,7 +39,7 @@ export function MediaTab({ manual }: { manual: ModuleManual }) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Camera className="h-4 w-4 text-primary" /> Capturas de tela sugeridas
+              <Camera className="h-4 w-4 text-primary-text" /> Capturas de tela sugeridas
             </CardTitle>
             <CardDescription>
               Recomendações de prints para ilustrar o treinamento. Substitua os placeholders por imagens reais da sua operação.

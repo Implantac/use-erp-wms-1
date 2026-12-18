@@ -64,13 +64,13 @@ export default function OrderPicking() {
   const stageBadge = (s: OrderRow['stage']) => {
     switch (s) {
       case 'reserved':
-        return <Badge className="bg-info/10 text-info border-info/30">Reservado</Badge>;
+        return <Badge className="bg-info/10 text-info-text border-info/30">Reservado</Badge>;
       case 'partial_picked':
         return <Badge className="bg-warning/10 text-warning-text border-warning/30">Separação parcial</Badge>;
       case 'picked':
-        return <Badge className="bg-success/10 text-success border-success/30">Separado</Badge>;
+        return <Badge className="bg-success/10 text-success-text border-success/30">Separado</Badge>;
       case 'shipped':
-        return <Badge className="bg-primary/10 text-primary border-primary/30">Expedido</Badge>;
+        return <Badge className="bg-primary/10 text-primary-text border-primary/30">Expedido</Badge>;
       default:
         return <Badge variant="outline">—</Badge>;
     }

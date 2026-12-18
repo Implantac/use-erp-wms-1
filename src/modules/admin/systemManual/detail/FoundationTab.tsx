@@ -8,7 +8,7 @@ export function FoundationTab({ foundation }: { foundation: ModuleFoundation }) 
       <Card className="border-primary/30 bg-gradient-to-br from-primary/5 via-transparent to-transparent">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Target className="h-4 w-4 text-primary" /> Conceito-chave
+            <Target className="h-4 w-4 text-primary-text" /> Conceito-chave
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -20,7 +20,7 @@ export function FoundationTab({ foundation }: { foundation: ModuleFoundation }) 
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Gauge className="h-4 w-4 text-primary" /> Indicadores que importam
+              <Gauge className="h-4 w-4 text-primary-text" /> Indicadores que importam
             </CardTitle>
             <CardDescription>Métricas para acompanhar a saúde do módulo.</CardDescription>
           </CardHeader>
@@ -30,7 +30,7 @@ export function FoundationTab({ foundation }: { foundation: ModuleFoundation }) 
                 <div key={i} className="rounded-lg border p-3 bg-muted/20">
                   <p className="font-semibold text-sm">{m.name}</p>
                   <p className="text-xs text-muted-foreground mt-1"><span className="font-mono">{m.formula}</span></p>
-                  <p className="text-xs mt-2"><span className="text-primary font-medium">Meta:</span> {m.target}</p>
+                  <p className="text-xs mt-2"><span className="text-primary-text font-medium">Meta:</span> {m.target}</p>
                 </div>
               ))}
             </div>
@@ -42,7 +42,7 @@ export function FoundationTab({ foundation }: { foundation: ModuleFoundation }) 
         <Card className="border-primary/20 bg-primary/5">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Link2 className="h-4 w-4 text-primary" /> Ecossistema & Dependências
+              <Link2 className="h-4 w-4 text-primary-text" /> Ecossistema & Dependências
             </CardTitle>
             <CardDescription>Este módulo faz parte de um organismo vivo. Veja as conexões.</CardDescription>
           </CardHeader>
@@ -51,17 +51,17 @@ export function FoundationTab({ foundation }: { foundation: ModuleFoundation }) 
               {foundation.integrations.map((it, i) => (
                 <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-background border hover:border-primary/40 transition-colors">
                   <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                    <Activity className="h-3 w-3 text-primary" />
+                    <Activity className="h-3 w-3 text-primary-text" />
                   </div>
                   <div className="space-y-1">
-                    <p className="text-sm font-bold text-primary uppercase text-[10px] tracking-wider">{it.with}</p>
+                    <p className="text-sm font-bold text-primary-text uppercase text-[10px] tracking-wider">{it.with}</p>
                     <p className="text-sm text-foreground/80 leading-relaxed">{it.what}</p>
                   </div>
                 </div>
               ))}
               <div className="mt-4 p-3 rounded-lg border border-dashed border-primary/30 flex items-center justify-between group cursor-pointer hover:bg-primary/5 transition-colors" onClick={() => document.querySelector<HTMLButtonElement>('[value="ecosystem"]')?.click()}>
                 <span className="text-xs font-medium text-muted-foreground">Ver mapa completo no Ecossistema</span>
-                <ArrowRight className="h-3 w-3 text-primary group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="h-3 w-3 text-primary-text group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           </CardContent>

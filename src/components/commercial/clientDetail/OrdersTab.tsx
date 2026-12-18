@@ -18,7 +18,7 @@ export function OrdersTab({ clientOrders }: { clientOrders: any[] }) {
             <div key={order.id} className="flex items-center justify-between border rounded-lg px-4 py-3">
               <div className="flex items-center gap-3">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
-                  <ShoppingCart className="h-4 w-4 text-primary" />
+                  <ShoppingCart className="h-4 w-4 text-primary-text" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">

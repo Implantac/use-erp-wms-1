@@ -32,7 +32,7 @@ export function ExecutiveMarginsTab({ productMargins, lowMarginProducts }: Props
                         <span>Receita: {fmt(p.revenue)}</span><span>·</span><span>Qtd: {p.qty}</span>
                       </div>
                     </div>
-                    <Badge className={cn('text-[10px]', p.marginPct >= 30 ? 'bg-emerald-500/20 text-emerald-700' : p.marginPct >= 15 ? 'bg-blue-500/20 text-blue-700' : 'bg-destructive/20 text-destructive')}>
+                    <Badge className={cn('text-[10px]', p.marginPct >= 30 ? 'bg-emerald-500/20 text-emerald-700' : p.marginPct >= 15 ? 'bg-blue-500/20 text-blue-700' : 'bg-destructive/20 text-destructive-text')}>
                       {p.marginPct}%
                     </Badge>
                   </div>
@@ -46,7 +46,7 @@ export function ExecutiveMarginsTab({ productMargins, lowMarginProducts }: Props
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2"><TrendingDown className="h-4 w-4 text-destructive" />Produtos com Margem Baixa (&lt;15%)</CardTitle>
+            <CardTitle className="text-sm flex items-center gap-2"><TrendingDown className="h-4 w-4 text-destructive-text" />Produtos com Margem Baixa (&lt;15%)</CardTitle>
           </CardHeader>
           <CardContent>
             {lowMarginProducts.length > 0 ? (
@@ -75,7 +75,7 @@ export function ExecutiveMarginsTab({ productMargins, lowMarginProducts }: Props
       {productMargins.length > 0 && (
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2"><BarChart3 className="h-4 w-4 text-primary" />Margem por Produto (Top 10)</CardTitle>
+            <CardTitle className="text-sm flex items-center gap-2"><BarChart3 className="h-4 w-4 text-primary-text" />Margem por Produto (Top 10)</CardTitle>
           </CardHeader>
           <CardContent>
             <ChartContainer config={{ marginPct: { label: 'Margem %', color: 'hsl(var(--chart-1))' } }} className="h-[300px]">

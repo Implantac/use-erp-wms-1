@@ -77,12 +77,12 @@ export function PrimaryKPICards({ kpis }: Props) {
 
 export function SecondaryKPICards({ kpis }: Props) {
   const items = [
-    { icon: Users, color: 'text-primary', label: 'Clientes Ativos', value: kpis?.activeClients || 0 },
-    { icon: AlertTriangle, color: 'text-destructive', label: 'Em Risco', value: kpis?.clientsAtRisk || 0 },
-    { icon: Target, color: 'text-primary', label: 'Ticket Médio', value: fmt(kpis?.avgTicket || 0) },
+    { icon: Users, color: 'text-primary-text', label: 'Clientes Ativos', value: kpis?.activeClients || 0 },
+    { icon: AlertTriangle, color: 'text-destructive-text', label: 'Em Risco', value: kpis?.clientsAtRisk || 0 },
+    { icon: Target, color: 'text-primary-text', label: 'Ticket Médio', value: fmt(kpis?.avgTicket || 0) },
     { icon: Factory, color: 'text-orange-500', label: 'Efic. Produção', value: `${kpis?.prodEfficiency || 0}%` },
     { icon: Activity, color: 'text-emerald-600', label: 'Caixa 30d', value: fmt(kpis?.cashFlowProjection30d || 0) },
-    { icon: Package, color: 'text-destructive', label: 'Estoque Crítico', value: kpis?.lowStockProducts || 0 },
+    { icon: Package, color: 'text-destructive-text', label: 'Estoque Crítico', value: kpis?.lowStockProducts || 0 },
   ];
 
   return (
@@ -110,7 +110,7 @@ export function TargetAttainmentBar({ kpis }: Props) {
       <CardContent className="p-4">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
-            <Target className="h-4 w-4 text-primary" />
+            <Target className="h-4 w-4 text-primary-text" />
             <span className="text-sm font-medium">Meta de Vendas</span>
           </div>
           <span className="text-sm font-bold">{kpis.targetAttainment || 0}%</span>

@@ -36,7 +36,7 @@ export function ModulesGrid({
               <Card className={`h-full transition-all hover:shadow-elevation-3 hover:-translate-y-0.5 ${completed ? 'border-green-500/40 bg-green-500/[0.02]' : 'hover:border-primary/50'}`}>
                 <CardHeader>
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-inset ring-primary/20 relative">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary-text ring-1 ring-inset ring-primary/20 relative">
                       <Icon className="h-5 w-5" />
                       {completed && (
                         <span className="absolute -top-1.5 -right-1.5 bg-green-500 text-white rounded-full h-5 w-5 flex items-center justify-center ring-2 ring-background">
@@ -51,7 +51,7 @@ export function ModulesGrid({
                       </Badge>
                     </div>
                   </div>
-                  <CardTitle className="text-lg mt-3 group-hover:text-primary transition-colors">
+                  <CardTitle className="text-lg mt-3 group-hover:text-primary-text transition-colors">
                     {m.title}
                   </CardTitle>
                   <CardDescription className="line-clamp-2">{beg.inPlainWords}</CardDescription>
@@ -59,7 +59,7 @@ export function ModulesGrid({
                 <CardContent>
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>⏱ {beg.timeToLearn}</span>
-                    <span className="flex items-center gap-1 text-primary font-medium">
+                    <span className="flex items-center gap-1 text-primary-text font-medium">
                       {completed ? 'Revisar' : 'Abrir guia'} <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
                     </span>
                   </div>

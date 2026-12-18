@@ -10,7 +10,7 @@ export function RulesTab({ foundation }: { foundation: ModuleFoundation }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Shield className="h-4 w-4 text-primary" /> Regras de negócio
+            <Shield className="h-4 w-4 text-primary-text" /> Regras de negócio
           </CardTitle>
           <CardDescription>
             As invariantes que o sistema aplica. Regras <strong className="text-rose-500">bloqueantes</strong> não podem ser
@@ -41,7 +41,7 @@ export function RulesTab({ foundation }: { foundation: ModuleFoundation }) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Clock className="h-4 w-4 text-primary" /> Rotina cronológica
+              <Clock className="h-4 w-4 text-primary-text" /> Rotina cronológica
             </CardTitle>
             <CardDescription>Ritual sugerido pelo consultor de implantação.</CardDescription>
           </CardHeader>
@@ -50,7 +50,7 @@ export function RulesTab({ foundation }: { foundation: ModuleFoundation }) {
               {foundation.routines.map((r, i) => (
                 <div key={i} className="relative">
                   <div className="absolute -left-[27px] top-1 h-3 w-3 rounded-full bg-primary ring-4 ring-background" />
-                  <p className="text-xs uppercase tracking-wide font-semibold text-primary">{r.when}</p>
+                  <p className="text-xs uppercase tracking-wide font-semibold text-primary-text">{r.when}</p>
                   <p className="text-sm text-foreground mt-1">{r.action}</p>
                   <p className="text-xs text-muted-foreground mt-1">
                     <Users className="h-3 w-3 inline mr-1" />

@@ -55,7 +55,7 @@ function ReportDetail({ data }: { data: DailyReportData }) {
       {/* Receivables Overdue */}
       {data.receivables_overdue.items.length > 0 && (
         <Card>
-          <CardHeader><CardTitle className="text-base text-destructive">⚠️ Títulos a Receber em Atraso</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-base text-destructive-text">⚠️ Títulos a Receber em Atraso</CardTitle></CardHeader>
           <CardContent className="p-0">
             <Table>
               <TableHeader>

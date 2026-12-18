@@ -188,7 +188,7 @@ export function Sidebar() {
         {!sidebarCollapsed && (
           <div className="px-4 py-3 animate-fade-in">
             <div className="relative group">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-sidebar-foreground/60 group-focus-within:text-primary transition-colors" />
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-sidebar-foreground/60 group-focus-within:text-primary-text transition-colors" />
                 <Input
                   placeholder="Buscar no menu..."
                   value={searchQuery}

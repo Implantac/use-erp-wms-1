@@ -93,7 +93,7 @@ export default function ReturnsPage() {
                   <div className="grid grid-cols-2 gap-1 pt-1 bg-muted/50 rounded-md p-2">
                     <span>Total: <strong>{ret.totalItems}</strong></span>
                     <span>Aprovados: <strong className="text-green-600">{ret.approvedItems}</strong></span>
-                    <span>Rejeitados: <strong className="text-destructive">{ret.rejectedItems}</strong></span>
+                    <span>Rejeitados: <strong className="text-destructive-text">{ret.rejectedItems}</strong></span>
                     <span>Destino: <strong>{ret.destination}</strong></span>
                   </div>
                   <div className="flex gap-2">

@@ -63,7 +63,7 @@ export default function PluginMarketplace() {
           <Card key={plugin.id} className="flex flex-col h-full transition-all hover:border-primary/50 group">
             <CardHeader>
               <div className="flex justify-between items-start mb-2">
-                <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary-text">
                   <Puzzle className="h-6 w-6" />
                 </div>
                 <Badge variant="secondary" className="text-[10px]">{plugin.category}</Badge>
@@ -102,7 +102,7 @@ export default function PluginMarketplace() {
       <div className="mt-12 bg-primary/5 rounded-2xl p-8 border border-primary/10">
         <div className="flex flex-col md:flex-row items-center gap-8">
           <div className="flex-1 space-y-4">
-            <Badge className="bg-primary/20 text-primary hover:bg-primary/30 border-none">DEVELOPER PROGRAM</Badge>
+            <Badge className="bg-primary/20 text-primary-text hover:bg-primary/30 border-none">DEVELOPER PROGRAM</Badge>
             <h3 className="text-2xl font-black tracking-tighter uppercase">Crie seu próprio plugin</h3>
             <p className="text-muted-foreground text-sm">
               Use nossa SDK oficial e GraphQL API para construir extensões que resolvem problemas específicos do seu nicho.

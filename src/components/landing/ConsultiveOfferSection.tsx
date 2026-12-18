@@ -36,7 +36,7 @@ export default function ConsultiveOfferSection({ onWhatsApp }: Props) {
             >
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                  <p.icon className="h-5 w-5 text-primary" />
+                  <p.icon className="h-5 w-5 text-primary-text" />
                 </div>
                 <h3 className="font-bold text-foreground">{p.title}</h3>
               </div>
@@ -48,16 +48,16 @@ export default function ConsultiveOfferSection({ onWhatsApp }: Props) {
         {/* Lead filter + CTA */}
         <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-br from-primary/5 to-primary/[0.02] border border-primary/15 text-center relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-primary/25 to-transparent" />
-          <p className="text-xs font-bold text-primary uppercase tracking-widest mb-4">Esse sistema é para você?</p>
+          <p className="text-xs font-bold text-primary-text uppercase tracking-widest mb-4">Esse sistema é para você?</p>
           <p className="text-lg md:text-xl font-bold text-foreground mb-2">
-            A USE SISTEMAS é para empresas que querem <span className="text-primary">crescer com controle.</span>
+            A USE SISTEMAS é para empresas que querem <span className="text-primary-text">crescer com controle.</span>
           </p>
           <p className="text-sm text-muted-foreground mb-6 max-w-lg mx-auto">
             Se sua empresa precisa de organização para escalar — menos retrabalho, mais lucro e decisões baseadas em dados — foi feita para você.
           </p>
           <div className="flex flex-wrap gap-3 justify-center mb-6 max-w-md mx-auto">
             {['Indústrias', 'Atacado', 'Produção sob encomenda', 'Varejo'].map(s => (
-              <span key={s} className="flex items-center gap-1.5 text-xs font-semibold text-primary/80 bg-primary/5 border border-primary/10 rounded-full px-3 py-1">
+              <span key={s} className="flex items-center gap-1.5 text-xs font-semibold text-primary-text bg-primary/5 border border-primary/10 rounded-full px-3 py-1">
                 <CheckCircle2 className="h-3 w-3" />{s}
               </span>
             ))}

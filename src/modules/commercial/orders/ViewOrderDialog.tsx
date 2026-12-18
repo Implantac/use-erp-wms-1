@@ -40,7 +40,7 @@ export function ViewOrderDialog({
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-                      <FileText className="h-6 w-6 text-primary" />
+                      <FileText className="h-6 w-6 text-primary-text" />
                     </div>
                     <div>
                       <DialogTitle className="text-xl">
@@ -129,7 +129,7 @@ export function ViewOrderDialog({
                       </Button>
                     )}
                     {(order.commercial_approval !== 'approved' || order.financial_approval !== 'approved') && (
-                      <Button size="sm" variant="ghost" className="text-xs gap-1 text-destructive" onClick={() => onApprove(order.id, order.commercial_approval !== 'rejected' ? 'commercial_approval' : 'financial_approval', 'rejected')}>
+                      <Button size="sm" variant="ghost" className="text-xs gap-1 text-destructive-text" onClick={() => onApprove(order.id, order.commercial_approval !== 'rejected' ? 'commercial_approval' : 'financial_approval', 'rejected')}>
                         <ShieldAlert className="h-3 w-3" /> Rejeitar
                       </Button>
                     )}
@@ -168,7 +168,7 @@ export function ViewOrderDialog({
                             <td className="px-4 py-3 text-right">{formatBRL(item.unit_price)}</td>
                             <td className="px-4 py-3 text-right">
                               {item.discount > 0 ? (
-                                <span className="text-destructive">-{formatBRL(item.discount)}</span>
+                                <span className="text-destructive-text">-{formatBRL(item.discount)}</span>
                               ) : '—'}
                             </td>
                             <td className="px-4 py-3 text-right font-semibold">{formatBRL(item.total)}</td>
@@ -188,7 +188,7 @@ export function ViewOrderDialog({
                       <span>{formatBRL(order.subtotal)}</span>
                     </div>
                     {order.discount > 0 && (
-                      <div className="flex justify-between text-destructive">
+                      <div className="flex justify-between text-destructive-text">
                         <span>Desconto</span>
                         <span>-{formatBRL(order.discount)}</span>
                       </div>
@@ -202,7 +202,7 @@ export function ViewOrderDialog({
                     <Separator />
                     <div className="flex justify-between text-base font-bold">
                       <span>Total</span>
-                      <span className="text-primary">{formatBRL(order.total)}</span>
+                      <span className="text-primary-text">{formatBRL(order.total)}</span>
                     </div>
                   </CardContent>
                 </Card>

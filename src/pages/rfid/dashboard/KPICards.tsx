@@ -28,7 +28,7 @@ export function KPICards({ loading, summary, tagAlertsCount, offlineReadersCount
     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
       <Card className="border-l-4 border-l-primary">
         <CardContent className="pt-5 pb-4">
-          <div className="flex items-center gap-2 mb-1"><Radio className="h-4 w-4 text-primary" /><span className="text-xs font-medium text-muted-foreground">Leitores</span></div>
+          <div className="flex items-center gap-2 mb-1"><Radio className="h-4 w-4 text-primary-text" /><span className="text-xs font-medium text-muted-foreground">Leitores</span></div>
           <p className="text-2xl font-bold tabular-nums">{summary.totalReaders}</p>
           <p className="text-xs text-muted-foreground">{summary.activeReaders} ativos</p>
         </CardContent>
@@ -56,7 +56,7 @@ export function KPICards({ loading, summary, tagAlertsCount, offlineReadersCount
       </Card>
       <Card className="border-l-4 border-l-destructive">
         <CardContent className="pt-5 pb-4">
-          <div className="flex items-center gap-2 mb-1"><WifiOff className="h-4 w-4 text-destructive" /><span className="text-xs font-medium text-muted-foreground">Offline</span></div>
+          <div className="flex items-center gap-2 mb-1"><WifiOff className="h-4 w-4 text-destructive-text" /><span className="text-xs font-medium text-muted-foreground">Offline</span></div>
           <p className="text-2xl font-bold tabular-nums">{offlineReadersCount}</p>
           <p className="text-xs text-muted-foreground">leitores sem sinal</p>
         </CardContent>

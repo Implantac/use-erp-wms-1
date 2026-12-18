@@ -5,9 +5,9 @@ import { cn } from '@/lib/utils';
 import { TrendingUp, TrendingDown, Info } from 'lucide-react';
 
 const statusColors: Record<string, string> = {
-  good: 'bg-success/10 text-success border-success/30',
+  good: 'bg-success/10 text-success-text border-success/30',
   warning: 'bg-warning/10 text-warning-text border-warning/30',
-  critical: 'bg-destructive/10 text-destructive border-destructive/30',
+  critical: 'bg-destructive/10 text-destructive-text border-destructive/30',
 };
 
 const statusLabels: Record<string, string> = {
@@ -60,7 +60,7 @@ export function FinancialIndicatorsPanel() {
                           <span className="text-sm text-muted-foreground">{ind.unit}</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <div className={cn('flex items-center gap-0.5 text-xs', isUp ? 'text-success' : 'text-destructive')}>
+                          <div className={cn('flex items-center gap-0.5 text-xs', isUp ? 'text-success-text' : 'text-destructive-text')}>
                             {isUp ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
                             {isUp ? '+' : ''}{variation.toFixed(ind.unit === 'x' ? 2 : 1)}
                           </div>

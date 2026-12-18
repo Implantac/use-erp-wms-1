@@ -139,7 +139,7 @@ export function ForecastVsActual({ reps }: Props) {
       {/* Header + filtro */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-primary" />
+          <Sparkles className="h-4 w-4 text-primary-text" />
           <h3 className="text-sm font-semibold">Forecast IA × Realizado</h3>
           <span className="text-xs text-muted-foreground">
             baseado em pipeline ponderado + pedidos confirmados
@@ -248,7 +248,7 @@ export function ForecastVsActual({ reps }: Props) {
                       </div>
                       <div className="col-span-2 text-right">
                         <p className="text-[10px] uppercase text-muted-foreground">Forecast IA</p>
-                        <p className="text-sm font-semibold text-primary">{formatBRL(r.forecast)}</p>
+                        <p className="text-sm font-semibold text-primary-text">{formatBRL(r.forecast)}</p>
                       </div>
                       <div className="col-span-3">
                         {r.target > 0 ? (

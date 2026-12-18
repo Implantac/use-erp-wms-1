@@ -50,7 +50,7 @@ export default function FinancialDashboard() {
 
       {loading && <p role="status">{companyId ? 'Carregando dados financeiros...' : 'Selecione uma empresa para consultar os dados financeiros.'}</p>}
       {failed && (
-        <div role="alert" className="rounded-md border border-destructive p-4 text-destructive">
+        <div role="alert" className="rounded-md border border-destructive p-4 text-destructive-text">
           Não foi possível consultar todos os dados financeiros. Nenhum total parcial será exibido como consolidado.
           <Button variant="outline" className="ml-3" onClick={() => {
             void banks.refetch(); void receivables.refetch(); void payables.refetch();

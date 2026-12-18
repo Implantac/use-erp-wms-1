@@ -71,7 +71,7 @@ export function HowToTab() {
             { step: '4', icon: '🏭', title: 'Ação WMS é executada', desc: 'O recebimento é atualizado, o picking marcado, ou uma transferência criada automaticamente.' },
           ].map(s => (
             <div key={s.step} className="flex gap-3">
-              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-sm font-bold text-primary shrink-0">{s.step}</div>
+              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-sm font-bold text-primary-text shrink-0">{s.step}</div>
               <div>
                 <p className="font-medium text-foreground">{s.icon} {s.title}</p>
                 <p>{s.desc}</p>

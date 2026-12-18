@@ -177,7 +177,7 @@ export default function OrderReservations() {
                     </TableCell>
                     <TableCell>
                       {o.reservation_status === 'reserved' && (
-                        <Badge className="bg-success/10 text-success border-success/30">
+                        <Badge className="bg-success/10 text-success-text border-success/30">
                           <CheckCircle className="h-3 w-3 mr-1" />
                           {o.reserved_lines} linha(s) reservada(s)
                         </Badge>

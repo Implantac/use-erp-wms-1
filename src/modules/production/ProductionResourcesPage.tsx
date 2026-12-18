@@ -34,9 +34,9 @@ const statusStyles: Record<string, string> = {
 const emptyResource: Partial<ProductionResource> = { code: '', name: '', resource_type: 'machine', sector_id: null, line_id: null, capacity_per_hour: 0, cost_per_hour: 0, status: 'available', is_active: true, notes: '' };
 
 const kpiConfig = [
-  { label: 'Total Recursos', icon: Wrench, color: 'text-primary', ring: 'ring-primary/20' },
-  { label: 'Máquinas', icon: Cog, color: 'text-info', ring: 'ring-info/20' },
-  { label: 'Cap. Total/h', icon: Monitor, color: 'text-success', ring: 'ring-success/20' },
+  { label: 'Total Recursos', icon: Wrench, color: 'text-primary-text', ring: 'ring-primary/20' },
+  { label: 'Máquinas', icon: Cog, color: 'text-info-text', ring: 'ring-info/20' },
+  { label: 'Cap. Total/h', icon: Monitor, color: 'text-success-text', ring: 'ring-success/20' },
   { label: 'Custo/h Total', icon: DollarSign, color: 'text-warning-text', ring: 'ring-warning/20' },
 ];
 
@@ -144,7 +144,7 @@ export default function ProductionResourcesPage() {
                 const TypeIcon = typeIcons[r.resource_type] || Wrench;
                 return (
                   <TableRow key={r.id} className="group hover:bg-muted/30">
-                    <TableCell className="font-mono font-bold text-primary">{r.code}</TableCell>
+                    <TableCell className="font-mono font-bold text-primary-text">{r.code}</TableCell>
                     <TableCell className="font-medium">{r.name}</TableCell>
                     <TableCell className="hidden sm:table-cell">
                       <Badge variant="outline" className="gap-1">
@@ -164,7 +164,7 @@ export default function ProductionResourcesPage() {
                     <TableCell>
                       <div className="flex gap-1 justify-end sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(r)}><Pencil className="h-4 w-4" /></Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setDeleteId(r.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setDeleteId(r.id)}><Trash2 className="h-4 w-4 text-destructive-text" /></Button>
                       </div>
                     </TableCell>
                   </TableRow>
@@ -179,7 +179,7 @@ export default function ProductionResourcesPage() {
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center"><Wrench className="h-4 w-4 text-primary" /></div>
+              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center"><Wrench className="h-4 w-4 text-primary-text" /></div>
               {editing ? 'Editar Recurso' : 'Novo Recurso'}
             </DialogTitle>
             <DialogDescription>Cadastre máquinas, operadores ou postos de trabalho</DialogDescription>
@@ -248,7 +248,7 @@ export default function ProductionResourcesPage() {
       <Dialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-destructive" />Confirmar Exclusão</DialogTitle>
+            <DialogTitle className="flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-destructive-text" />Confirmar Exclusão</DialogTitle>
             <DialogDescription>Esta ação não pode ser desfeita. Deseja realmente excluir este recurso?</DialogDescription>
           </DialogHeader>
           <DialogFooter>

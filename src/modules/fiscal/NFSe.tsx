@@ -70,7 +70,7 @@ export default function NFSePage() {
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)]">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><FilePlus className="h-5 w-5 text-primary" />Novo documento</CardTitle>
+            <CardTitle className="flex items-center gap-2"><FilePlus className="h-5 w-5 text-primary-text" />Novo documento</CardTitle>
           </CardHeader>
           <CardContent>
             <form className="grid gap-4 md:grid-cols-2" onSubmit={submit}>

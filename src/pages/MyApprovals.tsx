@@ -95,7 +95,7 @@ export default function MyApprovals() {
 
       {isLoading ? (
         <div className="flex justify-center py-12" role="status" aria-live="polite" aria-label="Carregando aprovações">
-          <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
+          <Loader2 className="h-6 w-6 animate-spin text-primary-text" aria-hidden="true" />
           <span className="sr-only">Carregando aprovações…</span>
         </div>
       ) : grouped.length === 0 ? (

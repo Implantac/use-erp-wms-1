@@ -25,7 +25,7 @@ export function OrderTimeline({ orderId }: { orderId: string }) {
               {h.changed_by && ` • ${h.changed_by}`}
             </p>
             {h.observation && <p className="text-xs mt-1">{h.observation}</p>}
-            {h.block_reason && <p className="text-xs text-destructive mt-1">Motivo: {h.block_reason}</p>}
+            {h.block_reason && <p className="text-xs text-destructive-text mt-1">Motivo: {h.block_reason}</p>}
           </div>
         </div>
       ))}

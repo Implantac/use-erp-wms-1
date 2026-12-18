@@ -28,7 +28,7 @@ export function TimeEntryDetailsDialog({ open, onOpenChange, entry }: Props) {
               <div><p className="text-sm text-muted-foreground">Tempo Total</p><p className="font-medium">{getElapsedTime(entry)}</p></div>
               <div><p className="text-sm text-muted-foreground">Tempo Pausado</p><p className="font-medium">{entry.paused_time || 0} min</p></div>
               <div><p className="text-sm text-muted-foreground">Quantidade Produzida</p><p className="font-medium text-green-600 dark:text-green-400">{entry.produced_quantity} UN</p></div>
-              <div><p className="text-sm text-muted-foreground">Quantidade Rejeitada</p><p className="font-medium text-destructive">{entry.rejected_quantity} UN</p></div>
+              <div><p className="text-sm text-muted-foreground">Quantidade Rejeitada</p><p className="font-medium text-destructive-text">{entry.rejected_quantity} UN</p></div>
             </div>
             {entry.notes && (
               <div>

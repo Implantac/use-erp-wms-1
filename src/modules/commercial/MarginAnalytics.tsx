@@ -139,7 +139,7 @@ export default function MarginAnalytics() {
             <Card>
               <CardHeader>
                 <CardTitle className="text-base flex items-center gap-2">
-                  <TrendingDown className="h-4 w-4 text-destructive" />
+                  <TrendingDown className="h-4 w-4 text-destructive-text" />
                   Bottom 5 — Menor Margem
                 </CardTitle>
               </CardHeader>

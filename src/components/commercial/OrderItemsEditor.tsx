@@ -90,7 +90,7 @@ export function OrderItemsEditor({ items, onChange, dueDate }: OrderItemsEditorP
         <div key={index} className="rounded-lg border bg-card p-4 space-y-3">
           <div className="flex items-start justify-between">
             <span className="text-xs font-medium text-muted-foreground">Item {index + 1}</span>
-            <Button type="button" variant="ghost" size="icon" className="h-6 w-6 text-destructive" onClick={() => removeItem(index)}>
+            <Button type="button" variant="ghost" size="icon" className="h-6 w-6 text-destructive-text" onClick={() => removeItem(index)}>
               <Trash2 className="h-3.5 w-3.5" />
             </Button>
           </div>

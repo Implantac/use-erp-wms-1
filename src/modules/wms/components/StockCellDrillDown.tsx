@@ -114,7 +114,7 @@ export function StockCellDrillDown({
                     className={
                       isIn
                         ? 'mt-1 rounded-full bg-emerald-500/15 p-1.5 text-emerald-500'
-                        : 'mt-1 rounded-full bg-destructive/15 p-1.5 text-destructive'
+                        : 'mt-1 rounded-full bg-destructive/15 p-1.5 text-destructive-text'
                     }
                   >
                     {isIn ? (
@@ -132,7 +132,7 @@ export function StockCellDrillDown({
                         className={
                           isIn
                             ? 'text-sm font-semibold tabular-nums text-emerald-500'
-                            : 'text-sm font-semibold tabular-nums text-destructive'
+                            : 'text-sm font-semibold tabular-nums text-destructive-text'
                         }
                       >
                         {isIn ? '+' : '−'}

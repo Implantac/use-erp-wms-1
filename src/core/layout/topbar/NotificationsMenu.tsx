@@ -12,10 +12,10 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 const typeColors = {
-  error: 'bg-destructive/10 text-destructive',
+  error: 'bg-destructive/10 text-destructive-text',
   warning: 'bg-warning/10 text-warning-text',
-  info: 'bg-info/10 text-info',
-  success: 'bg-success/10 text-success',
+  info: 'bg-info/10 text-info-text',
+  success: 'bg-success/10 text-success-text',
 };
 
 export function NotificationsMenu() {
@@ -29,7 +29,7 @@ export function NotificationsMenu() {
           variant="ghost"
           size="icon"
           aria-label={unreadCount > 0 ? `Notificações, ${unreadCount} não lidas` : 'Notificações'}
-          className="relative h-9 w-9 rounded-lg text-sidebar-foreground/60 hover:text-primary hover:bg-sidebar-accent/50 transition-all"
+          className="relative h-9 w-9 rounded-lg text-sidebar-foreground/60 hover:text-primary-text hover:bg-sidebar-accent/50 transition-all"
         >
           <Bell className="h-[18px] w-[18px]" aria-hidden="true" />
           {unreadCount > 0 && (
@@ -45,7 +45,7 @@ export function NotificationsMenu() {
           {unreadCount > 0 && (
              <Button variant="ghost" size="xs"
               onClick={(e) => { e.stopPropagation(); markAllAsRead(undefined); }}
-               className="text-xs text-primary hover:text-primary hover:bg-sidebar-accent"
+               className="text-xs text-primary-text hover:text-primary-text hover:bg-sidebar-accent"
             >
               Marcar todas como lidas
              </Button>
@@ -79,7 +79,7 @@ export function NotificationsMenu() {
           ))
         )}
         <DropdownMenuSeparator className="bg-sidebar-border" />
-        <DropdownMenuItem className="justify-center text-primary font-medium" onClick={() => navigate('/notificacoes')}>
+        <DropdownMenuItem className="justify-center text-primary-text font-medium" onClick={() => navigate('/notificacoes')}>
           Ver todas as notificações
         </DropdownMenuItem>
       </DropdownMenuContent>

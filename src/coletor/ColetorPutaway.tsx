@@ -59,7 +59,7 @@ export default function ColetorPutaway() {
               <button onClick={() => setActiveId(t.id)} className="w-full text-left active:scale-[0.99] transition-transform">
                 <Card className="p-3">
                   <div className="flex items-center gap-3">
-                    <MapPin className="h-5 w-5 text-primary shrink-0" aria-hidden />
+                    <MapPin className="h-5 w-5 text-primary-text shrink-0" aria-hidden />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">{t.product_name}</p>
                       <p className="text-[11px] text-muted-foreground font-mono">

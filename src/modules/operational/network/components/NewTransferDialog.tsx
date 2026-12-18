@@ -119,7 +119,7 @@ export function NewTransferDialog({ open, onOpenChange }: Props) {
             </div>
           </div>
           {loadingBranches && <p className="text-sm text-muted-foreground">Carregando unidades...</p>}
-          {branchesError && <div role="alert" className="text-sm text-destructive">Não foi possível consultar as unidades. <Button type="button" variant="link" size="sm" onClick={() => retryBranches()}>Tentar novamente</Button></div>}
+          {branchesError && <div role="alert" className="text-sm text-destructive-text">Não foi possível consultar as unidades. <Button type="button" variant="link" size="sm" onClick={() => retryBranches()}>Tentar novamente</Button></div>}
 
           <div className="space-y-3">
             <div className="flex items-center justify-between">
@@ -131,7 +131,7 @@ export function NewTransferDialog({ open, onOpenChange }: Props) {
 
             {!origin && <p className="text-sm text-muted-foreground">Selecione a origem para ver o que há disponível.</p>}
             {origin && loadingBalances && <p className="text-sm text-muted-foreground">Consultando saldos da origem...</p>}
-            {origin && balancesError && <div role="alert" className="text-sm text-destructive">Não foi possível consultar os saldos. <Button type="button" variant="link" size="sm" onClick={() => retryBalances()}>Tentar novamente</Button></div>}
+            {origin && balancesError && <div role="alert" className="text-sm text-destructive-text">Não foi possível consultar os saldos. <Button type="button" variant="link" size="sm" onClick={() => retryBalances()}>Tentar novamente</Button></div>}
             {origin && !loadingBalances && !balancesError && balances.length === 0 && (
               <p className="text-sm text-muted-foreground">Nenhum saldo disponível nesta unidade de origem.</p>
             )}
@@ -171,7 +171,7 @@ export function NewTransferDialog({ open, onOpenChange }: Props) {
                     </PopoverContent>
                   </Popover>
                   {item.productId && requestedByProduct[item.productId] > availableFor(item.productId) && (
-                    <p role="alert" className="text-xs text-destructive">Solicitado: {requestedByProduct[item.productId]} no total; disponível: {availableFor(item.productId)}.</p>
+                    <p role="alert" className="text-xs text-destructive-text">Solicitado: {requestedByProduct[item.productId]} no total; disponível: {availableFor(item.productId)}.</p>
                   )}
                 </div>
                 <div className="w-24 space-y-1">
@@ -183,7 +183,7 @@ export function NewTransferDialog({ open, onOpenChange }: Props) {
                     value={item.quantity}
                     onChange={(e) => setItems(items.map((it, i) => (i === idx ? { ...it, quantity: Number(e.target.value) } : it)))}
                   />
-                  {(!Number.isInteger(item.quantity) || item.quantity <= 0) && <p className="text-xs text-destructive">Use um inteiro positivo.</p>}
+                  {(!Number.isInteger(item.quantity) || item.quantity <= 0) && <p className="text-xs text-destructive-text">Use um inteiro positivo.</p>}
                 </div>
                 <Button
                   type="button"

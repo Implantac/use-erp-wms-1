@@ -35,7 +35,7 @@ export function PDVCartLines({ cart, flashId, onUpdateQty, onSetQty, onSetUnitPr
                 flashId === item.productId ? 'border-primary ring-2 ring-primary/30 bg-primary/5' : 'hover:border-primary/40',
               )}
             >
-              <div className="bg-primary/10 text-primary w-7 h-7 rounded-md flex items-center justify-center font-bold text-[11px] shrink-0">
+              <div className="bg-primary/10 text-primary-text w-7 h-7 rounded-md flex items-center justify-center font-bold text-[11px] shrink-0">
                 {cart.length - idx}
               </div>
               <div className="flex-1 min-w-0">
@@ -74,9 +74,9 @@ export function PDVCartLines({ cart, flashId, onUpdateQty, onSetQty, onSetUnitPr
 
               <div className="w-24 text-right shrink-0">
                 <div className="text-[9px] uppercase text-muted-foreground font-bold">Total</div>
-                <div className="font-black tabular-nums text-primary text-sm">{formatBRL(item.quantity * item.unitPrice)}</div>
+                <div className="font-black tabular-nums text-primary-text text-sm">{formatBRL(item.quantity * item.unitPrice)}</div>
               </div>
-              <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:bg-destructive/10 rounded-full shrink-0" onClick={() => onRemove(item.productId)}>
+              <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive-text hover:bg-destructive/10 rounded-full shrink-0" onClick={() => onRemove(item.productId)}>
                 <Trash2 className="h-3.5 w-3.5" />
               </Button>
             </div>

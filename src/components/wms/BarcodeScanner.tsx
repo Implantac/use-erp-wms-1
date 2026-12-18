@@ -140,9 +140,9 @@ export function BarcodeScanner({ onScan, placeholder = 'Escaneie ou digite o có
         {feedback && (
           <div className={cn(
             'flex items-center gap-2 p-2 rounded-md text-sm font-medium',
-            feedback.type === 'success' && 'text-primary',
-            feedback.type === 'error' && 'text-destructive',
-            feedback.type === 'info' && 'text-primary'
+            feedback.type === 'success' && 'text-primary-text',
+            feedback.type === 'error' && 'text-destructive-text',
+            feedback.type === 'info' && 'text-primary-text'
           )}>
             {feedback.type === 'success' ? <CheckCircle2 className="h-4 w-4" /> : feedback.type === 'error' ? <XCircle className="h-4 w-4" /> : <ScanBarcode className="h-4 w-4" />}
             <span>{feedback.message}</span>

@@ -30,9 +30,9 @@ const shiftColors: Record<string, string> = {
 const emptyLine: Partial<ProductionLine> = { code: '', name: '', sector_id: null, capacity_per_hour: 0, shift: 'integral', responsible: '', description: '', is_active: true };
 
 const kpiConfig = [
-  { label: 'Total Linhas', icon: Layers, color: 'text-primary', ring: 'ring-primary/20' },
-  { label: 'Ativas', icon: Activity, color: 'text-success', ring: 'ring-success/20' },
-  { label: 'Cap. Total/h', icon: Gauge, color: 'text-info', ring: 'ring-info/20' },
+  { label: 'Total Linhas', icon: Layers, color: 'text-primary-text', ring: 'ring-primary/20' },
+  { label: 'Ativas', icon: Activity, color: 'text-success-text', ring: 'ring-success/20' },
+  { label: 'Cap. Total/h', icon: Gauge, color: 'text-info-text', ring: 'ring-info/20' },
   { label: 'Setores Vinc.', icon: Users, color: 'text-warning-text', ring: 'ring-warning/20' },
 ];
 
@@ -135,7 +135,7 @@ export default function ProductionLinesPage() {
                 </TableRow>
               ) : filtered.map(l => (
                 <TableRow key={l.id} className="group hover:bg-muted/30">
-                  <TableCell className="font-mono font-bold text-primary">{l.code}</TableCell>
+                  <TableCell className="font-mono font-bold text-primary-text">{l.code}</TableCell>
                   <TableCell className="font-medium">{l.name}</TableCell>
                   <TableCell className="hidden md:table-cell">{l.sector_name || <span className="text-muted-foreground italic text-xs">—</span>}</TableCell>
                   <TableCell>
@@ -152,7 +152,7 @@ export default function ProductionLinesPage() {
                   <TableCell>
                     <div className="flex gap-1 justify-end sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                       <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(l)}><Pencil className="h-4 w-4" /></Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setDeleteId(l.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setDeleteId(l.id)}><Trash2 className="h-4 w-4 text-destructive-text" /></Button>
                     </div>
                   </TableCell>
                 </TableRow>
@@ -166,7 +166,7 @@ export default function ProductionLinesPage() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center"><Layers className="h-4 w-4 text-primary" /></div>
+              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center"><Layers className="h-4 w-4 text-primary-text" /></div>
               {editing ? 'Editar Linha' : 'Nova Linha'}
             </DialogTitle>
             <DialogDescription>Cadastre ou edite uma linha produtiva</DialogDescription>
@@ -217,7 +217,7 @@ export default function ProductionLinesPage() {
       <Dialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-destructive" />Confirmar Exclusão</DialogTitle>
+            <DialogTitle className="flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-destructive-text" />Confirmar Exclusão</DialogTitle>
             <DialogDescription>Esta ação não pode ser desfeita. Deseja realmente excluir esta linha?</DialogDescription>
           </DialogHeader>
           <DialogFooter>

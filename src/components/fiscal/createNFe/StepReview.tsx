@@ -24,7 +24,7 @@ export function StepReview({ naturezaOp, clientName, clientDocument, items, subt
   return (
     <div className="space-y-8 animate-in zoom-in-95 duration-500">
       <div className="text-center mb-8">
-        <CheckCircle2 className="h-16 w-16 mx-auto text-success mb-4 animate-bounce" />
+        <CheckCircle2 className="h-16 w-16 mx-auto text-success-text mb-4 animate-bounce" />
         <h3 className="text-2xl font-bold">Tudo pronto!</h3>
         <p className="text-muted-foreground">Revise os valores finais antes de autorizar na SEFAZ</p>
       </div>
@@ -65,7 +65,7 @@ export function StepReview({ naturezaOp, clientName, clientDocument, items, subt
           <Card className="border-primary bg-primary/5 shadow-2xl overflow-hidden">
             <div className="bg-primary px-4 py-2 text-primary-foreground text-[10px] font-bold uppercase text-center tracking-[0.2em]">Total do Documento</div>
             <CardContent className="p-6 text-center">
-              <div className="text-4xl font-black tabular-nums text-primary mb-1">{formatBRL(total)}</div>
+              <div className="text-4xl font-black tabular-nums text-primary-text mb-1">{formatBRL(total)}</div>
               <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Valor Líquido da Nota</p>
             </CardContent>
           </Card>
@@ -76,7 +76,7 @@ export function StepReview({ naturezaOp, clientName, clientDocument, items, subt
                 <span className="text-muted-foreground">Subtotal Itens</span>
                 <span className="font-bold">{formatBRL(subtotal)}</span>
               </div>
-              <div className="flex justify-between text-destructive">
+              <div className="flex justify-between text-destructive-text">
                 <span className="text-muted-foreground">Descontos</span>
                 <span className="font-bold">-{formatBRL(discount)}</span>
               </div>
@@ -85,7 +85,7 @@ export function StepReview({ naturezaOp, clientName, clientDocument, items, subt
                 <span className="font-bold">+{formatBRL(shipping)}</span>
               </div>
               <Separator className="my-2" />
-              <div className="flex justify-between text-success">
+              <div className="flex justify-between text-success-text">
                 <span className="font-bold">Total de Tributos</span>
                 <span className="font-bold">{formatBRL(totalIcms + totalIpi + totalPis + totalCofins)}</span>
               </div>

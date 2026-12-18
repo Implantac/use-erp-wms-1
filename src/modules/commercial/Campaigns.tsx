@@ -120,7 +120,7 @@ export default function Campaigns() {
                   </div>
                   {campaign.incentive_description && (
                     <div className="flex items-start gap-2 p-2 rounded bg-primary/5 text-xs">
-                      <TrendingUp className="h-3 w-3 text-primary shrink-0 mt-0.5" />
+                      <TrendingUp className="h-3 w-3 text-primary-text shrink-0 mt-0.5" />
                       <span>{campaign.incentive_description}</span>
                     </div>
                   )}

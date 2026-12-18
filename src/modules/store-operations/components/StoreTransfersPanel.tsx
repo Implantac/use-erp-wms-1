@@ -78,7 +78,7 @@ export function StoreTransfersPanel({ onReceive }: { onReceive: () => void }) {
       <Card className="border-primary/10">
         <CardHeader className="p-4 border-b bg-muted/10">
           <CardTitle className="text-sm font-black uppercase flex items-center gap-2">
-            <RefreshCcw className="h-4 w-4 text-primary" /> Solicitações ativas
+            <RefreshCcw className="h-4 w-4 text-primary-text" /> Solicitações ativas
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">

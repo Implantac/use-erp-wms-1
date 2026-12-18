@@ -58,9 +58,9 @@ export default function MRPSimulation({ orders, sheets, supplies, capacities }: 
   };
 
   const severityIcon = (severity: string) => {
-    if (severity === 'critical') return <AlertTriangle className="h-4 w-4 text-destructive" />;
+    if (severity === 'critical') return <AlertTriangle className="h-4 w-4 text-destructive-text" />;
     if (severity === 'warning') return <AlertTriangle className="h-4 w-4 text-warning-text" />;
-    return <Lightbulb className="h-4 w-4 text-primary" />;
+    return <Lightbulb className="h-4 w-4 text-primary-text" />;
   };
 
   return (
@@ -133,7 +133,7 @@ export default function MRPSimulation({ orders, sheets, supplies, capacities }: 
             <Card className={cn(result.kpis.delayRate > 30 && 'border-destructive/40')}>
               <CardContent className="pt-4 text-center">
                 <p className="text-xs text-muted-foreground">Taxa de Atraso Simulada</p>
-                <p className={cn('text-3xl font-extrabold', result.kpis.delayRate > 30 ? 'text-destructive' : 'text-foreground')}>
+                <p className={cn('text-3xl font-extrabold', result.kpis.delayRate > 30 ? 'text-destructive-text' : 'text-foreground')}>
                   {result.kpis.delayRate.toFixed(0)}%
                 </p>
               </CardContent>
@@ -142,7 +142,7 @@ export default function MRPSimulation({ orders, sheets, supplies, capacities }: 
               <CardContent className="pt-4 text-center">
                 <p className="text-xs text-muted-foreground">Variação Média Lead Time</p>
                 <p className="text-3xl font-extrabold flex items-center justify-center gap-1">
-                  {result.kpis.avgLeadTimeChange > 0 ? <TrendingDown className="h-5 w-5 text-destructive" /> : <TrendingUp className="h-5 w-5 text-success" />}
+                  {result.kpis.avgLeadTimeChange > 0 ? <TrendingDown className="h-5 w-5 text-destructive-text" /> : <TrendingUp className="h-5 w-5 text-success-text" />}
                   {result.kpis.avgLeadTimeChange > 0 ? '+' : ''}{result.kpis.avgLeadTimeChange.toFixed(1)}d
                 </p>
               </CardContent>
@@ -150,7 +150,7 @@ export default function MRPSimulation({ orders, sheets, supplies, capacities }: 
             <Card className={cn(result.kpis.criticalOPs > 0 && 'border-warning/40')}>
               <CardContent className="pt-4 text-center">
                 <p className="text-xs text-muted-foreground">OPs Críticas</p>
-                <p className={cn('text-3xl font-extrabold', result.kpis.criticalOPs > 0 ? 'text-warning-text' : 'text-success')}>
+                <p className={cn('text-3xl font-extrabold', result.kpis.criticalOPs > 0 ? 'text-warning-text' : 'text-success-text')}>
                   {result.kpis.criticalOPs}
                 </p>
               </CardContent>
@@ -183,7 +183,7 @@ export default function MRPSimulation({ orders, sheets, supplies, capacities }: 
                         <TableCell className="font-mono">{o.opNumber}</TableCell>
                         <TableCell>{o.originalDue}</TableCell>
                         <TableCell>{o.newEstimate}</TableCell>
-                        <TableCell className={cn('text-right font-bold', o.daysImpact > 0 ? 'text-destructive' : 'text-success')}>
+                        <TableCell className={cn('text-right font-bold', o.daysImpact > 0 ? 'text-destructive-text' : 'text-success-text')}>
                           {o.daysImpact > 0 ? '+' : ''}{o.daysImpact}
                         </TableCell>
                         <TableCell>
@@ -217,7 +217,7 @@ export default function MRPSimulation({ orders, sheets, supplies, capacities }: 
                         <TableCell className="font-medium">{m.materialName}</TableCell>
                         <TableCell className="text-right font-mono">{formatNumber(m.originalDeficit)}</TableCell>
                         <TableCell className="text-right font-mono">{formatNumber(m.newDeficit)}</TableCell>
-                        <TableCell className={cn('text-right font-bold', m.change > 0 ? 'text-destructive' : 'text-success')}>
+                        <TableCell className={cn('text-right font-bold', m.change > 0 ? 'text-destructive-text' : 'text-success-text')}>
                           {m.change > 0 ? '+' : ''}{formatNumber(m.change)}
                         </TableCell>
                       </TableRow>
@@ -233,7 +233,7 @@ export default function MRPSimulation({ orders, sheets, supplies, capacities }: 
             <Card>
               <CardHeader>
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Lightbulb className="h-5 w-5 text-primary" /> Sugestões de Ação
+                  <Lightbulb className="h-5 w-5 text-primary-text" /> Sugestões de Ação
                 </CardTitle>
               </CardHeader>
               <CardContent>

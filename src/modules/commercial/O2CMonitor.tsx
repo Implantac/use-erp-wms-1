@@ -98,7 +98,7 @@ export default function O2CMonitor() {
                   <div className="flex items-center gap-3 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> Média {fmtMs(row.avg_ms)}</span>
                     <span className="text-emerald-500">✓ {row.ok}</span>
-                    {row.failed > 0 && <span className="text-destructive">✕ {row.failed}</span>}
+                    {row.failed > 0 && <span className="text-destructive-text">✕ {row.failed}</span>}
                     {row.skipped > 0 && <span>⊘ {row.skipped}</span>}
                   </div>
                 </div>
@@ -117,7 +117,7 @@ export default function O2CMonitor() {
               variant="outline"
               className={
                 snapshot.sefazFailureRate > 0.1
-                  ? 'border-destructive/40 text-destructive'
+                  ? 'border-destructive/40 text-destructive-text'
                   : 'border-emerald-500/40 text-emerald-500'
               }
             >
@@ -176,7 +176,7 @@ export default function O2CMonitor() {
                         {c.suggestion && (
                           <div className="text-xs text-muted-foreground truncate">{c.suggestion}</div>
                         )}
-                        <div className="text-[10px] text-primary mt-0.5">Abrir playbook →</div>
+                        <div className="text-[10px] text-primary-text mt-0.5">Abrir playbook →</div>
                       </div>
                       <Badge variant="destructive" className="whitespace-nowrap">{c.count}×</Badge>
                     </button>
@@ -200,7 +200,7 @@ export default function O2CMonitor() {
                   <div key={w.weekStart} className="space-y-1">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-medium">Semana de {new Date(w.weekStart).toLocaleDateString('pt-BR')}</span>
-                      <span className={w.rate > 0.1 ? 'text-destructive' : 'text-muted-foreground'}>
+                      <span className={w.rate > 0.1 ? 'text-destructive-text' : 'text-muted-foreground'}>
                         {w.failed}/{w.total} · {(w.rate * 100).toFixed(1)}%
                       </span>
                     </div>
@@ -234,10 +234,10 @@ export default function O2CMonitor() {
                       <div className="text-sm font-mono">{s.sellerId.slice(0, 8)}</div>
                       <div className="flex items-center gap-3 text-xs text-muted-foreground">
                         <span>{s.total} execuções</span>
-                        <span className={s.rate > 0.1 ? 'text-destructive font-semibold' : 'text-emerald-500'}>
+                        <span className={s.rate > 0.1 ? 'text-destructive-text font-semibold' : 'text-emerald-500'}>
                           {(s.rate * 100).toFixed(1)}% falha
                         </span>
-                        <span className="text-primary text-[10px]">{active ? 'Filtro ativo' : 'Filtrar →'}</span>
+                        <span className="text-primary-text text-[10px]">{active ? 'Filtro ativo' : 'Filtrar →'}</span>
                       </div>
                     </button>
                   </li>
@@ -263,7 +263,7 @@ export default function O2CMonitor() {
             <ul className="divide-y divide-border/60">
               {snapshot.recentFailures.map((f, i) => (
                 <li key={`${f.orderId}-${i}`} className="py-3 flex items-start gap-3">
-                  <XCircle className="h-4 w-4 text-destructive mt-0.5" />
+                  <XCircle className="h-4 w-4 text-destructive-text mt-0.5" />
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-medium">
                       Pedido {f.orderId.slice(0, 8)} · etapa {STEP_LABEL[f.step]}

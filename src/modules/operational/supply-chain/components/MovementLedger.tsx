@@ -40,7 +40,7 @@ export function MovementLedger({ movementId }: MovementLedgerProps) {
   }
 
   if (!activeCompanyId || !user?.id || error) {
-    return <div role="alert" className="p-4 text-sm text-destructive">Histórico indisponível: empresa não identificada ou falha ao consultar o banco.</div>;
+    return <div role="alert" className="p-4 text-sm text-destructive-text">Histórico indisponível: empresa não identificada ou falha ao consultar o banco.</div>;
   }
 
   if (!ledger || ledger.length === 0) {
@@ -56,8 +56,8 @@ export function MovementLedger({ movementId }: MovementLedgerProps) {
     <ScrollArea className="h-[300px] w-full pr-4">
       <div className="space-y-4 p-1">
         <div className="flex items-center gap-2 mb-4">
-          <ShieldCheck className="h-4 w-4 text-primary" />
-          <h4 className="text-[10px] font-black uppercase tracking-widest text-primary">Rastreabilidade Imutável (Ledger)</h4>
+          <ShieldCheck className="h-4 w-4 text-primary-text" />
+          <h4 className="text-[10px] font-black uppercase tracking-widest text-primary-text">Rastreabilidade Imutável (Ledger)</h4>
         </div>
         
         {ledger.map((entry) => (
@@ -74,7 +74,7 @@ export function MovementLedger({ movementId }: MovementLedgerProps) {
                     {entry.previous_status || 'INÍCIO'}
                   </Badge>
                   <ArrowRight className="h-3 w-3 text-muted-foreground" />
-                  <Badge className="text-[9px] uppercase font-black bg-primary/10 text-primary border-primary/20">
+                  <Badge className="text-[9px] uppercase font-black bg-primary/10 text-primary-text border-primary/20">
                     {entry.new_status}
                   </Badge>
                 </div>

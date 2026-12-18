@@ -48,7 +48,7 @@ export function CEOStrategicChat({ messages, isLoading, sendMessage, clearChat }
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
-              <Brain className="h-4 w-4 text-primary" />
+              <Brain className="h-4 w-4 text-primary-text" />
             </div>
             <div>
               <CardTitle className="text-sm">Chat Estratégico — IA CEO</CardTitle>
@@ -115,7 +115,7 @@ export function CEOStrategicChat({ messages, isLoading, sendMessage, clearChat }
               {isLoading && (
                 <div className="flex justify-start">
                   <div className="bg-muted rounded-2xl px-4 py-3 flex items-center gap-2">
-                    <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                    <Loader2 className="h-4 w-4 animate-spin text-primary-text" />
                     <span className="text-sm text-muted-foreground">Analisando...</span>
                   </div>
                 </div>

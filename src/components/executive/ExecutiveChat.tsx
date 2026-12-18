@@ -56,7 +56,7 @@ export function ExecutiveChat({ messages, isLoading, sendMessage, clearChat, onD
       <div className="hidden lg:flex flex-col w-60 shrink-0 gap-3">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" aria-hidden="true" /> Ações Rápidas</CardTitle>
+            <CardTitle className="text-sm flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary-text" aria-hidden="true" /> Ações Rápidas</CardTitle>
           </CardHeader>
           <CardContent className="space-y-1.5">
             {quickActions.map((action, i) => (
@@ -99,7 +99,7 @@ export function ExecutiveChat({ messages, isLoading, sendMessage, clearChat, onD
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center" aria-hidden="true">
-                <Brain className="h-4 w-4 text-primary" />
+                <Brain className="h-4 w-4 text-primary-text" />
               </div>
               <div>
                 <CardTitle className="text-sm">Diretor Digital</CardTitle>
@@ -168,7 +168,7 @@ export function ExecutiveChat({ messages, isLoading, sendMessage, clearChat, onD
                 {isLoading && (
                   <div className="flex justify-start" role="status" aria-live="polite">
                     <div className="bg-muted rounded-2xl px-4 py-3 flex items-center gap-2">
-                      <Loader2 className="h-4 w-4 animate-spin text-primary" aria-hidden="true" />
+                      <Loader2 className="h-4 w-4 animate-spin text-primary-text" aria-hidden="true" />
                       <span className="text-sm text-muted-foreground">Processando...</span>
                     </div>
                   </div>

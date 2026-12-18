@@ -25,7 +25,7 @@ export function ProfitabilityCard({ data, loading }: Props) {
   const marginTone =
     data.marginPct >= 20 ? 'text-emerald-500' :
     data.marginPct >= 8 ? 'text-yellow-500' :
-    'text-destructive';
+    'text-destructive-text';
   const Icon = data.marginPct >= 8 ? TrendingUp : TrendingDown;
   const missingCost = data.perLine.some((l) => l.cost === 0 && l.revenue > 0);
 
@@ -34,7 +34,7 @@ export function ProfitabilityCard({ data, loading }: Props) {
       <CardContent className="space-y-3 p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Receipt className="h-4 w-4 text-primary" />
+            <Receipt className="h-4 w-4 text-primary-text" />
             <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Margem & Impostos (estimado)
             </h4>

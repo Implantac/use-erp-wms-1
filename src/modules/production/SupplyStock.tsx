@@ -87,14 +87,14 @@ export default function SupplyStockPage() {
 
       {lowStockItems.length > 0 && (
         <Card className="border-destructive/30">
-          <CardHeader><CardTitle className="text-destructive flex items-center gap-2"><AlertTriangle className="h-5 w-5" /> Insumos em Estoque Crítico</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-destructive-text flex items-center gap-2"><AlertTriangle className="h-5 w-5" /> Insumos em Estoque Crítico</CardTitle></CardHeader>
           <CardContent>
             <div className="space-y-2">
               {lowStockItems.map(s => (
                 <div key={s.id} className="flex items-center justify-between text-sm border-b pb-2 last:border-0">
                   <div><span className="font-mono mr-2">{s.code}</span><span>{s.name}</span></div>
                   <div className="flex items-center gap-3">
-                    <span className="text-destructive font-medium">{s.current_quantity} {s.unit}</span>
+                    <span className="text-destructive-text font-medium">{s.current_quantity} {s.unit}</span>
                     <span className="text-xs text-muted-foreground">mín: {s.min_quantity}</span>
                     <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => { setMovForm({ ...movForm, supply_id: s.id, direction: 'in' }); setMovementOpen(true); }}>
                       <ArrowUpCircle className="h-3 w-3 mr-1" /> Entrada
@@ -137,7 +137,7 @@ export default function SupplyStockPage() {
                       <TableRow key={s.id} className={cn(isCritical && 'bg-destructive/5')}>
                         <TableCell className="font-mono">{s.code}</TableCell>
                         <TableCell className="font-medium">{s.name}</TableCell>
-                        <TableCell className={cn(isCritical && 'text-destructive font-bold')}>{s.current_quantity} {s.unit}</TableCell>
+                        <TableCell className={cn(isCritical && 'text-destructive-text font-bold')}>{s.current_quantity} {s.unit}</TableCell>
                         <TableCell>{s.min_quantity}</TableCell>
                         <TableCell>R$ {Number(s.unit_cost).toFixed(2)}</TableCell>
                         <TableCell>R$ {Number(s.total_value).toFixed(2)}</TableCell>

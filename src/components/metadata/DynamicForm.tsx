@@ -70,11 +70,11 @@ export function DynamicForm({ fields, initial, submitting, onSubmit, onCancel }:
       {fields.map((f) => (
         <div key={f.id} className="space-y-1">
           <Label htmlFor={f.field_key}>
-            {f.label} {f.is_required && <span className="text-destructive">*</span>}
+            {f.label} {f.is_required && <span className="text-destructive-text">*</span>}
           </Label>
           <FieldInput field={f} value={values[f.field_key]} onChange={(v) => set(f.field_key, v)} />
           {f.help_text && <p className="text-xs text-muted-foreground">{f.help_text}</p>}
-          {errors[f.field_key] && <p className="text-xs text-destructive">{errors[f.field_key]}</p>}
+          {errors[f.field_key] && <p className="text-xs text-destructive-text">{errors[f.field_key]}</p>}
         </div>
       ))}
       <div className="flex justify-end gap-2 pt-2">

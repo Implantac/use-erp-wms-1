@@ -49,7 +49,7 @@ export default function OperatorProductivityPanel({ days = 7 }: { days?: number 
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
         <div>
           <CardTitle className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-primary" aria-hidden="true" />
+            <Users className="h-5 w-5 text-primary-text" aria-hidden="true" />
             Produtividade de Operadores
           </CardTitle>
           <p className="text-xs text-muted-foreground mt-1">

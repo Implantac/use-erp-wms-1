@@ -83,7 +83,7 @@ export default function ProductCostsPage() {
                 <div key={c.id} className="flex items-center justify-between text-sm border-b pb-2 last:border-0">
                   <div><span className="font-mono mr-2">{c.product_code}</span>{c.product_name}</div>
                   <div className="flex items-center gap-3">
-                    <span className="text-destructive font-bold">{c.profit_margin.toFixed(1)}%</span>
+                    <span className="text-destructive-text font-bold">{c.profit_margin.toFixed(1)}%</span>
                     <span className="text-xs text-muted-foreground">Custo: R$ {c.total_cost.toFixed(2)} | Venda: R$ {c.sale_price.toFixed(2)}</span>
                   </div>
                 </div>
@@ -123,7 +123,7 @@ export default function ProductCostsPage() {
                   <TableCell>R$ {Number(c.operational_cost).toFixed(2)}</TableCell>
                   <TableCell className="font-bold">R$ {Number(c.total_cost).toFixed(2)}</TableCell>
                   <TableCell>R$ {Number(c.sale_price).toFixed(2)}</TableCell>
-                  <TableCell className={cn('font-bold', c.profit_value >= 0 ? 'text-green-600' : 'text-destructive')}>
+                  <TableCell className={cn('font-bold', c.profit_value >= 0 ? 'text-green-600' : 'text-destructive-text')}>
                     R$ {Number(c.profit_value).toFixed(2)}
                   </TableCell>
                   <TableCell>
@@ -134,7 +134,7 @@ export default function ProductCostsPage() {
                   <TableCell className="text-right">
                     <div className="flex gap-1 justify-end">
                       <Button variant="ghost" size="sm" onClick={() => openEdit(c)}><Pencil className="h-4 w-4" /></Button>
-                      <Button variant="ghost" size="sm" onClick={() => deleteCost(c.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                      <Button variant="ghost" size="sm" onClick={() => deleteCost(c.id)}><Trash2 className="h-4 w-4 text-destructive-text" /></Button>
                     </div>
                   </TableCell>
                 </TableRow>
@@ -170,8 +170,8 @@ export default function ProductCostsPage() {
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div>Mão de Obra: <span className="font-bold">R$ {preview.labor_cost.toFixed(2)}</span></div>
                   <div>Custo Total: <span className="font-bold">R$ {preview.total_cost.toFixed(2)}</span></div>
-                  <div>Lucro: <span className={cn('font-bold', preview.profit_value >= 0 ? 'text-green-600' : 'text-destructive')}>R$ {preview.profit_value.toFixed(2)}</span></div>
-                  <div>Margem: <span className={cn('font-bold', preview.profit_margin >= 15 ? 'text-green-600' : 'text-destructive')}>{preview.profit_margin.toFixed(1)}%</span></div>
+                  <div>Lucro: <span className={cn('font-bold', preview.profit_value >= 0 ? 'text-green-600' : 'text-destructive-text')}>R$ {preview.profit_value.toFixed(2)}</span></div>
+                  <div>Margem: <span className={cn('font-bold', preview.profit_margin >= 15 ? 'text-green-600' : 'text-destructive-text')}>{preview.profit_margin.toFixed(1)}%</span></div>
                 </div>
               </CardContent>
             </Card>

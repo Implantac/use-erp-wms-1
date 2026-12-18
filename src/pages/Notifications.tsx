@@ -20,9 +20,9 @@ import { EmptyState } from '@/shared/components/EmptyState';
 
 const typeConfig = {
   warning: { icon: AlertTriangle, color: 'text-warning-text', bg: 'bg-warning/10', badge: 'bg-warning/20 text-warning-text' },
-  error: { icon: AlertCircle, color: 'text-destructive', bg: 'bg-destructive/10', badge: 'bg-destructive/20 text-destructive' },
-  info: { icon: Info, color: 'text-info', bg: 'bg-info/10', badge: 'bg-info/20 text-info' },
-  success: { icon: CheckCircle, color: 'text-success', bg: 'bg-success/10', badge: 'bg-success/20 text-success' },
+  error: { icon: AlertCircle, color: 'text-destructive-text', bg: 'bg-destructive/10', badge: 'bg-destructive/20 text-destructive-text' },
+  info: { icon: Info, color: 'text-info-text', bg: 'bg-info/10', badge: 'bg-info/20 text-info-text' },
+  success: { icon: CheckCircle, color: 'text-success-text', bg: 'bg-success/10', badge: 'bg-success/20 text-success-text' },
 };
 
 export default function NotificationsPage() {
@@ -80,7 +80,7 @@ export default function NotificationsPage() {
             <CheckCheck className="h-4 w-4" aria-hidden="true" />
             Marcar todas como lidas
           </Button>
-          <Button variant="outline" size="sm" onClick={handleClearAll} disabled={notifications.length === 0} className="gap-2 text-destructive hover:text-destructive" aria-label="Limpar todas as notificações">
+          <Button variant="outline" size="sm" onClick={handleClearAll} disabled={notifications.length === 0} className="gap-2 text-destructive-text hover:text-destructive-text" aria-label="Limpar todas as notificações">
             <Trash2 className="h-4 w-4" aria-hidden="true" />
             Limpar
           </Button>
@@ -167,7 +167,7 @@ export default function NotificationsPage() {
                             <Check className="h-4 w-4" aria-hidden="true" />
                           </Button>
                         )}
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive" onClick={(e) => { e.stopPropagation(); handleDelete(n.id); }} aria-label={`Remover "${n.title}"`}>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive-text" onClick={(e) => { e.stopPropagation(); handleDelete(n.id); }} aria-label={`Remover "${n.title}"`}>
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </Button>
                       </div>

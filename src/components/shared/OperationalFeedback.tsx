@@ -25,10 +25,10 @@ const icons = {
 };
 
 const variants = {
-  error: "border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive",
-  success: "border-primary/50 text-primary dark:border-primary [&>svg]:text-primary",
+  error: "border-destructive/50 text-destructive-text dark:border-destructive [&>svg]:text-destructive-text",
+  success: "border-primary/50 text-primary-text dark:border-primary [&>svg]:text-primary-text",
   warning: "border-warning/50 text-warning-text dark:border-warning [&>svg]:text-warning-text",
-  info: "border-info/50 text-info dark:border-info [&>svg]:text-info",
+  info: "border-info/50 text-info-text dark:border-info [&>svg]:text-info-text",
 };
 
 export const OperationalFeedback: React.FC<OperationalFeedbackProps> = ({

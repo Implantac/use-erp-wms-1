@@ -37,7 +37,7 @@ export function ReceivingDetailsDialog({ open, onOpenChange, order, setOrder, on
             <span className="text-xs text-muted-foreground font-mono">#{order?.id?.slice(0, 8)}</span>
           </div>
           <DialogTitle className="text-2xl flex items-center gap-2">
-            <Truck className="h-6 w-6 text-primary" />
+            <Truck className="h-6 w-6 text-primary-text" />
             Recebimento: {order?.orderNumber}
           </DialogTitle>
           <DialogDescription>
@@ -68,7 +68,7 @@ export function ReceivingDetailsDialog({ open, onOpenChange, order, setOrder, on
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="text-sm font-bold flex items-center gap-2">
-                    <ScanBarcode className="h-4 w-4 text-primary" />
+                    <ScanBarcode className="h-4 w-4 text-primary-text" />
                     Conferência por Coletor
                   </h4>
                   <Badge variant="outline" className="text-[10px] animate-pulse bg-primary/5">AGUARDANDO LEITURA</Badge>
@@ -130,7 +130,7 @@ export function ReceivingDetailsDialog({ open, onOpenChange, order, setOrder, on
                       onCheckedChange={(v) => setQualityCheck(prev => ({ ...prev, damaged: !!v }))} />
                     <Label htmlFor="damaged" className="cursor-pointer">Existem itens avariados/danificados?</Label>
                   </div>
-                  {qualityCheck.damaged && <AlertCircle className="h-4 w-4 text-destructive" />}
+                  {qualityCheck.damaged && <AlertCircle className="h-4 w-4 text-destructive-text" />}
                 </div>
 
                 <div className={cn("flex items-center justify-between p-3 rounded-lg border transition-colors",
@@ -140,7 +140,7 @@ export function ReceivingDetailsDialog({ open, onOpenChange, order, setOrder, on
                       onCheckedChange={(v) => setQualityCheck(prev => ({ ...prev, qtyMismatch: !!v }))} />
                     <Label htmlFor="mismatch" className="cursor-pointer">Divergência entre NF e Físico?</Label>
                   </div>
-                  {qualityCheck.qtyMismatch && <AlertCircle className="h-4 w-4 text-destructive" />}
+                  {qualityCheck.qtyMismatch && <AlertCircle className="h-4 w-4 text-destructive-text" />}
                 </div>
               </div>
             </div>
@@ -166,7 +166,7 @@ export function ReceivingDetailsDialog({ open, onOpenChange, order, setOrder, on
                         <p className="text-[10px] text-muted-foreground">Caixa com 12 unidades</p>
                       </TableCell>
                       <TableCell className="text-center py-2 text-xs font-mono">{order.itemsCount}</TableCell>
-                      <TableCell className="text-center py-2 text-xs font-mono font-bold text-primary">{order.receivedItems}</TableCell>
+                      <TableCell className="text-center py-2 text-xs font-mono font-bold text-primary-text">{order.receivedItems}</TableCell>
                     </TableRow>
                   </TableBody>
                 </Table>

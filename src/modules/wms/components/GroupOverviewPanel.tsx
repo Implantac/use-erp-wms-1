@@ -113,7 +113,7 @@ export function GroupOverviewPanel() {
                     {companies.map((c) => {
                       const q = p.perCompany.get(c.id) ?? 0;
                       return (
-                        <TableCell key={c.id} className={`text-right ${q <= 0 ? 'text-destructive font-semibold' : ''}`}>
+                        <TableCell key={c.id} className={`text-right ${q <= 0 ? 'text-destructive-text font-semibold' : ''}`}>
                           {q}
                         </TableCell>
                       );

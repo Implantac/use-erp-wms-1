@@ -20,7 +20,7 @@ export default function StoreHealthMap() {
     <PageContainer loading={isLoading}>
       <PageHeader title="Saldos por unidade" description="Visão parcial dos registros de estoque da empresa selecionada" />
       {!companyId ? <p role="alert">Selecione uma empresa para consultar os saldos.</p> : error ? (
-        <p role="alert" className="text-destructive">Falha na consulta dos saldos. Nenhum indicador pode ser confirmado.</p>
+        <p role="alert" className="text-destructive-text">Falha na consulta dos saldos. Nenhum indicador pode ser confirmado.</p>
       ) : (
         <Card><CardHeader><CardTitle>Registros consultados por unidade</CardTitle></CardHeader>
           <CardContent className="space-y-3 text-sm">

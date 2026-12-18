@@ -73,7 +73,7 @@ export function NetworkTodayPanel() {
           {tiles.map((t) => (
             <div key={t.label} className="rounded-lg border p-3">
               <div className="flex items-center justify-between">
-                <t.icon className="h-4 w-4 text-primary" />
+                <t.icon className="h-4 w-4 text-primary-text" />
                 <span className="text-xl font-black">{t.value}</span>
               </div>
               <p className="mt-1 text-[11px] font-bold uppercase tracking-wide">{t.label}</p>

@@ -20,7 +20,7 @@ export function AITab({ aiActions, aiRecs, runAIEngine, completeAIAction, actOnA
     <>
       <div className="flex items-center justify-between mb-2">
         <h3 className="text-sm font-medium flex items-center gap-2">
-          <Brain className="h-4 w-4 text-primary" />
+          <Brain className="h-4 w-4 text-primary-text" />
           Suas Ações do Dia (IA)
         </h3>
         <Button size="sm" variant="outline" onClick={() => runAIEngine.mutate('generate_daily_actions')} disabled={runAIEngine.isPending}>
@@ -47,7 +47,7 @@ export function AITab({ aiActions, aiRecs, runAIEngine, completeAIAction, actOnA
               <Card key={action.id} className={isDone ? 'opacity-50' : ''}>
                 <CardContent className="p-4 flex items-start gap-3">
                   <div className={`p-2 rounded-lg ${isDone ? 'bg-muted' : action.priority <= 2 ? 'bg-destructive/10' : 'bg-primary/10'}`}>
-                    <ActionIcon className={`h-4 w-4 ${isDone ? 'text-muted-foreground' : action.priority <= 2 ? 'text-destructive' : 'text-primary'}`} />
+                    <ActionIcon className={`h-4 w-4 ${isDone ? 'text-muted-foreground' : action.priority <= 2 ? 'text-destructive-text' : 'text-primary-text'}`} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
@@ -63,7 +63,7 @@ export function AITab({ aiActions, aiRecs, runAIEngine, completeAIAction, actOnA
                       <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
                         <Phone className="h-3 w-3" />
                         <span>{action.clients.cellphone || action.clients.phone}</span>
-                        {action.estimated_value > 0 && <span className="text-primary font-medium">{formatBRL(action.estimated_value)}</span>}
+                        {action.estimated_value > 0 && <span className="text-primary-text font-medium">{formatBRL(action.estimated_value)}</span>}
                       </div>
                     )}
                   </div>
@@ -82,7 +82,7 @@ export function AITab({ aiActions, aiRecs, runAIEngine, completeAIAction, actOnA
       {aiRecs.length > 0 && (
         <div className="mt-6">
           <h3 className="text-sm font-medium flex items-center gap-2 mb-3">
-            <Sparkles className="h-4 w-4 text-primary" />
+            <Sparkles className="h-4 w-4 text-primary-text" />
             Recomendações da IA
             <Badge variant="secondary">{aiRecs.length}</Badge>
           </h3>
@@ -90,7 +90,7 @@ export function AITab({ aiActions, aiRecs, runAIEngine, completeAIAction, actOnA
             {aiRecs.slice(0, 5).map(rec => (
               <Card key={rec.id}>
                 <CardContent className="p-3 flex items-center gap-3">
-                  <Sparkles className="h-4 w-4 text-primary shrink-0" />
+                  <Sparkles className="h-4 w-4 text-primary-text shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-medium">{rec.title}</span>

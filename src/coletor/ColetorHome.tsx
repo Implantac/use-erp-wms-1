@@ -31,7 +31,7 @@ export default function ColetorHome() {
       <section aria-label="Resumo" className="rounded-xl border bg-gradient-to-br from-primary/10 to-transparent p-4">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-lg bg-primary/20 grid place-items-center">
-            <ScanBarcode className="h-5 w-5 text-primary" aria-hidden />
+            <ScanBarcode className="h-5 w-5 text-primary-text" aria-hidden />
           </div>
           <div>
             <h1 className="text-lg font-semibold leading-tight">Bom turno!</h1>
@@ -49,7 +49,7 @@ export default function ColetorHome() {
                 <Card className="p-4 active:scale-[0.98] transition-transform">
                   <div className="flex items-center gap-3">
                     <div className="h-12 w-12 rounded-lg bg-primary/15 grid place-items-center shrink-0">
-                      <Icon className="h-6 w-6 text-primary" aria-hidden />
+                      <Icon className="h-6 w-6 text-primary-text" aria-hidden />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">

@@ -15,7 +15,7 @@ export function SupplyInboxLinkCard() {
   return (
     <Card className="border-primary/30">
       <CardContent className="flex flex-wrap items-center gap-3 py-4">
-        <Inbox className="h-5 w-5 text-primary" />
+        <Inbox className="h-5 w-5 text-primary-text" />
         <p className="min-w-0 flex-1 text-sm">
           <strong>Solicitações das lojas</strong> — a análise de origens (Fábrica × CD × outra Loja),
           a decisão e a execução das transferências ficam numa tela só: a Central de Abastecimento.

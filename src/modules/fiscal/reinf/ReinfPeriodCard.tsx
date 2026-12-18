@@ -37,7 +37,7 @@ export function ReinfPeriodCard({
     <Card className="lg:col-span-1 shadow-lg border-primary/10">
       <CardHeader className="bg-primary/5 border-b">
         <CardTitle className="flex items-center gap-2 text-lg">
-          <Calendar className="h-5 w-5 text-primary" /> Competência
+          <Calendar className="h-5 w-5 text-primary-text" /> Competência
         </CardTitle>
         <CardDescription>Selecione o mês de apuração</CardDescription>
       </CardHeader>

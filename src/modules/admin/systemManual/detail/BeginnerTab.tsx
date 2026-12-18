@@ -8,7 +8,7 @@ export function BeginnerTab({ beginner }: { beginner: BeginnerContent }) {
       <Card className="border-primary/30 bg-gradient-to-br from-primary/5 via-transparent to-transparent">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Sparkles className="h-4 w-4 text-primary" /> Sem enrolação: o que este módulo faz
+            <Sparkles className="h-4 w-4 text-primary-text" /> Sem enrolação: o que este módulo faz
           </CardTitle>
           <CardDescription className="text-base text-foreground/90 pt-2">
             {beginner.inPlainWords}
@@ -32,7 +32,7 @@ export function BeginnerTab({ beginner }: { beginner: BeginnerContent }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <ListChecks className="h-4 w-4 text-primary" /> Os primeiros passos, em português claro
+            <ListChecks className="h-4 w-4 text-primary-text" /> Os primeiros passos, em português claro
           </CardTitle>
           <CardDescription>Se você nunca usou este módulo, comece por aqui. É só seguir a ordem.</CardDescription>
         </CardHeader>
@@ -40,7 +40,7 @@ export function BeginnerTab({ beginner }: { beginner: BeginnerContent }) {
           <ol className="space-y-3">
             {beginner.plainSteps.map((step: string, i: number) => (
               <li key={i} className="flex gap-3 items-start">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold text-xs">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-text font-semibold text-xs">
                   {i + 1}
                 </div>
                 <p className="text-sm text-foreground/90 leading-relaxed pt-0.5">{step}</p>
@@ -53,7 +53,7 @@ export function BeginnerTab({ beginner }: { beginner: BeginnerContent }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <BookOpen className="h-4 w-4 text-primary" /> Palavras difíceis, traduzidas
+            <BookOpen className="h-4 w-4 text-primary-text" /> Palavras difíceis, traduzidas
           </CardTitle>
           <CardDescription>Um mini-dicionário só para este módulo.</CardDescription>
         </CardHeader>
@@ -61,7 +61,7 @@ export function BeginnerTab({ beginner }: { beginner: BeginnerContent }) {
           <dl className="space-y-3">
             {beginner.glossary.map((g, i) => (
               <div key={i} className="grid sm:grid-cols-[140px_1fr] gap-1 sm:gap-4 pb-3 border-b last:border-0 last:pb-0">
-                <dt className="text-sm font-semibold text-primary">{g.term}</dt>
+                <dt className="text-sm font-semibold text-primary-text">{g.term}</dt>
                 <dd className="text-sm text-muted-foreground">{g.definition}</dd>
               </div>
             ))}

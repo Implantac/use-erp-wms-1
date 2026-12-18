@@ -14,12 +14,12 @@ import { format, parseISO } from 'date-fns';
 import { cn } from '@/lib/utils';
 
 const eventTypeConfig: Record<string, { label: string; color: string; icon: string }> = {
-  start: { label: 'Início', color: 'bg-info/15 text-info border-info/30', icon: '▶️' },
+  start: { label: 'Início', color: 'bg-info/15 text-info-text border-info/30', icon: '▶️' },
   pause: { label: 'Pausa', color: 'bg-warning/15 text-warning-text border-warning/30', icon: '⏸️' },
-  resume: { label: 'Retomada', color: 'bg-success/15 text-success border-success/30', icon: '🔄' },
-  complete: { label: 'Finalização', color: 'bg-success/15 text-success border-success/30', icon: '✅' },
-  quality_check: { label: 'Qualidade', color: 'bg-primary/15 text-primary border-primary/30', icon: '🔍' },
-  defect: { label: 'Defeito', color: 'bg-destructive/15 text-destructive border-destructive/30', icon: '❌' },
+  resume: { label: 'Retomada', color: 'bg-success/15 text-success-text border-success/30', icon: '🔄' },
+  complete: { label: 'Finalização', color: 'bg-success/15 text-success-text border-success/30', icon: '✅' },
+  quality_check: { label: 'Qualidade', color: 'bg-primary/15 text-primary-text border-primary/30', icon: '🔍' },
+  defect: { label: 'Defeito', color: 'bg-destructive/15 text-destructive-text border-destructive/30', icon: '❌' },
   info: { label: 'Info', color: 'bg-muted text-muted-foreground border-border', icon: 'ℹ️' },
   material: { label: 'Material', color: 'bg-warning/15 text-warning-text border-warning/30', icon: '📦' },
 };
@@ -59,7 +59,7 @@ export default function ProductionTraceabilityPage() {
       <PageHeader title="Rastreabilidade de Produção" description="Últimos 200 logs da empresa ativa. Não é genealogia de lotes nem prova de recall completo." />
 
       {!hasCompany && <p role="alert" className="text-sm text-muted-foreground">Selecione uma empresa para consultar os registros.</p>}
-      {loadError && <p role="alert" className="text-sm text-destructive">Falha ao consultar logs; não é possível confirmar os eventos.</p>}
+      {loadError && <p role="alert" className="text-sm text-destructive-text">Falha ao consultar logs; não é possível confirmar os eventos.</p>}
       {hasCompany && !loadError && <>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <KPICard title="Logs na amostra (até 200)" value={logs.length} icon={<History className="h-5 w-5" />} accentColor="primary" index={0} />

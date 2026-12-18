@@ -303,7 +303,7 @@ export function PDVDialog({ open, onOpenChange, onEmit, asPage = false }: PDVDia
 
               <div className="px-6 pt-4 pb-2 flex items-center justify-between border-t mt-4">
                 <div className="flex items-center gap-2">
-                  <ShoppingCart className="h-4 w-4 text-primary" />
+                  <ShoppingCart className="h-4 w-4 text-primary-text" />
                   <p className="text-xs uppercase tracking-widest text-foreground font-black">
                     Carrinho · {cart.length} {cart.length === 1 ? 'item' : 'itens'}
                   </p>
