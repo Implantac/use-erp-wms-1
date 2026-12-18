@@ -8,9 +8,20 @@ const ROOT = process.cwd();
 // Montado em runtime para que este proprio arquivo nao contenha o literal.
 const LEGACY_REF = ['arcuhq', 'diydlvekanychw'].join('');
 const PATTERNS = [
-  ['ref de projeto legado', new RegExp(LEGACY_REF, 'i')],
+  ['ref de projeto', new RegExp(LEGACY_REF, 'i')],
   ['JWT embutido', /eyJ[A-Za-z0-9_-]{20,}/],
   ['token de acesso GitHub', /ghp_[A-Za-z0-9]{20,}/],
+];
+// Excecao nomeada e unica: o arquivo de config publica de runtime contem o URL
+// e a chave publicavel do projeto — valores publicos, cuja protecao vem do RLS.
+// JWTs, tokens e segredos continuam vetados nele. Ver docs/ENVIRONMENT.md 0.3.
+const RUNTIME_CONFIG_FILE = 'public/config.js';
+const REF_ALLOWED_FILES = new Set([RUNTIME_CONFIG_FILE]);
+// Segredos que jamais podem aparecer, nem mesmo no arquivo de runtime.
+const RUNTIME_FORBIDDEN = [
+  ['chave service_role', /service_role/i],
+  ['string de conexao do banco', /DATABASE_URL/i],
+  ['token de acesso', /(?:ghp_|github_pat_|sb_secret_)[A-Za-z0-9_-]{20,}/],
 ];
 const DIRS = ['supabase', 'src', 'scripts', 'tests', '.github', 'infra', '.lovable', 'docs', 'public'];
 const ROOT_FILES = ['.env.example', 'config.toml'];
@@ -58,7 +69,13 @@ for (const full of files) {
     continue;
   }
   for (const [label, pattern] of PATTERNS) {
+    if (label === 'ref de projeto' && REF_ALLOWED_FILES.has(rel)) continue;
     if (pattern.test(text)) hits.push(`${rel}: ${label}`);
+  }
+  if (rel === RUNTIME_CONFIG_FILE) {
+    for (const [label, pattern] of RUNTIME_FORBIDDEN) {
+      if (pattern.test(text)) hits.push(`${rel}: ${label} no arquivo de config publica`);
+    }
   }
 }
 

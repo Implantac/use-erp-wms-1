@@ -27,7 +27,22 @@ A exceção histórica que embutia o URL e a chave publicável do projeto legado
 
 `public/config.js` voltou a ser verificado pelo `scripts/check-hardcoded-project-refs.mjs`; não há allowlist para project refs ou chaves. O `issuer` do MCP usa `SUPABASE_URL` no runtime da Edge Function; o manifest versionado usa `project-ref-unset` até ser gerado/configurado para o ambiente correto.
 
+> **Revisado em 0.3 (18/12/2026):** a regra acima foi substituída. O arquivo voltou a conter os valores públicos de runtime, com o gate SEC-02 ajustado para permitir apenas isso nele.
+
 **Impacto operacional:** um deploy antigo que dependia do fallback versionado pode deixar de autenticar após rebuild. Não publique antes de injetar as variáveis do projeto Supabase correto e executar smoke de login/leitura autenticada. Este ajuste não rotaciona valores que já circularam no histórico ou em bundles: a rotação das chaves legadas e a verificação do deploy publicado continuam pendentes.
+
+### 0.3 Reativação do arquivo de runtime — decisão do responsável (18/12/2026)
+
+O ambiente de build do Lovable não recebeu `VITE_SUPABASE_URL` nem `VITE_SUPABASE_PUBLISHABLE_KEY` em nenhum rebuild posterior ao INC-04: o bundle servido continuava com a guarda de `client.ts` e sem chave, e o site publicado abria em tela branca. Como o painel de variáveis não chega ao `vite build`, a religação foi feita pelo mecanismo público previsto na arquitetura do projeto.
+
+- `public/config.js` volta a conter **somente** o URL do projeto e a chave `anon`/publishable — valores públicos, cuja proteção vem do RLS.
+- `index.html` já carrega o arquivo antes do app e `config.ts` o prioriza sobre `VITE_*`, então o site funciona em qualquer domínio sem depender do ambiente de build.
+- A instalação local (Docker) mantém a precedência: cada campo só é preenchido se ainda estiver vazio.
+- O gate SEC-02 passa a ter `public/config.js` como única exceção nomeada, e apenas para o identificador do projeto. JWTs, tokens de acesso, chaves `service_role` e strings de conexão continuam vetados nesse arquivo e em todos os demais.
+
+**Risco registrado:** o identificador do projeto e a chave publicável ficam versionados e no JS servido. São valores públicos por natureza, mas a segurança depende exclusivamente do RLS revisado. A rotação das chaves legadas e a revogação do token GitHub compartilhado em texto continuam pendentes e urgentes.
+
+**Aceite ainda não executado:** smoke de login e uma leitura autenticada no deploy publicado.
 
 ---
 

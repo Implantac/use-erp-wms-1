@@ -22187,6 +22187,8 @@ export type Database = {
           created_at: string
           divergences: number
           id: string
+          ledger_finalized_at: string | null
+          ledger_items_count: number | null
           notes: string | null
           operator: string | null
           reference_id: string | null
@@ -22209,6 +22211,8 @@ export type Database = {
           created_at?: string
           divergences?: number
           id?: string
+          ledger_finalized_at?: string | null
+          ledger_items_count?: number | null
           notes?: string | null
           operator?: string | null
           reference_id?: string | null
@@ -22230,6 +22234,8 @@ export type Database = {
           created_at?: string
           divergences?: number
           id?: string
+          ledger_finalized_at?: string | null
+          ledger_items_count?: number | null
           notes?: string | null
           operator?: string | null
           reference_id?: string | null
@@ -22241,6 +22247,65 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      wms_conference_scan_events: {
+        Row: {
+          barcode: string
+          company_id: string
+          conference_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          item_id: string
+          response: NonNullable<Json>
+          scan_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          barcode: string
+          company_id: string
+          conference_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          item_id: string
+          response: NonNullable<Json>
+          scan_key: string
+        }
+        Update: {
+          barcode?: string
+          company_id?: string
+          conference_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          item_id?: string
+          response?: NonNullable<Json>
+          scan_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wms_conference_scan_events_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wms_conference_scan_events_conference_id_fkey"
+            columns: ["conference_id"]
+            isOneToOne: false
+            referencedRelation: "wms_conference_records"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wms_conference_scan_events_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "wms_conference_items"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       wms_docks: {
         Row: {
@@ -24747,8 +24812,23 @@ export type Database = {
         }
         Returns: Json
       }
+      complete_wms_conference: {
+        Args: { _conference_id: string }
+        Returns: Json
+      }
       convert_quotation_to_purchase_order: {
         Args: { _quotation_id: string }
+        Returns: string
+      }
+      create_wms_conference: {
+        Args: {
+          _conference_number: string
+          _conference_type: string
+          _items: Json
+          _operator: string
+          _reference_number: string
+          _reference_type: string
+        }
         Returns: string
       }
       current_billing_period: {
@@ -25286,12 +25366,20 @@ export type Database = {
         Returns: undefined
       }
       run_financial_audit: { Args: { _mode?: string }; Returns: Json }
+      scan_wms_conference_item: {
+        Args: { _barcode: string; _conference_id: string; _scan_key: string }
+        Returns: Json
+      }
       set_company_niche: {
         Args: {
           p_company_id: string
           p_process_families?: string[]
           p_segment: string
         }
+        Returns: Json
+      }
+      set_wms_conference_item_quantity: {
+        Args: { _checked_qty: number; _item_id: string }
         Returns: Json
       }
       settle_account: {

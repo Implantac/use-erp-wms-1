@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAst } from "rollup/parseAst";
@@ -8,7 +8,11 @@ import { describe, expect, it } from "vitest";
 import { directLucideImports } from "../../../scripts/vite-direct-lucide-imports";
 
 const project = fileURLToPath(new URL("../../../", import.meta.url)).replace(/\/$/, "");
-const icon = (name: string) => path.join(project, "node_modules/lucide-react/dist/esm/icons", name).replace(/\\/g, "/");
+// node_modules pode ser um link simbolico (ambientes com o pacote fora da raiz do
+// projeto) e o plugin resolve o caminho real ao reescrever o import. A comparacao
+// precisa usar o mesmo caminho real, senao o teste falha so por causa do ambiente.
+const realNodeModules = realpathSync(path.join(project, "node_modules"));
+const icon = (name: string) => path.join(realNodeModules, "lucide-react/dist/esm/icons", name).replace(/\\/g, "/");
 
 function invoke(hook: unknown, context: object, args: unknown[]) {
   if (typeof hook !== "function") throw new Error("Expected a function hook in the plugin under test");
