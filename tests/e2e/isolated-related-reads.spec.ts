@@ -50,8 +50,8 @@ test.describe('QA-17 — consultas relacionadas, projecao e RLS', () => {
     expect(response.status()).toBe(200);
     const body = await response.json();
     expect(body.isolated).toBe(true);
-    // LOJ-05A acrescenta uma migration; manter igualdade exata, não relaxar o gate.
-    expect(body.migrations).toBe(505);
+    // Igualdade exata evita um replay incompleto passar como sucesso.
+    expect(body.migrations).toBe(507);
     expect(body.relatedReads.version).toBe('QA-17');
     expect(body.relatedReads.maxDepth).toBe(2);
     expect(body.relatedReads.foreignKeys).toBeGreaterThan(0);

@@ -18,12 +18,10 @@ const EXTS = /\.(sql|ts|tsx|js|mjs|cjs|json|yml|yaml|toml|md|sh|py|example)$/i;
 const SKIP_DIRS = new Set([
   'node_modules', 'dist', 'build', 'coverage', '.cache', 'vendor', '__pycache__',
 ]);
-// Excecao declarada e auditavel (06/11/2026): unico arquivo autorizado a
-// conter a URL e a chave PUBLICA anon do projeto. Todo o restante de public/
-// continua varrido. Ver docs/ENVIRONMENT.md secao 0.2. Nunca ampliar esta lista.
+// O próprio gate monta o padrão do identificador sem incluir o literal no
+// repositório. Não há allowlist de arquivos com URLs, JWTs ou project refs.
 const SKIP_FILES = new Set([
   'scripts/check-hardcoded-project-refs.mjs',
-  'public/config.js',
 ]);
 
 const files = [];

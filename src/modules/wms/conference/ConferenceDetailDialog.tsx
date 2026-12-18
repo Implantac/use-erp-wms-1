@@ -65,10 +65,16 @@ export function ConferenceDetailDialog({ open, onOpenChange, isBlind, items, onS
                   {item.status === 'pending' ? (
                     <Input
                       type="number"
+                      min="0"
+                      step="any"
                       className="w-20"
                       placeholder="Qtd"
+                      aria-label={`Quantidade conferida: ${item.productName}`}
                       onKeyDown={(e) => {
-                        if (e.key === 'Enter') onCheckItem(item.id, Number((e.target as HTMLInputElement).value));
+                        const input = e.target as HTMLInputElement;
+                        if (e.key === 'Enter' && input.value.trim() !== '' && Number(input.value) >= 0) {
+                          onCheckItem(item.id, Number(input.value));
+                        }
                       }}
                     />
                   ) : <span className="tabular-nums">{item.checkedQty}</span>}

@@ -84,6 +84,93 @@ test.describe('QA-04 — isolamento de tenant no ambiente isolado', () => {
     expect(reverse[2].data).toEqual([]);
   });
 
+  test('conferência WMS é atômica, serializada, idempotente e isolada por empresa', async () => {
+    const env = generated();
+    const a = await loginAs('manager');
+    const b = await login(
+      required('E2E_TENANT_B_EMAIL', env.E2E_TENANT_B_EMAIL),
+      required('E2E_TENANT_B_PASSWORD', env.E2E_TENANT_B_PASSWORD),
+    );
+    const conferenceNumber = `QA04-WMS-${Date.now()}`;
+    const created = await a.rpc('create_wms_conference', {
+      _conference_number: conferenceNumber,
+      _reference_type: 'manual',
+      _reference_number: 'QA-04',
+      _conference_type: 'normal',
+      _operator: 'QA-04 manager',
+      _items: [{ product_code: 'QA04-SKU', product_name: 'Produto QA-04', expected_qty: 2, barcode: 'QA04-BARCODE' }],
+    });
+    expect(created.error, created.error?.message).toBeNull();
+    const conferenceId = required('id da conferência', String(created.data));
+    expect(conferenceId).toMatch(UUID);
+
+    const invalidNumber = `${conferenceNumber}-INVALID`;
+    const invalidCreate = await a.rpc('create_wms_conference', {
+      _conference_number: invalidNumber,
+      _reference_type: 'manual',
+      _reference_number: 'QA-04 invalid',
+      _conference_type: 'normal',
+      _operator: 'QA-04 manager',
+      _items: [{ product_code: 'QA04-BAD', product_name: 'Quantidade inválida', expected_qty: 0 }],
+    });
+    expect(invalidCreate.error, 'quantidade esperada zero deve ser rejeitada').not.toBeNull();
+    const orphan = await a.from('wms_conference_records').select('id').eq('conference_number', invalidNumber);
+    expect(orphan.error, orphan.error?.message).toBeNull();
+    expect(orphan.data, 'falha na criação não pode deixar cabeçalho sem itens').toEqual([]);
+
+    const scanKey1 = '00000000-0000-4000-8000-000000000041';
+    const scanKey2 = '00000000-0000-4000-8000-000000000042';
+    const [scan1, scan2] = await Promise.all([
+      a.rpc('scan_wms_conference_item', {
+        _conference_id: conferenceId, _barcode: 'QA04-BARCODE', _scan_key: scanKey1,
+      }),
+      a.rpc('scan_wms_conference_item', {
+        _conference_id: conferenceId, _barcode: 'QA04-BARCODE', _scan_key: scanKey2,
+      }),
+    ]);
+    expect(scan1.error, scan1.error?.message).toBeNull();
+    expect(scan2.error, scan2.error?.message).toBeNull();
+
+    const replay = await a.rpc('scan_wms_conference_item', {
+      _conference_id: conferenceId, _barcode: 'QA04-BARCODE', _scan_key: scanKey1,
+    });
+    expect(replay.error, replay.error?.message).toBeNull();
+    expect((replay.data as { idempotent_replay?: boolean })?.idempotent_replay).toBe(true);
+
+    const rows = await a.from('wms_conference_items')
+      .select('checked_qty, status').eq('conference_id', conferenceId);
+    expect(rows.error, rows.error?.message).toBeNull();
+    expect(rows.data).toHaveLength(1);
+    expect(Number(rows.data?.[0]?.checked_qty), 'duas leituras concorrentes devem contar duas unidades').toBe(2);
+    expect(String(rows.data?.[0]?.status)).toBe('checked');
+
+    const negative = await a.rpc('set_wms_conference_item_quantity', {
+      _item_id: (await a.from('wms_conference_items').select('id').eq('conference_id', conferenceId).single()).data!.id,
+      _checked_qty: -1,
+    });
+    expect(negative.error, 'quantidade negativa deve ser rejeitada no banco').not.toBeNull();
+
+    const crossTenant = await b.rpc('scan_wms_conference_item', {
+      _conference_id: conferenceId,
+      _barcode: 'QA04-BARCODE',
+      _scan_key: '00000000-0000-4000-8000-000000000043',
+    });
+    expect(crossTenant.error, 'tenant B não pode alterar conferência de A').not.toBeNull();
+    const hidden = await b.from('wms_conference_items').select('id').eq('conference_id', conferenceId);
+    expect(hidden.error, hidden.error?.message).toBeNull();
+    expect(hidden.data, 'itens da conferência de A devem ficar invisíveis para B').toEqual([]);
+
+    const complete = await a.rpc('complete_wms_conference', { _conference_id: conferenceId });
+    expect(complete.error, complete.error?.message).toBeNull();
+    expect((complete.data as { status?: string })?.status).toBe('completed');
+    const afterComplete = await a.rpc('scan_wms_conference_item', {
+      _conference_id: conferenceId,
+      _barcode: 'QA04-BARCODE',
+      _scan_key: '00000000-0000-4000-8000-000000000044',
+    });
+    expect(afterComplete.error, 'conferência concluída não aceita novas leituras').not.toBeNull();
+  });
+
   test('tenant B e barrado ao operar unidade de A, mas opera a sua', async () => {
     const env = generated();
     const b = await login(

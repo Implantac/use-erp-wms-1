@@ -341,6 +341,7 @@ try {
     `INSERT INTO public.wms_conference_items (company_id, conference_id, product_id, product_code, product_name, expected_qty, checked_qty, lot_number, status)
      VALUES ($1, $2, $3, 'PLUMA-INT', 'Algodão em pluma (integração)', 40, 40, 'PLUMA-T81-CONF-001', 'checked')`,
     [company.id, conference.id, plumaProduct]);
+  await q(`SELECT public.complete_wms_conference($1)`, [conference.id]);
   await q(`SELECT public.finalize_receiving_conference($1)`, [conference.id]);
   const conferenceLot = (await q(
     `SELECT id, remaining_qty::float AS remaining, quality_status FROM public.stock_lots WHERE lot_number = 'PLUMA-T81-CONF-001'`))[0];
@@ -352,6 +353,32 @@ try {
     conferenceLot.remaining === 40 && conferenceLot.quality_status === 'pending'
       && conferenceBalance === 40 && conferenceMovement.n === 1,
     JSON.stringify({ conferenceLot, conferenceBalance, conferenceMovement }));
+  const conferenceReplay = (await q(
+    `SELECT public.finalize_receiving_conference($1) AS result`, [conference.id]))[0].result;
+  const conferenceMovementCount = Number((await q(
+    `SELECT count(*)::int AS n FROM public.stock_movements
+      WHERE document_number = 'CONF-T81-001' AND source = 'wms_receiving' AND company_id = $1`, [company.id]))[0].n);
+  check('repetir lançamento de recebimento não duplica ledger e retorna replay',
+    conferenceReplay.already_finalized === true && conferenceReplay.items_ledgered === 1
+      && conferenceMovementCount === 1,
+    JSON.stringify({ conferenceReplay, conferenceMovementCount }));
+
+  const pendingConference = (await q(
+    `INSERT INTO public.wms_conference_records (company_id, conference_number, conference_type, reference_type, status)
+     VALUES ($1, 'CONF-T81-PENDING', 'receiving', 'receiving', 'in_progress') RETURNING id`,
+    [company.id]))[0];
+  await q(
+    `INSERT INTO public.wms_conference_items (company_id, conference_id, product_id, product_code, product_name, expected_qty, checked_qty, status)
+     VALUES ($1, $2, $3, 'PLUMA-PENDING', 'Item ainda pendente', 5, 0, 'pending')`,
+    [company.id, pendingConference.id, plumaProduct]);
+  let pendingFinalizeRejected = false;
+  try { await q(`SELECT public.finalize_receiving_conference($1)`, [pendingConference.id]); }
+  catch { pendingFinalizeRejected = true; }
+  const pendingMovements = Number((await q(
+    `SELECT count(*)::int AS n FROM public.stock_movements
+      WHERE document_number = 'CONF-T81-PENDING' AND source = 'wms_receiving'`, []))[0].n);
+  check('recebimento com item pendente falha fechado e não grava movimento',
+    pendingFinalizeRejected && pendingMovements === 0);
 
   console.log('== rolos/peças do lote (T81/P0)');
   const tecidoLotForUnits = (await q(

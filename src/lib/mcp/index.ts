@@ -5,16 +5,17 @@ import listPayablesTool from "./tools/list-payables";
 import listOrdersTool from "./tools/list-orders";
 import getOrderTool from "./tools/get-order";
 
-// O issuer OAuth precisa ser o host direto supabase.co (mcp-js valida contra o
-// documento de discovery — RFC 8414 §3.3). Nunca usar SUPABASE_URL (pode ser
-// proxy .lovable.cloud). O project ref é o único valor que sobrevive a publish
-// e o Vite inlina como literal no build (mantém o entry import-safe).
-const projectRef = import.meta.env.VITE_SUPABASE_PROJECT_ID ?? "project-ref-unset";
-// Instalação local (sem project ref da nuvem): aponta o issuer para o Auth
-// local servido na mesma origem. Na nuvem o comportamento é idêntico ao anterior.
-const issuer = import.meta.env.VITE_SUPABASE_PROJECT_ID
-  ? `https://${projectRef}.supabase.co/auth/v1`
-  : `${(import.meta.env.VITE_SUPABASE_URL ?? "").replace(/\/+$/, "")}/auth/v1`;
+// Resolve o issuer a partir do URL injetado no ambiente de execução. Não fixe
+// project refs no bundle ou no manifest: cada instalação deve anunciar o próprio Auth.
+// SUPABASE_URL é disponibilizada pela Edge Function; VITE_SUPABASE_URL mantém
+// compatibilidade com a execução de desenvolvimento do MCP.
+const configuredSupabaseUrl =
+  (typeof process !== "undefined" ? process.env.SUPABASE_URL : undefined) ??
+  import.meta.env.VITE_SUPABASE_URL ??
+  "";
+const issuer = configuredSupabaseUrl
+  ? `${new URL(configuredSupabaseUrl).origin}/auth/v1`
+  : "https://project-ref-unset.supabase.co/auth/v1";
 
 export default defineMcp({
   name: "use-sistemas-erp-mcp",

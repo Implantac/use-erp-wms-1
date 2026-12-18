@@ -306,8 +306,8 @@ var get_order_default = defineTool5({
 });
 
 // src/lib/mcp/index.ts
-var projectRef = "arcuhqdiydlvekanychw";
-var issuer = "arcuhqdiydlvekanychw" ? `https://${projectRef}.supabase.co/auth/v1` : `${"https://arcuhqdiydlvekanychw.supabase.co".replace(/\/+$/, "")}/auth/v1`;
+var configuredSupabaseUrl = (typeof process !== "undefined" ? process.env.SUPABASE_URL : void 0) ?? "http://127.0.0.1:54321" ?? "";
+var issuer = configuredSupabaseUrl ? `${new URL(configuredSupabaseUrl).origin}/auth/v1` : "https://project-ref-unset.supabase.co/auth/v1";
 var mcp_default = defineMcp({
   name: "use-sistemas-erp-mcp",
   title: "Use Sistemas ERP",

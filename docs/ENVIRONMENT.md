@@ -21,21 +21,13 @@ O sistema tem duas camadas de configuração:
 - **Suíte unitária não depende de `.env`:** `vitest.config.ts` define `test.env` com URL/chave inertes e exclui `src/lib/testing/integration/**`. Esses dois testes falavam com um Supabase real e foram migrados para `tests/e2e/isolated-environment.spec.ts` (QA-01). Sem isso, o SEC-02 quebraria o CI: `createClient` lança na importação quando a chave está vazia.
 - Ainda é necessário **rotacionar as chaves do projeto legado** e revogar o token GitHub que foi compartilhado em texto: remover do repositório não invalida o que já esteve exposto no histórico.
 
-### 0.2 Configuração pública de runtime — decisão de 06/11/2026 (INC-04)
+### 0.2 Configuração pública de runtime — revisão SEC-02 (18/12/2026)
 
-O ambiente de build do Lovable **não repassou** `VITE_SUPABASE_*` ao `vite build`: o bundle `erp-core-BqoMmIh2.js`, gerado a partir de `653ad43`, não continha os ramos `import.meta.env.VITE_*`, `getSupabasePublishableKey()` devolvia `""` e a aplicação não montava. Tentativas anteriores de curar o sintoma versionando `.env` (`3e23d4f`) ou embutindo `HOSTED_KEY` em `src/` (`d03f9f6`) quebraram o gate SEC-02.
+A exceção histórica que embutia o URL e a chave publicável do projeto legado em `public/config.js` foi removida do snapshot atual. O arquivo agora contém apenas um objeto vazio, que o Docker local pode preencher em runtime. Em hospedagem/build Vite, configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` no ambiente de build; sem elas, a aplicação falha fechada em vez de se conectar a um projeto antigo.
 
-**Solução adotada:** `public/config.js` — já carregado por `index.html` antes do módulo principal — passa a definir `window.__USE_ERP_CONFIG__` com `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY`. `src/integrations/supabase/config.ts` dá prioridade máxima a esse objeto. Consequências:
+`public/config.js` voltou a ser verificado pelo `scripts/check-hardcoded-project-refs.mjs`; não há allowlist para project refs ou chaves. O `issuer` do MCP usa `SUPABASE_URL` no runtime da Edge Function; o manifest versionado usa `project-ref-unset` até ser gerado/configurado para o ambiente correto.
 
-- nenhuma variável `VITE_*` é necessária no build: o bundle MCP gerado permanece `492bfb62` e o step `Build não altera fontes rastreadas` continua passando;
-- funciona em **qualquer domínio**, não apenas `*.lovable.app`;
-- a instalação local Docker continua podendo sobrescrever o objeto na subida (os campos só são preenchidos quando vazios).
-
-**Exceção declarada ao SEC-02:** `scripts/check-hardcoded-project-refs.mjs` passou a varrer `public/` e mantém `public/config.js` como **único** arquivo na allowlist, por conter somente valores públicos (URL e chave `anon`, protegida por RLS). Todo o restante do repositório segue com tolerância zero. Nunca ampliar essa lista nem gravar aqui `service_role`, `DATABASE_URL`, tokens ou segredos.
-
-**Risco aceito:** o identificador do projeto e a chave pública passam a constar em arquivo versionado e no JS servido. Isso **revoga parcialmente o aceite "zero refs versionados"** do SEC-02, por decisão do responsável, para restabelecer a disponibilidade. **Rotacionar as chaves do projeto legado continua urgente**: os valores atuais já circularam no histórico, em código-fonte e em bundles publicados. Assim que o ambiente de build passar a injetar `VITE_*` de forma comprovada, esvaziar `public/config.js` e remover a allowlist.
-
-**Evidência de aceite:** `GET /config.js` no domínio publicado devolve o objeto; a tela de login monta; as chamadas vão para o domínio `.supabase.co` esperado; CI verde. Registrar commit, ambiente, data e responsável.
+**Impacto operacional:** um deploy antigo que dependia do fallback versionado pode deixar de autenticar após rebuild. Não publique antes de injetar as variáveis do projeto Supabase correto e executar smoke de login/leitura autenticada. Este ajuste não rotaciona valores que já circularam no histórico ou em bundles: a rotação das chaves legadas e a verificação do deploy publicado continuam pendentes.
 
 ---
 

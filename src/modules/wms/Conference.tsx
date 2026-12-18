@@ -7,6 +7,7 @@ import { Button } from '@/ui/base/button';
 import { ClipboardCheck, PlayCircle, AlertTriangle, Clock } from 'lucide-react';
 import { useWMSConference, ConferenceItem } from '@/hooks/wms/useWMSConference';
 import { ScanFeedback } from '@/components/wms/BarcodeScanner';
+import { toast } from 'sonner';
 import { ConferenceFilters } from './conference/ConferenceFilters';
 import { ConferenceTable } from './conference/ConferenceTable';
 import { ConferenceDetailDialog } from './conference/ConferenceDetailDialog';
@@ -40,8 +41,8 @@ export default function ConferencePage() {
   };
 
   const handleCheckItem = async (itemId: string, qty: number) => {
-    await checkItem(itemId, qty);
-    if (selectedRecord) setSelectedItems(await fetchItems(selectedRecord));
+    const saved = await checkItem(itemId, qty);
+    if (saved && selectedRecord) setSelectedItems(await fetchItems(selectedRecord));
   };
 
   const handleScan = async (code: string): Promise<ScanFeedback> => {
@@ -52,15 +53,19 @@ export default function ConferencePage() {
   };
 
   const handleCreate = async () => {
-    const validItems = newItems.filter(i => i.product_code && i.product_name);
-    if (validItems.length === 0) return;
-    await createConference({
+    const validItems = newItems.filter(i => i.product_code.trim() && i.product_name.trim());
+    if (validItems.length === 0 || validItems.some(i => !Number.isFinite(i.expected_qty) || i.expected_qty <= 0)) {
+      toast.error('Informe ao menos um item e uma quantidade esperada maior que zero.');
+      return;
+    }
+    const created = await createConference({
       reference_type: 'manual',
       reference_number: newConf.referenceNumber,
       conference_type: newConf.conferenceType,
       operator: newConf.operator,
       items: validItems,
     });
+    if (!created) return;
     setCreateOpen(false);
     setNewConf({ referenceNumber: '', operator: '', conferenceType: 'normal' });
     setNewItems([{ product_code: '', product_name: '', expected_qty: 0 }]);
