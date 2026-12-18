@@ -25235,6 +25235,53 @@ export type Database = {
         Returns: boolean
       }
       match_bank_transaction: { Args: { _bank_tx_id: string }; Returns: Json }
+      my_companies: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          address_city: string
+          address_complement: string | null
+          address_neighborhood: string
+          address_number: string
+          address_state: string
+          address_street: string
+          address_zip_code: string
+          cnpj: string | null
+          company_size: string | null
+          created_at: string
+          data_retention_days: number
+          email: string | null
+          enterprise_group_id: string | null
+          group_id: string | null
+          id: string
+          is_demo: boolean
+          is_headquarters: boolean
+          municipal_registration: string | null
+          name: string
+          operation_types: Json | null
+          parent_company_id: string | null
+          phone: string | null
+          reinf_cert_a1_ref: string | null
+          require_2fa: boolean
+          segment: string | null
+          segment_id: string | null
+          settings: Json | null
+          state_registration: string | null
+          status: string
+          sub_segment: string | null
+          tax_regime: Database["public"]["Enums"]["tax_regime"] | null
+          tenant_id: string | null
+          tier: Database["public"]["Enums"]["enterprise_tier"] | null
+          trade_name: string | null
+          type: Database["public"]["Enums"]["org_type"] | null
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "companies"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       plugin_quota_remaining: {
         Args: { _installation_id: string }
         Returns: number
@@ -25528,6 +25575,7 @@ export type Database = {
           usage_count: number
         }[]
       }
+      switch_active_company: { Args: { p_company_id: string }; Returns: Json }
       transfer_between_accounts: {
         Args: {
           _amount: number
